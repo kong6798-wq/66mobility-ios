@@ -11,6 +11,38 @@ workflows:
         bundle_identifier: kr.sixtysixmobility.app
       xcode: latest
     scripts:
+      - name: Enforce native SwiftUI UIScene lifecycle for iOS 27
+        script: |
+          rm -f App/AppDelegate.swift App/SceneDelegate.swift
+          cat << 'SWIFT_EOF' > App/SixtySixMobilityApp.swift
+          import SwiftUI
+          import UIKit
+
+          @main
+          struct SixtySixMobilityApp: App {
+              var body: some Scene {
+                  WindowGroup {
+                      ZStack {
+                          Color(red: 15.0/255.0, green: 23.0/255.0, blue: 42.0/255.0)
+                              .ignoresSafeArea()
+                          WebContainerView()
+                              .ignoresSafeArea(edges: .bottom)
+                      }
+                      .preferredColorScheme(.dark)
+                  }
+              }
+          }
+
+          struct WebContainerView: UIViewControllerRepresentable {
+              func makeUIViewController(context: Context) -> MainViewController {
+                  return MainViewController()
+              }
+
+              func updateUIViewController(_ uiViewController: MainViewController, context: Context) {}
+          }
+          SWIFT_EOF
+          /usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest" App/Info.plist 2>/dev/null || true
+          ls -la App/
       - name: Generate Xcode project with XcodeGen
         script: |
           if ! command -v xcodegen >/dev/null 2>&1; then
