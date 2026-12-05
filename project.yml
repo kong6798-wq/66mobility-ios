@@ -1,0 +1,29 @@
+name: SixtySixMobility
+options:
+  bundleIdPrefix: kr.sixtysixmobility
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 9D6C7PT4QQ
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  SixtySixMobility:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - www/**
+      - path: App/www
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.sixtysixmobility.app
+        INFOPLIST_FILE: App/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
