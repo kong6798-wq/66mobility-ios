@@ -24,6 +24,8 @@
     <false/>
     <key>LSRequiresIPhoneOS</key>
     <true/>
+    <key>UIRequiresFullScreen</key>
+    <true/>
     <key>LSApplicationQueriesSchemes</key>
     <array>
         <string>tel</string>
@@ -41,10 +43,7 @@
     <key>NSPhotoLibraryUsageDescription</key>
     <string>차량탁송 전자인수증 사진 첨부를 위해 사진 보관함 접근이 필요합니다.</string>
     <key>UILaunchScreen</key>
-    <dict>
-        <key>UIColorName</key>
-        <string></string>
-    </dict>
+    <dict/>
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>

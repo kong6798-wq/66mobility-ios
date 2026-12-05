@@ -4451,14 +4451,15 @@
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4500);
       try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${dep.lng},${dep.lat};${arr.lng},${arr.lat}?overview=false`;
+        const url = `https://router.project-osrm.org/route/v1/driving/${dep.lng},${dep.lat};${arr.lng},${arr.lat}?overview=simplified&geometries=geojson`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error('OSRM HTTP ' + res.status);
         const data = await res.json();
         if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
           const km = Math.max(0.5, data.routes[0].distance / 1000);
           const min = Math.max(3, Math.round(data.routes[0].duration / 60));
-          return { km, min, method: '실제 도로경로(OSRM)' };
+          const coords = (data.routes[0].geometry && Array.isArray(data.routes[0].geometry.coordinates)) ? data.routes[0].geometry.coordinates : null;
+          return { km, min, method: '실제 도로경로(OSRM)', coords };
         }
       } catch (err) {
         // Fallback to Haversine * 1.20 below
@@ -4784,6 +4785,15 @@
           document.getElementById('consign-result-path').textContent = `${depPlace.name} → ${arrPlace.name}`;
           document.getElementById('consign-result-dist-time').textContent = `약 ${kmRounded.toFixed(1)}km · ${formatDurationKo(route.min)}`;
           resultBox.classList.remove('hidden');
+        }
+        if (typeof window.updateKakaoRouteMap === 'function') {
+          window.updateKakaoRouteMap(
+            Number(depPlace.lat), Number(depPlace.lng),
+            Number(arrPlace.lat), Number(arrPlace.lng),
+            depPlace.name, arrPlace.name,
+            `약 ${kmRounded.toFixed(1)}km · ${formatDurationKo(route.min)}`,
+            route.coords || null
+          );
         }
 
         renderFareTiers();
@@ -10656,11 +10666,11 @@ window.__66mHandleBack = function() {
     if (b) b.textContent = '📍 출발·도착 입력 시 실시간 경로 표시';
   };
 
-  window.updateKakaoRouteMap = function(depLat, depLng, arrLat, arrLng, depLabel, arrLabel, distText) {
+  window.updateKakaoRouteMap = function(depLat, depLng, arrLat, arrLng, depLabel, arrLabel, distText, routeCoords) {
     if (!kMap || typeof kakao === 'undefined' || !kakao.maps) {
       initKakaoRouteMap();
       setTimeout(function() {
-        if (kMap) window.updateKakaoRouteMap(depLat, depLng, arrLat, arrLng, depLabel, arrLabel, distText);
+        if (kMap) window.updateKakaoRouteMap(depLat, depLng, arrLat, arrLng, depLabel, arrLabel, distText, routeCoords);
       }, 600);
       return;
     }
@@ -10688,16 +10698,31 @@ window.__66mHandleBack = function() {
     ov2.setMap(kMap);
     kOverlays.push(ov1, ov2);
 
+    var path = [p1, p2];
+    if (Array.isArray(routeCoords) && routeCoords.length >= 2) {
+      var roadPath = [];
+      for (var i = 0; i < routeCoords.length; i++) {
+        var pt = routeCoords[i];
+        if (Array.isArray(pt) && pt.length >= 2 && isFinite(pt[0]) && isFinite(pt[1])) {
+          roadPath.push(new kakao.maps.LatLng(Number(pt[1]), Number(pt[0])));
+        }
+      }
+      if (roadPath.length >= 2) path = roadPath;
+    }
+
     kPolyline = new kakao.maps.Polyline({
-      path: [p1, p2],
+      path: path,
       strokeWeight: 5,
       strokeColor: '#2563eb',
-      strokeOpacity: 0.9,
+      strokeOpacity: 0.92,
       strokeStyle: 'solid'
     });
     kPolyline.setMap(kMap);
 
     var bounds = new kakao.maps.LatLngBounds();
+    for (var j = 0; j < path.length; j++) {
+      bounds.extend(path[j]);
+    }
     bounds.extend(p1);
     bounds.extend(p2);
     kMap.setBounds(bounds, 48, 32, 32, 32);
@@ -10705,24 +10730,6 @@ window.__66mHandleBack = function() {
     var b = document.getElementById('kakao-map-badge');
     if (b) b.textContent = distText ? ('🗺️ ' + distText) : '🗺️ 출발 → 도착 경로 표시됨';
   };
-
-  // Hook existing route calculation to auto-sync Kakao Map pins & bounds!
-  var _origCalcConsign = window.calculateConsignRouteFare;
-  if (typeof _origCalcConsign === 'function') {
-    window.calculateConsignRouteFare = async function() {
-      var res = await _origCalcConsign.apply(this, arguments);
-      try {
-        var dep = (typeof consignRouteState !== 'undefined' && consignRouteState.depPlace) || null;
-        var arr = (typeof consignRouteState !== 'undefined' && consignRouteState.arrPlace) || null;
-        if (dep && arr && dep.lat && arr.lat) {
-          var metaEl = document.getElementById('consign-result-dist-time');
-          var distTxt = metaEl ? metaEl.textContent.trim() : '';
-          window.updateKakaoRouteMap(Number(dep.lat), Number(dep.lng), Number(arr.lat), Number(arr.lng), dep.name || dep.address, arr.name || arr.address, distTxt);
-        }
-      } catch(e) {}
-      return res;
-    };
-  }
 
   window.addEventListener('load', function() {
     setTimeout(initKakaoRouteMap, 250);
