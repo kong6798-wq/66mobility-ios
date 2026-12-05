@@ -1,0 +1,114 @@
+import UIKit
+import WebKit
+import CoreLocation
+
+class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, CLLocationManagerDelegate {
+    private var webView: WKWebView!
+    private let locationManager = CLLocationManager()
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return .lightContent
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor(red: 15/255, green: 23/255, blue: 42/255, alpha: 1.0)
+
+        locationManager.delegate = self
+        locationManager.requestWhenInUseAuthorization()
+
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.defaultWebpagePreferences.allowsContentJavaScript = true
+
+        webView = WKWebView(frame: .zero, configuration: config)
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.scrollView.bounces = false
+        webView.backgroundColor = view.backgroundColor
+        view.addSubview(webView)
+
+        NSLayoutConstraint.activate([
+            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+
+        loadBundledApp()
+    }
+
+    private func loadBundledApp() {
+        if let htmlPath = Bundle.main.path(forResource: "index", ofType: "html", inDirectory: "www"),
+           let htmlString = try? String(contentsOfFile: htmlPath, encoding: .utf8) {
+            webView.loadHTMLString(htmlString, baseURL: URL(string: "https://66mobility.kr/"))
+        } else if let fallback = URL(string: "https://66mobility.kr/") {
+            webView.load(URLRequest(url: fallback))
+        }
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        guard let url = navigationAction.request.url else {
+            decisionHandler(.allow)
+            return
+        }
+        let scheme = (url.scheme ?? "").lowercased()
+        let host = (url.host ?? "").lowercased()
+
+        // Allow internal app baseURL and Kakao/OSRM resources
+        if scheme == "about" || scheme == "data" || scheme == "blob" {
+            decisionHandler(.allow)
+            return
+        }
+        if (scheme == "https" || scheme == "http") && (host == "66mobility.kr" || host.hasSuffix(".66mobility.kr")) {
+            decisionHandler(.allow)
+            return
+        }
+
+        // Open tel:, mailto:, sms:, kakaomap:, tmap:, nmap:, kakaotalk:, pf.kakao.com externally
+        if ["tel", "mailto", "sms", "kakaomap", "kakaotalk", "tmap", "nmap"].contains(scheme)
+            || host.contains("pf.kakao.com") || host.contains("map.kakao.com") {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            decisionHandler(.cancel)
+            return
+        }
+
+        if navigationAction.targetFrame == nil {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            decisionHandler(.cancel)
+            return
+        }
+
+        decisionHandler(.allow)
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        if let url = navigationAction.request.url {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let alert = UIAlertController(title: "육육모빌리티", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "확인", style: .default) { _ in completionHandler() })
+        present(alert, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = UIAlertController(title: "육육모빌리티", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "취소", style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: "확인", style: .default) { _ in completionHandler(true) })
+        present(alert, animated: true)
+    }
+}
