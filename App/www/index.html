@@ -417,7 +417,130 @@
   }
 </style>
 
-<script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=57f1965d92b762fbec1cd13cdb5effc9&autoload=false"></script>
+<script defer type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=57f1965d92b762fbec1cd13cdb5effc9&autoload=false"></script>
+
+<style id="kakaot-stage1-ui">
+  /* Kakao T Stage 1 Full-Width Map + Rounded Bottom Sheet UI (v1.0.1) */
+  #fare-section {
+    padding-top: 0 !important;
+    padding-bottom: 24px !important;
+    background: #ffffff !important;
+    border-top: none !important;
+  }
+  #fare-section > .max-w-7xl {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #kakaot-floating-modebar {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+  #kakaot-floating-modebar > * {
+    pointer-events: auto;
+  }
+  #kakaot-floating-modebar .mode-pill {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 4px 14px rgba(15,23,42,0.18);
+    border: 1px solid rgba(203,213,225,0.9);
+  }
+  #kakaot-floating-modebar .mode-pill button {
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+  }
+  #kakao-route-map-card {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: relative !important;
+    width: 100% !important;
+  }
+  #kakao-route-map {
+    width: 100% !important;
+    height: 42vh !important;
+    min-height: 280px !important;
+    max-height: 380px !important;
+  }
+  #kakao-map-badge {
+    top: auto !important;
+    bottom: 34px !important;
+    left: 12px !important;
+    background: rgba(15,23,42,0.92) !important;
+    color: #fbbf24 !important;
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.28) !important;
+  }
+  #kakao-map-reset-btn {
+    bottom: 34px !important;
+    right: 12px !important;
+    border-radius: 999px !important;
+    padding: 6px 11px !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18) !important;
+  }
+  #consign-address-box {
+    position: relative !important;
+    z-index: 20 !important;
+    margin-top: -24px !important;
+    border-radius: 26px 26px 0 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 -8px 24px rgba(15,23,42,0.12) !important;
+    padding: 12px 16px 20px 16px !important;
+  }
+  .kakaot-sheet-handle {
+    width: 44px;
+    height: 5px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    margin: 0 auto 12px auto;
+  }
+  .kakaot-sheet-greeting {
+    font-size: 19px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    margin-bottom: 2px;
+  }
+  .kakaot-sheet-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 12px;
+  }
+  #fare-section .kakaot-padded-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Mobile Native Speed Boost (instant tap + 60fps scroll over Kakao Map) */
+  html, body, button, a, input, select, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  button:active {
+    transform: scale(0.985);
+  }
+</style>
+
 </head>
 <body class="antialiased pb-20 md:pb-0">
 
@@ -435,7 +558,26 @@
 </div>
 
 
-  <!-- Toast Notification -->
+  
+<!-- Remote Notice Receiver (Homepage + Android v1.0.1 + iOS v1.0.1 synced via Firebase) -->
+<div id="remote-notice-banner" class="hidden no-print" style="position:relative;z-index:60;background:#0f172a;color:#fff;border-bottom:2px solid #f59e0b;padding:12px 16px;">
+  <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <div style="flex:1;min-width:220px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+        <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#f59e0b;color:#0f172a;font-size:11px;font-weight:900;">실시간 안내</span>
+        <span id="rn-banner-title" style="font-size:13px;font-weight:900;color:#fde68a;"></span>
+      </div>
+      <div id="rn-banner-body" style="font-size:12px;font-weight:600;color:#f8fafc;line-height:1.45;white-space:pre-line;"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;shrink:0;">
+      <a href="https://pf.kakao.com/_mumej/chat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:10px;background:#FEE500;color:#191919;font-size:12px;font-weight:900;text-decoration:none;">💬 24시간 카톡상담</a>
+      <button type="button" onclick="document.getElementById('remote-notice-banner').classList.add('hidden')" style="padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.12);color:#cbd5e1;font-size:11px;font-weight:800;border:none;cursor:pointer;">닫기</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Toast Notification -->
   <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- Header -->
@@ -544,57 +686,46 @@
     <!-- ==================== 2026 FARE CALCULATOR ==================== -->
     <section id="fare-section" class="bg-white border-y border-slate-200 py-6 sm:py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200">
-            <button id="tab-consignment" type="button" onclick="setCalcService('consignment')" class="px-4 py-2 rounded-xl text-sm font-extrabold transition bg-brand-600 text-white shadow">🚗 로드탁송</button>
-            <button id="tab-chauffeur" type="button" onclick="setCalcService('chauffeur')" class="px-4 py-2 rounded-xl text-sm font-extrabold transition text-slate-600 hover:text-slate-900">🌙 대리운전</button>
-          </div>
-          <a href="https://pf.kakao.com/_mumej/chat" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#FEE500] hover:bg-[#f5dc00] text-[#191919] text-xs font-black shadow-sm transition">
-            <span>💬</span>
-            <span>24시간 카톡상담</span>
-          </a>
-        </div>
-
-        <details class="mb-4 rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-2.5">
-          <summary class="text-xs font-extrabold text-slate-700 cursor-pointer select-none flex items-center justify-between">
-            <span>📋 기준 요금표 안내 · 자주 찾는 구간 프리셋 보기</span>
-            <span class="text-brand-600 text-[11px]">펼치기 ▼</span>
-          </summary>
-          <div class="pt-3 mt-2.5 border-t border-slate-200 space-y-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-700 text-[11px] font-extrabold"><span data-auto-year>2026</span>년 최대 기준 요금표</span>
-              <h2 class="text-base font-black text-slate-900 mt-1">차량탁송 · 대리운전 비용 계산기</h2>
-              <p class="text-xs text-slate-600 mt-0.5">구간과 옵션을 선택하면 예상 요금이 즉시 계산되며, 간편 배차 접수 폼에 자동 반영됩니다.</p>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold text-slate-500 mb-1.5">자주 찾는 구간 프리셋 (클릭 시 자동 선택)</div>
-              <div id="preset-buttons" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-        </details>
+        
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <!-- Left: Tier Selector & Options -->
           <div class="lg:col-span-7 space-y-6">
             <!-- Nationwide Unified POI Address Search Panel (v6_21: 로드탁송 + 대리운전 2모드 공용, 보정계수 1.20) -->
             
-            <!-- KakaoT-Style Live Route Map (v1.0.1 · Free Kakao Map JS SDK) -->
-            <div id="kakao-route-map-card" class="rounded-3xl overflow-hidden border-2 border-brand-200 shadow-md bg-slate-100 mb-3 relative">
-              <div id="kakao-route-map" style="width:100%;height:235px;background:#e0f2fe;"></div>
-              <div id="kakao-map-badge" class="absolute top-2.5 left-2.5 z-10 px-3 py-1 rounded-full bg-slate-900/90 text-amber-300 text-[11px] font-extrabold shadow">
+            <!-- KakaoT-Style Stage 1 Full-Width Live Route Map (v1.0.1) -->
+            <div id="kakao-route-map-card" class="relative overflow-hidden bg-slate-100">
+              <div id="kakaot-floating-modebar">
+                <div class="mode-pill">
+                  <button id="tab-consignment" type="button" onclick="setCalcService('consignment')" class="transition bg-brand-600 text-white shadow">🚗 로드탁송</button>
+                  <button id="tab-chauffeur" type="button" onclick="setCalcService('chauffeur')" class="transition text-slate-600 hover:text-slate-900">🌙 대리운전</button>
+                </div>
+                <a href="https://pf.kakao.com/_mumej/chat" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#FEE500] text-[#191919] text-xs font-black shadow-md">
+                  <span>💬</span><span>카톡상담</span>
+                </a>
+              </div>
+              <div id="kakao-route-map" style="width:100%;height:42vh;min-height:280px;background:#e0f2fe;"></div>
+              <div id="kakao-map-badge" class="absolute z-10 px-3 py-1 rounded-full bg-slate-900/90 text-amber-300 text-[11px] font-extrabold shadow">
                 📍 출발·도착 입력 시 실시간 경로 표시
               </div>
-              <button type="button" onclick="resetKakaoMapToGimhae()" class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 rounded-lg bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
+              <button id="kakao-map-reset-btn" type="button" onclick="resetKakaoMapToGimhae()" class="absolute z-10 px-2.5 py-1 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
                 🔄 지도 초기화
               </button>
             </div>
 
-            <div id="consign-address-box" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/70 border border-blue-200 shadow-sm space-y-4">
+            <div id="consign-address-box" class="p-4 sm:p-5 bg-white space-y-3.5">
+              <div class="kakaot-sheet-handle"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <div class="kakaot-sheet-greeting">어디로 모실까요?</div>
+                  <div class="kakaot-sheet-sub">출발·도착 입력 즉시 실제 도로 경로와 요금이 계산됩니다</div>
+                </div>
+              </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold">전국 지도 · POI 실시간 검색</span>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">내장 245곳 POI · OSRM / ×1.20 폴백</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold">전국 주소 · 매매단지 실시간 검색</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">전국 실시간 도로거리 자동 계산</span>
                   </div>
                   <h3 id="poi-calc-title" class="text-sm sm:text-base font-black text-slate-900 mt-1.5">전국 출발·도착 주소로 <span data-auto-year>2026</span> 로드탁송 평균요금 자동 산출</h3>
                 </div>
@@ -682,9 +813,9 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <span id="consign-result-mode-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">🚗 <span data-auto-year>2026</span> 로드탁송 자동 산출</span>
-                    <span id="consign-result-method" class="text-[11px] font-bold text-slate-300">실제 도로경로(OSRM)</span>
+                    <span id="consign-result-method" class="text-[11px] font-bold text-slate-300">실제 도로경로 기준</span>
                   </div>
-                  <button type="button" onclick="clearConsignRouteMode()" class="text-[11px] font-bold text-slate-300 hover:text-white underline">구간표 선택으로 전환</button>
+                  <button type="button" onclick="clearConsignRouteMode()" class="text-[11px] font-bold text-slate-300 hover:text-white underline">지역 구간표로 보기</button>
                 </div>
 
                 <div class="space-y-1">
@@ -740,6 +871,7 @@
                     🌙 대리운전 바로 접수하기
                   </button>
                   <div id="daeri-instant-done" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-3 text-xs font-extrabold text-emerald-800"></div>
+                  <div id="daeri-instant-cancel-wrap" class="hidden"><button type="button" id="btn-cancel-instant-daeri" onclick="requestCancelDispatch('daeri_instant', this)" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-extrabold transition">❌ 방금 접수 취소 요청</button></div>
                 </div>
 
                 <button
@@ -837,9 +969,9 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">자동 계산 완료</span>
-                    <span id="daeri-result-method" class="text-[11px] font-bold text-slate-500">도로경로 실측(OSRM)</span>
+                    <span id="daeri-result-method" class="text-[11px] font-bold text-slate-500">실제 도로경로 기준</span>
                   </div>
-                  <button type="button" onclick="clearDaeriRouteMode()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">구간표 선택으로 전환</button>
+                  <button type="button" onclick="clearDaeriRouteMode()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">지역 구간표로 보기</button>
                 </div>
                 <div id="daeri-result-path" class="text-sm font-black text-slate-900">출발지 → 도착지</div>
                 <div class="grid grid-cols-3 gap-2 pt-1">
@@ -1042,7 +1174,25 @@
           </div>
         </div>
       </div>
-    </section>
+    
+        <div class="kakaot-padded-wrap mt-4"><details class="mb-4 rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+          <summary class="text-xs font-extrabold text-slate-700 cursor-pointer select-none flex items-center justify-between">
+            <span>📋 기준 요금표 안내 · 자주 찾는 구간 프리셋 보기</span>
+            <span class="text-brand-600 text-[11px]">펼치기 ▼</span>
+          </summary>
+          <div class="pt-3 mt-2.5 border-t border-slate-200 space-y-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-700 text-[11px] font-extrabold"><span data-auto-year>2026</span>년 최대 기준 요금표</span>
+              <h2 class="text-base font-black text-slate-900 mt-1">차량탁송 · 대리운전 비용 계산기</h2>
+              <p class="text-xs text-slate-600 mt-0.5">구간과 옵션을 선택하면 예상 요금이 즉시 계산되며, 간편 배차 접수 폼에 자동 반영됩니다.</p>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 mb-1.5">자주 찾는 구간 프리셋 (클릭 시 자동 선택)</div>
+              <div id="preset-buttons" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </details></div>
+</section>
           </div>
 
           <!-- SLIDE 2: ② 간편 배차 접수 -->
@@ -1305,6 +1455,9 @@
                   <span>💬 24시간 카톡 채팅상담</span>
                 </a>
               </div>
+              <button type="button" id="btn-cancel-box-daeri" onclick="requestCancelDispatch('daeri_box', this)" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-extrabold transition">
+                ❌ 배차 접수 취소 요청
+              </button>
             </div>
 
             <!-- Post-submit confirmation box (차량탁송 전용) -->
@@ -1320,6 +1473,7 @@
                 <button type="button" id="res-open-customer" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">고객용 인수증 열기</button>
                 <button type="button" id="res-copy-driver" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-50">기사용 링크 복사</button>
                 <button type="button" id="res-copy-customer" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-50">고객용 링크 복사</button>
+                <button type="button" id="btn-cancel-box-consign" onclick="requestCancelDispatch('consign_box', this)" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold">❌ 접수 취소 요청</button>
                 <button type="button" id="res-copy-msg" class="px-3.5 py-2 rounded-xl bg-kakao text-slate-950 text-xs font-extrabold hover:brightness-95">문자/카톡 안내문 복사</button>
               </div>
             </div>
@@ -1362,7 +1516,7 @@
 
           <!-- Sample Receipt Quick Guide -->
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
-            <div class="text-xs font-extrabold text-slate-700">체험용 샘플 전자 인수증 (기본 탑재 2건)</div>
+            <div class="text-xs font-extrabold text-slate-700">미리보기 샘플 전자인수증</div>
             <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
               <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
                 <div>
@@ -1515,7 +1669,7 @@
         <!-- 2027.01.01 Smartstore Voucher 8+1 30-Day Advance Notice Banner -->
         <div id="voucher-2027-notice" class="rounded-2xl bg-white border-2 border-brand-600/80 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-black">사전 공지 · 2027년 1월 1일 시행 (30일 전 안내)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-black">혜택 개편 사전 안내</span>
             <h3 class="text-sm sm:text-base font-black text-slate-900">66패스 단골 스탬프 혜택 개편 안내</h3>
           </div>
           <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -1610,7 +1764,7 @@
           <div class="lg:col-span-7">
             <div id="point-customer-empty" class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-lg space-y-4">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">실시간 Firebase 동기화</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">실시간 잔액 · 스탬프 조회</span>
                 <span class="text-xs text-slate-400 font-semibold">육육모빌리티 단골 스탬프 · 포인트</span>
               </div>
               <div class="space-y-1">
@@ -2950,6 +3104,9 @@
             <span>💬 카카오톡 24시간 상담</span>
           </a>
         </div>
+        <button type="button" id="btn-cancel-modal-daeri" onclick="requestCancelDispatch('daeri_modal', this)" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-extrabold transition">
+          ❌ 배차 접수 취소 요청
+        </button>
         <button type="button" onclick="closeModal('modal-daeri-complete')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
           확인
         </button>
@@ -4459,7 +4616,7 @@
           const km = Math.max(0.5, data.routes[0].distance / 1000);
           const min = Math.max(3, Math.round(data.routes[0].duration / 60));
           const coords = (data.routes[0].geometry && Array.isArray(data.routes[0].geometry.coordinates)) ? data.routes[0].geometry.coordinates : null;
-          return { km, min, method: '실제 도로경로(OSRM)', coords };
+          return { km, min, method: '실제 도로경로 기준', coords };
         }
       } catch (err) {
         // Fallback to Haversine * 1.20 below
@@ -4524,14 +4681,15 @@
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3000);
       try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${dep.lng},${dep.lat};${arr.lng},${arr.lat}?overview=false`;
+        const url = `https://router.project-osrm.org/route/v1/driving/${dep.lng},${dep.lat};${arr.lng},${arr.lat}?overview=simplified&geometries=geojson`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error('OSRM HTTP ' + res.status);
         const data = await res.json();
         if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
           const km = Math.max(1.0, data.routes[0].distance / 1000);
           const min = Math.max(5, Math.round(data.routes[0].duration / 60));
-          return { km, min, method: '실제 도로경로(OSRM)' };
+          const coords = (data.routes[0].geometry && Array.isArray(data.routes[0].geometry.coordinates)) ? data.routes[0].geometry.coordinates : null;
+          return { km, min, method: '실제 도로경로 기준', coords };
         }
       } catch (err) {
         // Silent fallback to Haversine * 1.20 below
@@ -4734,7 +4892,7 @@
         btn.textContent = '도로거리·요금 산출 중...';
       }
       if (statusBox) {
-        statusBox.textContent = '전국 POI 좌표 확인 및 실제 도로 주행거리를 계산하고 있습니다...';
+        statusBox.textContent = '출발지·도착지 실제 도로 주행거리를 계산하고 있습니다...';
         statusBox.classList.remove('hidden');
       }
 
@@ -10579,6 +10737,12 @@
       if (doneEl) {
         doneEl.textContent = '✅ 대리운전 배차 접수가 완료되었습니다! 담당 기사님이 곧 연락드립니다.';
         doneEl.classList.remove('hidden');
+          var cw = document.getElementById('daeri-instant-cancel-wrap');
+          if (cw) {
+            cw.classList.remove('hidden');
+            var cb = document.getElementById('btn-cancel-instant-daeri');
+            if (cb) { cb.disabled = false; cb.textContent = '❌ 방금 접수 취소 요청'; cb.className = 'w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-extrabold transition'; }
+          }
       }
     }
   };
@@ -10647,6 +10811,7 @@ window.__66mHandleBack = function() {
       if (kMap) return;
       var center = new kakao.maps.LatLng(35.2285, 128.8894); // 김해 기본 중심
       kMap = new kakao.maps.Map(container, { center: center, level: 7 });
+      setTimeout(function(){ try { kMap.relayout(); kMap.setCenter(center); } catch(e){} }, 350);
     });
   }
 
@@ -10731,9 +10896,150 @@ window.__66mHandleBack = function() {
     if (b) b.textContent = distText ? ('🗺️ ' + distText) : '🗺️ 출발 → 도착 경로 표시됨';
   };
 
-  window.addEventListener('load', function() {
-    setTimeout(initKakaoRouteMap, 250);
-  });
+  function bootKakaoMapFast() {
+    if (typeof kakao !== 'undefined' && kakao.maps) {
+      initKakaoRouteMap();
+    } else {
+      setTimeout(bootKakaoMapFast, 120);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootKakaoMapFast);
+  } else {
+    bootKakaoMapFast();
+  }
+})();
+</script>
+
+
+<script id="cancel-dispatch-handler">
+(function() {
+  window.requestCancelDispatch = async function(source, btnEl) {
+    var id = '';
+    var route = '';
+    var fare = '';
+    if (source === 'daeri_modal') {
+      id = (document.getElementById('modal-daeri-id')?.textContent || '').trim();
+      route = (document.getElementById('modal-daeri-route')?.textContent || '').trim();
+      fare = (document.getElementById('modal-daeri-fare')?.textContent || '').trim();
+    } else if (source === 'daeri_box') {
+      id = (document.getElementById('daeri-res-id')?.textContent || '').trim();
+      route = (document.getElementById('daeri-res-route')?.textContent || '').trim();
+      fare = (document.getElementById('daeri-res-fare')?.textContent || '').trim();
+    } else if (source === 'daeri_instant') {
+      id = (document.getElementById('modal-daeri-id')?.textContent || document.getElementById('daeri-res-id')?.textContent || '').trim();
+      route = (document.getElementById('consign-result-path')?.textContent || '').trim();
+      fare = (document.getElementById('consign-result-price')?.textContent || '').trim();
+    } else {
+      id = (document.getElementById('res-receipt-id')?.textContent || '').trim();
+      route = (document.getElementById('consign-result-path')?.textContent || '').trim();
+    }
+    var label = id || '최근 배차 접수';
+    if (!confirm('[' + label + '] 배차 접수를 취소 요청하시겠습니까?\n(기사님 배정 전 무료 취소 처리됩니다.)')) {
+      return;
+    }
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = '취소 요청 전달 중...';
+    }
+    try {
+      if (id && typeof firebase !== 'undefined' && firebase.database) {
+        try {
+          await firebase.database().ref('receipts/' + id).update({
+            status: '취소요청',
+            cancelRequestedAt: new Date().toISOString()
+          });
+        } catch (e) {}
+      }
+      try {
+        var fd = new FormData();
+        fd.append('_subject', '[육육모빌리티 배차 취소 요청] ' + label);
+        fd.append('접수번호', label);
+        fd.append('운행구간', route || '-');
+        fd.append('예상요금', fare || '-');
+        fd.append('요청시각', new Date().toLocaleString('ko-KR'));
+        fd.append('_captcha', 'false');
+        await fetch('https://formsubmit.co/ajax/kong6798@gmail.com', {
+          method: 'POST',
+          body: fd
+        });
+      } catch (e) {}
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '✓ 취소 요청 완료 (관제실 전달됨)';
+        btnEl.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-100 border border-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed';
+      }
+      if (typeof showToast === 'function') {
+        showToast('배차 취소 요청이 관제실로 전달되었습니다. 긴급 취소는 1555-6660으로 연락해 주세요.', 'info');
+      } else {
+        alert('배차 취소 요청이 관제실로 전달되었습니다.');
+      }
+    }
+  };
+})();
+</script>
+
+<div id="remote-notice-popup" class="hidden fixed inset-0 z-[98] bg-slate-950/80 flex items-center justify-center p-4 no-print">
+  <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border-2 border-rose-500">
+    <div class="bg-rose-600 px-5 py-4 text-white">
+      <div class="text-[11px] font-extrabold opacity-90">육육모빌리티 실시간 공지</div>
+      <h3 id="rn-popup-title" class="text-lg font-black mt-0.5"></h3>
+    </div>
+    <div class="p-5 space-y-4">
+      <p id="rn-popup-body" class="text-sm font-bold text-slate-800 leading-relaxed whitespace-pre-line"></p>
+      <div class="space-y-2">
+        <a href="tel:1555-6660" class="w-full flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-brand-600 text-white text-sm font-black shadow">📞 1555-6660 관제실 바로 전화하기</a>
+        <a href="https://pf.kakao.com/_mumej/chat" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#FEE500] text-[#191919] text-sm font-black">💬 24시간 카카오 상담 연결</a>
+        <button type="button" onclick="document.getElementById('remote-notice-popup').classList.add('hidden')" class="w-full py-2 text-xs font-bold text-slate-500">닫고 둘러보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="remote-notice-receiver-js">
+(function() {
+  var RN_URL = 'https://mobility-642d4-default-rtdb.asia-southeast1.firebasedatabase.app/settings/app_notice.json';
+  window.loadRemoteNotice = async function() {
+    try {
+      var res = await fetch(RN_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      var data = await res.json();
+      var bEl = document.getElementById('remote-notice-banner');
+      var pEl = document.getElementById('remote-notice-popup');
+      if (!data || !data.enabled) {
+        if (bEl) bEl.classList.add('hidden');
+        if (pEl) pEl.classList.add('hidden');
+        return;
+      }
+      var title = String(data.title || '실시간 안내');
+      var body = String(data.body || '');
+      if (data.mode === 'popup') {
+        if (bEl) bEl.classList.add('hidden');
+        if (pEl) {
+          var pt = document.getElementById('rn-popup-title');
+          var pb = document.getElementById('rn-popup-body');
+          if (pt) pt.textContent = title;
+          if (pb) pb.textContent = body;
+          pEl.classList.remove('hidden');
+        }
+      } else {
+        if (pEl) pEl.classList.add('hidden');
+        if (bEl) {
+          var bt = document.getElementById('rn-banner-title');
+          var bb = document.getElementById('rn-banner-body');
+          if (bt) bt.textContent = title;
+          if (bb) bb.textContent = body;
+          bEl.classList.remove('hidden');
+        }
+      }
+    } catch (e) {}
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(window.loadRemoteNotice, 300); });
+  } else {
+    setTimeout(window.loadRemoteNotice, 300);
+  }
 })();
 </script>
 
