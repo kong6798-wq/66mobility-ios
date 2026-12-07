@@ -557,7 +557,7 @@
 <body class="antialiased pb-20 md:pb-0">
 
 <div id="app-native-topbar" class="no-print">
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div role="button" tabindex="0" onclick="if (typeof window.appRefreshHome === 'function') window.appRefreshHome();" style="display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;" title="홈으로 이동 및 최신 공지 새로고침">
     <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#1e3a8a;border:1.5px solid #f59e0b;color:#fff;font-weight:900;font-size:15px;">66</span>
     <div>
       <div style="font-size:15px;font-weight:900;letter-spacing:-0.3px;line-height:1.15;">육육모빌리티</div>
@@ -720,9 +720,14 @@
               <div id="kakao-map-badge" class="absolute z-10 px-3 py-1 rounded-full bg-slate-900/90 text-amber-300 text-[11px] font-extrabold shadow">
                 📍 출발·도착 입력 시 실시간 경로 표시
               </div>
-              <button id="kakao-map-reset-btn" type="button" onclick="resetKakaoMapToGimhae()" class="absolute z-10 px-2.5 py-1 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
-                🔄 지도 초기화
-              </button>
+              <div class="absolute z-10 flex items-center gap-1.5" style="bottom:12px;right:12px;">
+                <button id="apple-maps-route-btn" type="button" onclick="openCurrentRouteInAppleMaps()" class="px-2.5 py-1 rounded-full bg-slate-900/90 text-white border border-slate-700 text-[11px] font-extrabold shadow">
+                   Apple 지도
+                </button>
+                <button id="kakao-map-reset-btn" type="button" onclick="resetKakaoMapToGimhae()" style="position:static;" class="px-2.5 py-1 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
+                  🔄 지도 초기화
+                </button>
+              </div>
             </div>
 
             <div id="consign-address-box" class="p-4 sm:p-5 bg-white space-y-3.5">
@@ -6680,6 +6685,7 @@
         const safeAddr = escapeHtml(addr);
         return `
           <div class="no-print flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
+            <button type="button" data-addr="${safeAddr}" onclick="openDriverNavi('apple', this)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black transition"> Apple 지도</button>
             <button type="button" data-addr="${safeAddr}" onclick="openDriverNavi('tmap', this)" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black transition">🧭 티맵</button>
             <button type="button" data-addr="${safeAddr}" onclick="openDriverNavi('kakao', this)" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-900 text-[11px] font-black transition">🧭 카카오내비</button>
             <button type="button" data-addr="${safeAddr}" onclick="openDriverNavi('naver', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black transition">🧭 네이버지도</button>
@@ -9533,10 +9539,12 @@
     }
 
     function initCoreSwipeDeck() {
+      // Disabled horizontal touch-swipe deck in Native App Mode (bottom tab bar controls navigation cleanly)
       const viewport = document.getElementById('core-swipe-viewport');
       const track = document.getElementById('core-swipe-track');
-      if (!viewport || !track || viewport.dataset.swipeInitialized === '1') return;
+      if (!viewport || !track) return;
       viewport.dataset.swipeInitialized = '1';
+      return;
 
       let startX = 0;
       let startY = 0;
@@ -10096,10 +10104,41 @@
       });
     }
 
+    window.openCurrentRouteInAppleMaps = function() {
+      try {
+        var depInput = (document.getElementById('consign-dep-input')?.value || document.getElementById('c-departure')?.value || '').trim();
+        var arrInput = (document.getElementById('consign-arr-input')?.value || document.getElementById('c-arrival')?.value || '').trim();
+        var depP = window.__lastConsignDepPlace || null;
+        var arrP = window.__lastConsignArrPlace || null;
+        var url = '';
+        if (depP && arrP && depP.lat && arrP.lat) {
+          url = 'https://maps.apple.com/?saddr=' + depP.lat + ',' + depP.lng + '&daddr=' + arrP.lat + ',' + arrP.lng + '&dirflg=d';
+        } else if (depInput && arrInput) {
+          url = 'https://maps.apple.com/?saddr=' + encodeURIComponent(depInput) + '&daddr=' + encodeURIComponent(arrInput) + '&dirflg=d';
+        } else if (arrP && arrP.lat) {
+          url = 'https://maps.apple.com/?daddr=' + arrP.lat + ',' + arrP.lng + '&q=' + encodeURIComponent(arrInput || '도착지');
+        } else if (arrInput) {
+          url = 'https://maps.apple.com/?q=' + encodeURIComponent(arrInput);
+        } else if (depInput) {
+          url = 'https://maps.apple.com/?q=' + encodeURIComponent(depInput);
+        } else {
+          url = 'https://maps.apple.com/?ll=35.2285,128.8894&q=' + encodeURIComponent('육육모빌리티 (김해 본사)');
+        }
+        window.location.href = url;
+      } catch (e) {
+        window.location.href = 'https://maps.apple.com/?ll=35.2285,128.8894&q=' + encodeURIComponent('육육모빌리티');
+      }
+    };
+
     function launchDriverNaviUrl(provider, addr, place) {
       const nameEnc = encodeURIComponent(addr);
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-      if (provider === 'kakao') {
+      if (provider === 'apple') {
+        const url = place
+          ? `https://maps.apple.com/?daddr=${place.lat},${place.lng}&q=${nameEnc}`
+          : `https://maps.apple.com/?q=${nameEnc}`;
+        window.location.href = url;
+      } else if (provider === 'kakao') {
         const url = place
           ? `https://map.kakao.com/link/to/${nameEnc},${place.lat},${place.lng}`
           : `https://map.kakao.com/link/search/${nameEnc}`;
@@ -10790,7 +10829,21 @@ window.__66mHandleBack = function() {
   var vd = document.getElementById('view-detail');
   var vr = document.getElementById('view-receipts');
   if ((vd && !vd.classList.contains('hidden')) || (vr && !vr.classList.contains('hidden'))) {
-    if (typeof window.appSwitchTab === 'function') window.appSwitchTab('receipt-lookup-section');
+    window.appRefreshHome = function() {
+    try {
+      if (typeof window.appSwitchTab === 'function') {
+        window.appSwitchTab('home-combined');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof window.loadRemoteNotice === 'function') {
+        window.loadRemoteNotice();
+      }
+      if (typeof window.showToast === 'function') {
+        window.showToast('최신 화면으로 새로고침했습니다.', 'info');
+      }
+    } catch (e) {}
+  };
+  if (typeof window.appSwitchTab === 'function') window.appSwitchTab('receipt-lookup-section');
     return true;
   }
   // 3) If on Tab 2 or Tab 3, return to Tab 1 (Home)
@@ -11066,6 +11119,24 @@ window.__66mHandleBack = function() {
   window.addEventListener('pageshow', function() {
     setTimeout(window.loadRemoteNotice, 200);
   });
+  window.addEventListener('focus', function() {
+    setTimeout(window.loadRemoteNotice, 200);
+  });
+
+  if (typeof window.appSwitchTab === 'function' && !window.__rnTabHooked) {
+    window.__rnTabHooked = true;
+    var _origAppSwitchTab = window.appSwitchTab;
+    window.appSwitchTab = function() {
+      var res = _origAppSwitchTab.apply(this, arguments);
+      setTimeout(window.loadRemoteNotice, 100);
+      return res;
+    };
+  }
+  setInterval(function() {
+    if (!document.hidden && typeof window.loadRemoteNotice === 'function') {
+      window.loadRemoteNotice();
+    }
+  }, 20000);
 })();
 </script>
 

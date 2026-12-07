@@ -39,6 +39,17 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
         ])
 
         loadBundledApp()
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleAppDidBecomeActive),
+            name: UIApplication.didBecomeActiveNotification,
+            object: nil
+        )
+    }
+
+    @objc private func handleAppDidBecomeActive() {
+        webView?.evaluateJavaScript("if (typeof window.loadRemoteNotice === 'function') { window.loadRemoteNotice(); }", completionHandler: nil)
     }
 
     private func loadBundledApp() {
@@ -73,8 +84,8 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
         }
 
         // Open tel:, mailto:, sms:, kakaomap:, tmap:, nmap:, kakaotalk:, pf.kakao.com externally
-        if ["tel", "mailto", "sms", "kakaomap", "kakaotalk", "tmap", "nmap"].contains(scheme)
-            || host.contains("pf.kakao.com") || host.contains("map.kakao.com") {
+        if ["tel", "mailto", "sms", "maps", "kakaomap", "kakaotalk", "tmap", "nmap"].contains(scheme)
+            || host.contains("pf.kakao.com") || host.contains("map.kakao.com") || host.contains("maps.apple.com") {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
             decisionHandler(.cancel)
             return
