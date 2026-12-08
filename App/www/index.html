@@ -348,6 +348,41 @@
     overflow-x: hidden !important;
     max-width: 100% !important;
   }
+  .onetap-pay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .onetap-pay-btn {
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onetap-pay-btn.is-active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+  }
+  .onetap-pay-btn .pay-t {
+    font-size: 12px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .onetap-pay-btn.is-active .pay-t {
+    color: #1d4ed8;
+  }
+  .onetap-pay-btn .pay-s {
+    font-size: 10px;
+    font-weight: 800;
+    color: #059669;
+    margin-top: 3px;
+  }
   /* Hide Website-only Header, Hero, SEO Coverage, Footer */
   body > header,
   section.hero-bg,
@@ -720,14 +755,12 @@
               <div id="kakao-map-badge" class="absolute z-10 px-3 py-1 rounded-full bg-slate-900/90 text-amber-300 text-[11px] font-extrabold shadow">
                 📍 출발·도착 입력 시 실시간 경로 표시
               </div>
-              <div class="absolute z-10 flex items-center gap-1.5" style="bottom:12px;right:12px;">
-                <button id="apple-maps-route-btn" type="button" onclick="openCurrentRouteInAppleMaps()" class="px-2.5 py-1 rounded-full bg-slate-900/90 text-white border border-slate-700 text-[11px] font-extrabold shadow">
-                   Apple 지도
-                </button>
-                <button id="kakao-map-reset-btn" type="button" onclick="resetKakaoMapToGimhae()" style="position:static;" class="px-2.5 py-1 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
-                  🔄 지도 초기화
-                </button>
-              </div>
+              <button id="apple-maps-route-btn" type="button" onclick="openCurrentRouteInAppleMaps()" style="position:absolute;top:56px;right:12px;z-index:10;" class="px-2.5 py-1 rounded-full bg-slate-900/90 text-white border border-slate-700 text-[11px] font-extrabold shadow">
+                 Apple 지도
+              </button>
+              <button id="kakao-map-reset-btn" type="button" onclick="resetKakaoMapToGimhae()" style="position:absolute;bottom:34px;right:12px;z-index:10;" class="px-2.5 py-1 rounded-full bg-white/95 border border-slate-300 text-slate-700 text-[11px] font-extrabold shadow">
+                🔄 지도 초기화
+              </button>
             </div>
 
             <div id="consign-address-box" class="p-4 sm:p-5 bg-white space-y-3.5">
@@ -873,11 +906,21 @@
                   </div>
                   <div>
                     <label for="daeri-quick-payment" class="block text-xs font-extrabold text-slate-700 mb-1">결제 방식</label>
-                    <select id="daeri-quick-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                      <option value="카드결제">카드결제</option>
-                      <option value="현금 결제 (3% 할인)">현금 결제 (3% 할인 · 1,000원 절사)</option>
+                    <div id="daeri-onetap-pay-group" class="onetap-pay-grid mb-1">
+                      <button type="button" class="onetap-pay-btn is-active" data-pay-val="현금 결제 (3% 할인)" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
+                        <div class="pay-t">💵 현금</div><div class="pay-s">3% 상시할인</div>
+                      </button>
+                      <button type="button" class="onetap-pay-btn" data-pay-val="계좌이체 (3% 할인)" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
+                        <div class="pay-t">🏦 계좌이체</div><div class="pay-s">3% 상시할인</div>
+                      </button>
+                      <button type="button" class="onetap-pay-btn" data-pay-val="66패스 포인트 결제" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
+                        <div class="pay-t">💳 66패스</div><div class="pay-s" style="color:#1d4ed8;">1초 잔액차감</div>
+                      </button>
+                    </div>
+                    <select id="daeri-quick-payment" class="hidden">
+                      <option value="현금 결제 (3% 할인)" selected>현금 결제 (3% 할인 · 1,000원 절사)</option>
+                      <option value="계좌이체 (3% 할인)">계좌이체 (3% 할인 · 1,000원 절사)</option>
                       <option value="66패스 포인트 결제">66패스 포인트 차감</option>
-                      <option value="계좌이체 / 현금영수증">계좌이체 / 현금영수증</option>
                     </select>
                   </div>
                   <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
@@ -1147,7 +1190,7 @@
                   <span id="calc-discount-price" class="font-bold">-2,000원</span>
                 </div>
                 <div id="calc-cash-discount-row" class="flex justify-between text-emerald-300" style="display:none">
-                  <span>현금 결제 3% 할인 (1,000원 절사)</span>
+                  <span>현금·계좌이체 3% 상시 할인 (1,000원 절사)</span>
                   <span id="calc-cash-discount-price" class="font-bold">-0원</span>
                 </div>
                 <div class="border-t border-slate-700 pt-3 flex items-end justify-between">
@@ -1329,13 +1372,29 @@
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">결제 / 증빙 방식</label>
-                <select id="f-payment" onchange="handleDispatchPaymentChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                  <option value="카드결제">카드결제</option>
-                  <option value="현금 결제 (3% 할인)">현금 결제 (3% 할인 · 1,000원 절사)</option>
+                <div id="dispatch-confirmed-fare-banner" class="mb-3 rounded-2xl bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2 shadow-md">
+                  <div>
+                    <div class="text-[10px] font-extrabold text-amber-300">최종 확정 요금 확인</div>
+                    <div id="dispatch-confirmed-fare-val" class="text-base font-black mt-0.5">요금 계산 또는 입력 시 자동 확정</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold shrink-0">현금·이체 3%할인</span>
+                </div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">결제 방식 (터치 1번 선택)</label>
+                <div id="f-onetap-pay-group" class="onetap-pay-grid mb-1.5">
+                  <button type="button" class="onetap-pay-btn is-active" data-pay-val="현금 결제 (3% 할인)" onclick="selectOneTapPay('f-payment','f-onetap-pay-group',this)">
+                    <div class="pay-t">💵 현금 결제</div><div class="pay-s">3% 상시할인</div>
+                  </button>
+                  <button type="button" class="onetap-pay-btn" data-pay-val="계좌이체 (3% 할인)" onclick="selectOneTapPay('f-payment','f-onetap-pay-group',this)">
+                    <div class="pay-t">🏦 계좌이체</div><div class="pay-s">3% 상시할인</div>
+                  </button>
+                  <button type="button" class="onetap-pay-btn" data-pay-val="66패스 포인트 결제" onclick="selectOneTapPay('f-payment','f-onetap-pay-group',this)">
+                    <div class="pay-t">💳 66패스</div><div class="pay-s" style="color:#1d4ed8;">1초 잔액차감</div>
+                  </button>
+                </div>
+                <select id="f-payment" onchange="handleDispatchPaymentChange()" class="hidden">
+                  <option value="현금 결제 (3% 할인)" selected>현금 결제 (3% 할인 · 1,000원 절사)</option>
+                  <option value="계좌이체 (3% 할인)">계좌이체 (3% 할인 · 1,000원 절사)</option>
                   <option value="66패스 포인트 결제">💳 66패스 포인트 차감</option>
-                  <option value="계좌이체 / 현금영수증">계좌이체 / 현금영수증</option>
-                  <option value="전자세금계산서 발행">전자세금계산서 발행</option>
                 </select>
               </div>
               <div id="dispatch-driver-phone-wrap">
@@ -5259,7 +5318,7 @@
 
     function isCashPaymentMethod(val) {
       const s = String(val || '').trim();
-      return s === CASH_PAYMENT_LABEL || s === '현금' || s.includes('현금 결제');
+      return s === CASH_PAYMENT_LABEL || s === '현금' || s.includes('현금 결제') || s.includes('계좌이체');
     }
 
     function getCurrentFareCalculation(stepDeltaOverride) {
@@ -10829,21 +10888,7 @@ window.__66mHandleBack = function() {
   var vd = document.getElementById('view-detail');
   var vr = document.getElementById('view-receipts');
   if ((vd && !vd.classList.contains('hidden')) || (vr && !vr.classList.contains('hidden'))) {
-    window.appRefreshHome = function() {
-    try {
-      if (typeof window.appSwitchTab === 'function') {
-        window.appSwitchTab('home-combined');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (typeof window.loadRemoteNotice === 'function') {
-        window.loadRemoteNotice();
-      }
-      if (typeof window.showToast === 'function') {
-        window.showToast('최신 화면으로 새로고침했습니다.', 'info');
-      }
-    } catch (e) {}
-  };
-  if (typeof window.appSwitchTab === 'function') window.appSwitchTab('receipt-lookup-section');
+    if (typeof window.appSwitchTab === 'function') window.appSwitchTab('receipt-lookup-section');
     return true;
   }
   // 3) If on Tab 2 or Tab 3, return to Tab 1 (Home)
@@ -11122,21 +11167,67 @@ window.__66mHandleBack = function() {
   window.addEventListener('focus', function() {
     setTimeout(window.loadRemoteNotice, 200);
   });
-
+  window.appRefreshHome = function() {
+    try {
+      if (typeof window.appSwitchTab === 'function') {
+        window.appSwitchTab('home-combined');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof window.loadRemoteNotice === 'function') {
+        window.loadRemoteNotice();
+      }
+      if (typeof window.showToast === 'function') {
+        window.showToast('최신 화면으로 새로고침했습니다.', 'info');
+      }
+    } catch (e) {}
+  };
+  window.selectOneTapPay = function(selectId, groupId, btnEl) {
+    try {
+      var val = btnEl.getAttribute('data-pay-val');
+      var sel = document.getElementById(selectId);
+      if (sel && val) {
+        sel.value = val;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var grp = document.getElementById(groupId);
+      if (grp) {
+        grp.querySelectorAll('.onetap-pay-btn').forEach(function(b) {
+          b.classList.toggle('is-active', b === btnEl);
+        });
+      }
+      if (typeof window.syncConfirmFareBanner === 'function') window.syncConfirmFareBanner();
+    } catch (e) {}
+  };
+  window.syncConfirmFareBanner = function() {
+    try {
+      var bannerVal = document.getElementById('dispatch-confirmed-fare-val');
+      var fFare = document.getElementById('f-fare');
+      var calcPrice = document.getElementById('calc-final-price');
+      if (!bannerVal) return;
+      var v = (fFare && fFare.value && fFare.value.trim()) ? fFare.value.trim() : (calcPrice ? calcPrice.textContent.trim() : '');
+      if (v) bannerVal.textContent = v;
+    } catch (e) {}
+  };
+  setInterval(function() {
+    if (!document.hidden && typeof window.loadRemoteNotice === 'function') {
+      window.loadRemoteNotice();
+    }
+  }, 20000);
+  setInterval(function() {
+    if (!document.hidden && typeof window.syncConfirmFareBanner === 'function') {
+      window.syncConfirmFareBanner();
+    }
+  }, 1000);
   if (typeof window.appSwitchTab === 'function' && !window.__rnTabHooked) {
     window.__rnTabHooked = true;
     var _origAppSwitchTab = window.appSwitchTab;
     window.appSwitchTab = function() {
       var res = _origAppSwitchTab.apply(this, arguments);
       setTimeout(window.loadRemoteNotice, 100);
+      setTimeout(window.syncConfirmFareBanner, 150);
       return res;
     };
   }
-  setInterval(function() {
-    if (!document.hidden && typeof window.loadRemoteNotice === 'function') {
-      window.loadRemoteNotice();
-    }
-  }, 20000);
 })();
 </script>
 
