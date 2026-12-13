@@ -12,7 +12,7 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(red: 15/255, green: 23/255, blue: 42/255, alpha: 1.0)
+        view.backgroundColor = UIColor(red: 11/255, green: 19/255, blue: 43/255, alpha: 1.0)
 
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
@@ -20,8 +20,15 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         config.defaultWebpagePreferences.allowsContentJavaScript = true
+        let nativeFlagScript = WKUserScript(
+            source: "window.__IS_66MOBILITY_NATIVE_APP__ = true;",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: false
+        )
+        config.userContentController.addUserScript(nativeFlagScript)
 
         webView = WKWebView(frame: .zero, configuration: config)
+        webView.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 66MobilityIOSApp"
         webView.translatesAutoresizingMaskIntoConstraints = false
         webView.navigationDelegate = self
         webView.uiDelegate = self

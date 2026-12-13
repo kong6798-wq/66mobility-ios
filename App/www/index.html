@@ -17,7 +17,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>육육모빌리티 | 대리운전어플·탁송어플 추천 · 대리기사·탁송기사 실시간 요금 1555-6660</title>
-  <meta name="description" content="육육모빌리티(66Mobility) 대리운전앱·탁송앱 1555-6660. 전국 대리기사·탁송기사 실시간 요금계산, 현금·계좌이체 3% 상시할인, 66패스, 14장 모바일 전자인수증." />
+  <meta name="description" content="육육모빌리티(66Mobility) 대리운전앱·탁송앱 1555-6660. 전국 대리기사·탁송기사 실시간 요금계산, 현금·계좌이체 10% · 카드·66패스 6% 평생 이월 적립, 14장 모바일 전자인수증." />
   <meta name="keywords" content="대리운전어플, 대리운전앱, 탁송어플, 탁송앱, 대리기사, 탁송기사, 육육모빌리티, 차량탁송, 대리운전, 탁송비용계산기, 탁송요금계산기, 대리운전비용계산기, 대리요금계산기, 차량탁송비용, 대리운전비용, 김해탁송, 부산탁송, 창원탁송, 양산탁송, 울산탁송, 대구탁송, 서울탁송, 경기도탁송, 인천탁송, 수원탁송, 대전탁송, 광주탁송, 전주탁송, 완주탁송, 제주탁송, 수도권탁송, 전국차량탁송, 법인대리운전, 모바일인수증, 중고차탁송, 수입차탁송, 화물차탁송, 전자세금계산서" />
   <meta name="naver-site-verification" content="4df3395a6f0edad3fb2095b91ee2e1a4c7889b65" />
   <link rel="canonical" href="https://66mobility.kr/" />
@@ -398,6 +398,58 @@
       }
     }
   </style>
+
+  <style id="v121-navy-gold-app-theme">
+    /* Premium Deep Navy & Champagne Gold App Theme (Forms 100% Preserved) */
+    header.sticky {
+      background: linear-gradient(135deg, #0b132b 0%, #152244 100%) !important;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45) !important;
+      box-shadow: 0 4px 18px rgba(11, 19, 43, 0.22) !important;
+    }
+    header.sticky a .text-slate-900 { color: #f8fafc !important; }
+    header.sticky a .text-brand-600 { color: #e6c667 !important; }
+    header.sticky nav a { color: #e2e8f0 !important; }
+    header.sticky nav a:hover { color: #f5d076 !important; }
+    #v638-main-tabbar {
+      background: #0f172a !important;
+      border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+    }
+    #v638-main-tabbar .v638-main-tab {
+      color: #94a3b8;
+    }
+    #v638-main-tabbar .v638-main-tab.text-brand-700 {
+      color: #f5d076 !important;
+      border-bottom-color: #d4af37 !important;
+    }
+    html.is-native-app #top-app-download-bar,
+    html.is-native-app #web-app-download-showcase,
+    html.is-native-app #hero-smartstore-voucher-banner,
+    html.is-native-app #hero-btn-smartstore-voucher,
+    html.is-native-app #footer-seo-regions,
+    html.is-native-app #footer-store-links,
+    html.is-native-app footer {
+      display: none !important;
+    }
+    html.is-native-app body {
+      padding-bottom: 72px;
+      background-color: #f8fafc;
+    }
+    .whitespace-nowrap-btn { white-space: nowrap !important; }
+  </style>
+  <script>
+    (function() {
+      try {
+        var ua = (navigator.userAgent || '');
+        var isNat = ua.indexOf('66MobilityIOSApp') !== -1 ||
+          window.__IS_66MOBILITY_NATIVE_APP__ === true ||
+          (window.location && (window.location.protocol === 'file:' || window.location.protocol === 'capacitor:' || window.location.hostname === 'appassets.androidplatform.net')) ||
+          Boolean(window.Capacitor && ((typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) || window.Capacitor.platform === 'android' || window.Capacitor.platform === 'ios'));
+        if (isNat) {
+          document.documentElement.classList.add('is-native-app');
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body class="antialiased pb-20 md:pb-0">
 
@@ -566,22 +618,6 @@
             </a>
           </div>
         </div>
-
-        <!-- Frequent Route Presets (Collapsible Accordion) -->
-        <div id="preset-accordion" class="mb-4 rounded-2xl border border-slate-700/80 bg-[#0f172a] overflow-hidden shadow-md">
-          <button type="button" id="preset-accordion-btn" onclick="togglePresetAccordion()" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-white/10 transition">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-sm">📍</span>
-              <span class="text-xs sm:text-sm font-extrabold text-white truncate">자주 찾는 지역·구간 프리셋 (클릭 시 자동 선택)</span>
-              <span class="px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-[10px] font-black shrink-0">11개</span>
-            </div>
-            <span id="preset-accordion-arrow" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-[11px] font-extrabold text-white shrink-0">펼치기 ▾</span>
-          </button>
-          <div id="preset-accordion-body" class="hidden px-4 pb-4 pt-2 border-t border-white/15 bg-white">
-            <div id="preset-buttons" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <!-- Left: Map, Address Search & Options -->
           <div class="lg:col-span-6 space-y-5">
@@ -604,7 +640,7 @@
               </div>
               <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200">
                 <div class="font-extrabold text-xs text-amber-900 truncate">💳 카드 · 66패스 6% 적립</div>
-                <div class="text-[10px] text-amber-700 truncate">현장·콜센터·스마트스토어 동일</div>
+                <div class="text-[10px] text-amber-700 truncate">현장·콜센터·66패스 동일</div>
               </div>
               <input type="checkbox" id="opt-kakao-discount" class="hidden" />
               <input type="checkbox" id="opt-cash-discount" class="hidden" />
@@ -1145,7 +1181,7 @@
             <!-- Cash 3% Discount Live Preview Panel (shown only when 현금 결제 selected) -->
             <div id="dispatch-cash-preview" class="hidden rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 p-4 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-xs sm:text-sm font-black text-emerald-900">💵 현금 결제 3% 할인 자동 적용 (1,000원 단위 절사)</div>
+                <div class="text-xs sm:text-sm font-black text-emerald-900">💵 현금·계좌이체 10% 포인트 적립 (소멸 없이 평생 이월)</div>
                 <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">현금 결제 예상액 안내</span>
               </div>
               <div class="grid grid-cols-3 gap-2 text-xs bg-white rounded-xl border border-emerald-200 p-2.5">
@@ -1154,7 +1190,7 @@
                   <div id="dcash-base-text" class="font-extrabold text-slate-900 mt-0.5">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold text-slate-500">현금 3% 할인액</div>
+                  <div class="text-[10px] font-bold text-slate-500">적립 예정 포인트</div>
                   <div id="dcash-discount-text" class="font-extrabold text-rose-600 mt-0.5">-</div>
                 </div>
                 <div>
@@ -1178,6 +1214,12 @@
                 <div>
                   <label for="f-point-custom-amount" class="block text-[11px] font-bold text-slate-700 mb-1">차감 포인트 (원/P)</label>
                   <input id="f-point-custom-amount" type="number" min="0" step="1000" placeholder="예상요금 자동반영" oninput="refreshDispatchPointPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <button type="button" onclick="applyPartialPointPreset(3000)" class="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800 hover:bg-emerald-100">3,000P</button>
+                    <button type="button" onclick="applyPartialPointPreset(5000)" class="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800 hover:bg-emerald-100">5,000P</button>
+                    <button type="button" onclick="applyPartialPointPreset(10000)" class="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800 hover:bg-emerald-100">10,000P</button>
+                    <button type="button" onclick="applyPartialPointPreset('all')" class="px-2 py-0.5 rounded-md bg-emerald-700 text-[10px] font-extrabold text-white hover:bg-emerald-800">보유전액</button>
+                  </div>
                 </div>
                 <div class="flex gap-1.5"><button type="button" id="btn-verify-dispatch-point" onclick="verifyDispatchPointAccount()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">잔액 확인</button><button type="button" onclick="sendPointOtpAlimtalk()" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">OTP 인증</button></div>
               </div>
@@ -1194,8 +1236,8 @@
                   <span class="text-slate-700 font-extrabold">차감 후 예상 잔액</span>
                   <span id="dp-after-text" class="font-black text-emerald-700">0P</span>
                 </div>
-                <div id="dp-insufficient-warn" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-700">
-                  보유 포인트가 부족하여 접수가 차단됩니다. 66패스을 충전하거나 다른 결제수단을 선택해 주세요.
+                <div id="dp-insufficient-warn" class="hidden rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] font-extrabold text-amber-800">
+                  보유 포인트만큼만 부분 차감되며, 나머지 차액은 현장·계좌·카드로 결제하실 수 있습니다.
                 </div>
               </div>
             </div>
@@ -1484,7 +1526,7 @@
         <div class="rounded-3xl bg-emerald-800 text-white p-6 shadow-md space-y-2">
           <div id="v638-voucher-stamp-badge" class="text-xs font-extrabold text-emerald-200">💳 카드 · 66패스 혜택</div>
           <div id="v638-voucher-stamp-title" class="text-xl font-black">카드 · 66패스 6% 포인트 적립</div>
-          <p id="v638-voucher-stamp-desc" class="text-xs sm:text-sm text-emerald-100 font-medium">현장·콜센터 카드결제 및 스마트스토어 66패스 결제 시 6% 적립 (소멸 없이 평생 이월·기록)</p>
+          <p id="v638-voucher-stamp-desc" class="text-xs sm:text-sm text-emerald-100 font-medium">현장·콜센터 카드결제 및 66패스 결제 시 6% 적립 (소멸 없이 평생 이월·기록)</p>
         </div>
       </div>
     </section>
@@ -1522,38 +1564,38 @@
               <span class="w-2 h-2 rounded-full bg-[#03C75A]"></span>
               일반 고객 · 66패스 통합 멤버십 · 회원가입 없는 자동 적립
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">⭐ 66패스 잔액 · 단골 스탬프 &amp; 6회 평균 무료혜택 조회</h2>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">💎 66패스 포인트 적립 · 잔액 및 이용내역 조회</h2>
             <p class="text-sm text-slate-600 mt-1">
-              현금·계좌이체·카드·66패스 고객 모두 휴대폰 번호로 배차 접수 시 <strong>단골 스탬프(+1회 · 6회 이용 시 평균 이용금액 1회 무료, 최대 20만 원 한도) · 이용기록</strong>이 자동 누적됩니다. 회원가입 없이 번호 + 4자리 PIN으로 바로 조회하세요.
+              현금·계좌이체 <strong>10%</strong>, 카드·선불 66패스 <strong>6%</strong>가 휴대폰 번호로 자동 적립되며, <strong>소멸 없이 다음 이용 시 즉시 사용</strong>하실 수 있습니다. 회원가입 없이 번호 + 4자리 PIN으로 바로 조회하세요.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-smartstore-voucher" onclick="handleSmartstoreVoucherClick()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#03C75A] hover:bg-[#02b350] text-white font-black text-sm shadow-lg shadow-emerald-600/20 transition">
+            <button type="button" id="btn-smartstore-voucher" onclick="handleSmartstoreVoucherClick()" class="whitespace-nowrap inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#03C75A] hover:bg-[#02b350] text-white font-black text-sm shadow-lg shadow-emerald-600/20 transition">
               <span>🛒 네이버 66패스 구매하기</span>
             </button>
           </div>
         </div>
 
-        <!-- 2027.01.11 66패스 6% 적립 개편 사전 안내 배너 -->
-        <div id="voucher-2027-notice" class="rounded-2xl bg-white border-2 border-brand-600/80 p-4 sm:p-5 shadow-sm space-y-3">
+        <!-- 66패스 통합 포인트 정책 안내 배너 -->
+        <div id="voucher-2027-notice" class="rounded-2xl bg-white border-2 border-emerald-600/80 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-black">혜택 개편 사전 안내</span>
-            <h3 class="text-sm sm:text-base font-black text-slate-900">66패스 단골 스탬프 혜택 개편 안내</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black">통합 포인트 혜택</span>
+            <h3 class="text-sm sm:text-base font-black text-slate-900">66패스 적립 · 사용 안내 (소멸 없이 평생 이월)</h3>
           </div>
           <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <div class="text-[11px] font-extrabold text-slate-500">2027년 1월 10일까지</div>
-              <div class="font-black text-slate-900 mt-0.5">66패스 6+1 무료</div>
-              <div class="text-xs text-slate-600 mt-1">6회 이용 시 7회차 평균금액 1회 무료 (최대 20만 원) · 구매확정 네이버페이 3% 적립</div>
+            <div class="rounded-xl bg-slate-900 text-white p-3.5">
+              <div class="text-[11px] font-extrabold text-emerald-300">💵 현금 · 계좌이체 결제 시</div>
+              <div class="font-black text-white mt-0.5 text-base">이용 요금 10% 포인트 적립</div>
+              <div class="text-xs text-slate-300 mt-1">현장·계좌이체 이용 시 10% 자동 적립 (다음 이용 시 즉시 사용)</div>
             </div>
-            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3">
-              <div class="text-[11px] font-extrabold text-emerald-700">2027년 1월 11일부터 개편</div>
-              <div class="font-black text-emerald-900 mt-0.5">선불 66패스 6% 적립 개편</div>
-              <div class="text-xs text-emerald-800 mt-1">선불 66패스 결제 시 6% 적립 혜택으로 개편 예정 · 현금·계좌이체 3% 상시 할인</div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-3.5">
+              <div class="text-[11px] font-extrabold text-emerald-700">💳 카드 · 선불 66패스 결제 시</div>
+              <div class="font-black text-emerald-950 mt-0.5 text-base">이용 요금 6% 포인트 적립</div>
+              <div class="text-xs text-emerald-800 mt-1">카드·66패스 결제 시 6% 적립 (선불권 구매확정 네이버페이 3% 별도)</div>
             </div>
           </div>
-          <div class="rounded-xl bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-xs font-extrabold text-brand-900">
-            ✅ 현금(3% 할인)·계좌이체 고객은 2027년 1월 11일부터 <span class="text-brand-700 underline">8회 이용 시 9회차에 최근 8회 평균금액 1회 무료(8+1)</span>로 개편됩니다.
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-extrabold text-emerald-950">
+            ✅ 적립된 66패스 포인트는 유효기간이나 소멸 없이 평생 이월되며, <span class="text-emerald-700 underline">다음 배차 접수 시 1P = 1원으로 바로 사용</span>하실 수 있습니다.
           </div>
         </div>
 
@@ -1570,7 +1612,7 @@
             <span class="block sm:inline text-amber-200 font-semibold mt-1 sm:mt-0">(정산 및 부정취소 방지를 위해 구매확정 완료 건부터 충전됩니다)</span>
           </p>
           <p class="text-[11px] sm:text-xs text-emerald-100/90 font-semibold leading-relaxed pt-2 border-t border-white/10">
-            💚 <strong class="text-amber-200">선불상품권 결제 후 구매확정 시 네이버페이 3% 적립:</strong> <strong class="text-white">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다</strong> (배차 이용 시마다 별도 적립되지 않음 · 당사 <strong class="text-amber-300">6+1 단골 스탬프</strong>와 별도 운영).
+            💚 <strong class="text-amber-200">선불상품권 결제 후 구매확정 시 네이버페이 3% 적립:</strong> <strong class="text-white">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다</strong> (배차 이용 시 66패스 포인트 6% 적립과 별도 혜택).
           </p>
         </div>
 
@@ -1594,7 +1636,7 @@
             <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 font-black text-sm flex items-center justify-center shrink-0">③</div>
             <div>
               <div class="text-xs font-extrabold text-slate-900">홈페이지 배차 시 자동 차감</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">잔액 차감 + 6회 평균금액 1회 무료 스탬프</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">보유 포인트 즉시 차감 + 이용 시 6% 추가 적립</div>
             </div>
           </div>
         </div>
@@ -1632,24 +1674,24 @@
           <div class="lg:col-span-7">
             <div id="point-customer-empty" class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-lg space-y-4">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">실시간 잔액 · 스탬프 조회</span>
-                <span class="text-xs text-slate-400 font-semibold">육육모빌리티 단골 스탬프 · 포인트</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">실시간 66패스 포인트 조회</span>
+                <span class="text-xs text-slate-400 font-semibold">육육모빌리티 66패스 통합 포인트</span>
               </div>
               <div class="space-y-1">
                 <div class="text-xs text-slate-400 font-bold">조회 안내</div>
                 <div class="text-xl sm:text-2xl font-black tracking-tight">전화번호와 4자리 PIN을 입력해 주세요</div>
                 <p class="text-xs text-slate-300 leading-relaxed pt-1">
-                  일반 고객(현금·계좌이체·카드)과 66패스 고객 모두 별도 가입 없이 <strong class="text-emerald-300">전화번호 뒷 4자리</strong>를 초기 PIN으로 66패스 잔액·스탬프·6회 평균 무료혜택 예상액을 바로 조회할 수 있습니다.
+                  일반 고객(현금·계좌이체·카드)과 66패스 고객 모두 별도 가입 없이 <strong class="text-emerald-300">전화번호 뒷 4자리</strong>를 초기 PIN으로 보유 66패스 포인트와 적립·사용 내역을 바로 조회할 수 있습니다.
                 </p>
               </div>
               <div class="grid sm:grid-cols-2 gap-3 pt-2">
                 <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
                   <div class="text-[11px] text-emerald-300 font-bold">선불상품권 결제 후 구매확정 시 네이버페이 3% 적립</div>
-                  <div class="text-xs text-slate-200 font-semibold mt-1">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다 (배차 이용 시마다 별도 적립되지 않음 · 당사 6+1 단골 스탬프와 별도 운영).</div>
+                  <div class="text-xs text-slate-200 font-semibold mt-1">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다 (배차 이용 시 66패스 포인트 6% 적립과 별도 혜택).</div>
                 </div>
                 <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                  <div class="text-[11px] text-amber-300 font-bold">6회 평균금액 1회 무료 (최대 20만 원)</div>
-                  <div class="text-xs text-slate-200 font-semibold mt-1">결제수단 무관 6회 이용 달성 시 평균 이용금액 1회 무료 혜택 자동 계산</div>
+                  <div class="text-[11px] text-emerald-300 font-bold">현금·이체 10% · 카드 6% 평생 이월 적립</div>
+                  <div class="text-xs text-slate-200 font-semibold mt-1">적립된 포인트는 소멸 없이 평생 이월되며, 다음 이용 시 1P = 1원으로 즉시 사용 가능합니다.</div>
                 </div>
               </div>
             </div>
@@ -1681,23 +1723,30 @@
                       <span id="pt-cust-updated" class="text-[10px] text-slate-300"></span>
                     </div>
                   </div>
-                  <div class="sm:col-span-7 rounded-2xl bg-white/10 border border-amber-300/30 p-4 space-y-2.5">
+                  <div class="sm:col-span-7 rounded-2xl bg-white/10 border border-emerald-300/30 p-4 space-y-2.5 flex flex-col justify-between">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-[11px] text-amber-200 font-extrabold leading-snug">⭐ 단골 스탬프 도장 카드 (6회 시 평균금액 1회 무료)</span>
-                      <span id="pt-cust-stamp-count" class="text-xs font-black text-amber-300 shrink-0">0 / 6회</span>
+                      <span class="text-[11px] text-emerald-200 font-extrabold leading-snug">💎 66패스 포인트 적립 · 사용 혜택</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] font-black">소멸 없이 평생 이월</span>
                     </div>
-                    <div id="pt-cust-stamp-dots" class="grid grid-cols-6 gap-1.5"></div>
-                    <div id="pt-cust-avg-benefit-box" class="rounded-xl bg-slate-950/45 border border-amber-300/25 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-                      <div class="text-[11px] text-slate-200 font-bold">
-                        현재 평균 이용금액 <span id="pt-cust-avg-fare" class="text-white font-black">0원</span>
+                    <div class="rounded-xl bg-slate-950/45 border border-emerald-300/25 px-3.5 py-3 space-y-1.5 text-xs">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-300 font-bold">현금 · 계좌이체 결제</span>
+                        <span class="text-emerald-300 font-black">10% 적립</span>
                       </div>
-                      <div class="text-[11px] text-amber-300 font-black">
-                        6회 무료혜택 예상액 <span id="pt-cust-free-benefit">0원</span> <span class="text-[10px] text-amber-200/80 font-bold">(최대 20만 원)</span>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-300 font-bold">카드 · 66패스 결제</span>
+                        <span class="text-emerald-300 font-black">6% 적립</span>
                       </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                      <span id="pt-cust-stamp-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold">6회 달성 시 🎁 평균금액 1회 무료 (최대 20만 원)</span>
-                      <span id="pt-cust-free-coupons" class="text-[11px] text-emerald-200 font-bold">보유 무료 쿠폰: 0장</span>
+                    <div class="text-[11px] text-emerald-100/90 font-semibold">
+                      보유 포인트는 1P = 1원으로 다음 배차 접수 시 바로 차감 사용하실 수 있습니다.
+                    </div>
+                    <div class="hidden">
+                      <span id="pt-cust-stamp-count"></span>
+                      <div id="pt-cust-stamp-dots"></div>
+                      <div id="pt-cust-avg-benefit-box"><span id="pt-cust-avg-fare"></span><span id="pt-cust-free-benefit"></span></div>
+                      <span id="pt-cust-stamp-badge"></span>
+                      <span id="pt-cust-free-coupons"></span>
                     </div>
                   </div>
                 </div>
@@ -1725,7 +1774,7 @@
         </div>
 
         <!-- Dedicated 6+1 Stamp Free Benefit Guide Card (v6_17: visually separated from Smartstore Prepaid Voucher) -->
-        <div id="stamp-benefit-guide-card" class="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-orange-50/70 border-2 border-amber-300/90 shadow-md p-5 sm:p-6 space-y-5">
+        <div id="stamp-benefit-guide-card" class="hidden rounded-3xl bg-gradient-to-br from-amber-50 via-white to-orange-50/70 border-2 border-amber-300/90 shadow-md p-5 sm:p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-200/80">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -1880,10 +1929,10 @@
 
                 <div>
                   <h2 class="text-base sm:text-lg font-black text-white tracking-tight leading-snug">
-                    66패스 선충전 &amp; 6회 이용 시 평균금액 1회 무료 (최대 20만 원)
+                    66패스 선충전 &amp; 현금·이체 10% · 카드 6% 포인트 적립
                   </h2>
                   <p class="text-xs sm:text-[13px] text-emerald-100/85 font-medium mt-1 leading-relaxed">
-                    1만 · 5만 · 10만 · 15만 · 20만 · 25만 · 30만 · 35만 원권 판매 · 법인·단골 카드결제 OK · <strong class="text-amber-200">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다</strong> (배차 이용 시마다 별도 적립되지 않음 · 당사 6+1 단골 스탬프와 별도 운영).
+                    1만 · 5만 · 10만 · 15만 · 20만 · 25만 · 30만 · 35만 원권 판매 · 법인·단골 카드결제 OK · <strong class="text-amber-200">66패스 선불상품권 결제 후 구매확정 시 1회 네이버페이 3% 포인트가 적립됩니다</strong> (배차 이용 시 66패스 포인트 6% 적립과 별도 혜택).
                   </p>
                 </div>
 
@@ -1894,7 +1943,7 @@
                     <span aria-hidden="true">↗</span>
                   </button>
                   <button type="button" id="hero-btn-point-lookup" onclick="scrollToPointLookup()" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.99] border border-emerald-300/35 text-emerald-100 font-extrabold text-xs sm:text-sm transition">
-                    <span>⭐ 내 66패스·스탬프 조회</span>
+                    <span>💎 내 66패스 포인트 조회</span>
                     <span aria-hidden="true">↓</span>
                   </button>
                 </div>
@@ -1918,14 +1967,14 @@
                   <span class="px-2 py-0.5 rounded-md bg-kakao text-slate-950 text-xs font-black shrink-0 mt-0.5">혜택 1</span>
                   <div>
                     <div class="font-bold text-sm text-white">카카오톡 채널 추가 시 첫 이용 10% 즉시할인 (1회 한정)</div>
-                    <div class="text-xs text-slate-300 mt-0.5">2만원 이상 첫 이용 시 1회 한정 적용 · 2회차부터 6+1 단골 혜택</div>
+                    <div class="text-xs text-slate-300 mt-0.5">2만원 이상 첫 이용 시 1회 한정 적용 · 이후 66패스 포인트 자동 적립</div>
                   </div>
                 </div>
                 <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
                   <span class="px-2 py-0.5 rounded-md bg-sky-400 text-slate-950 text-xs font-black shrink-0 mt-0.5">혜택 2</span>
                   <div>
-                    <div class="font-bold text-sm text-white">6회 이용 시 평균금액 1회 무료 (최대 20만 원)</div>
-                    <div class="text-xs text-slate-300 mt-0.5">2만원 이상 이용 건 적립 · 단골 및 법인 고객 추천</div>
+                    <div class="font-bold text-sm text-white">현금·계좌이체 10% · 카드 6% 평생 이월 적립</div>
+                    <div class="text-xs text-slate-300 mt-0.5">소멸 없이 누적 · 다음 이용 시 즉시 사용 (단골 및 법인 고객 추천)</div>
                   </div>
                 </div>
                 <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
@@ -1964,8 +2013,14 @@
       </div>
     </section>
 
-    <!-- Billing & Proof Detail Cards (NEW) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Billing & Proof Detail Cards (1-line collapsible) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <details class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4">
+        <summary class="flex items-center justify-between gap-2 cursor-pointer font-extrabold text-sm text-slate-900 list-none">
+          <span>💳 결제 · 증빙 · 법인 후불 정산 안내</span>
+          <span class="text-xs font-bold text-brand-700 px-2.5 py-1 rounded-lg bg-slate-100">자세히 보기 ▾</span>
+        </summary>
+        <div class="pt-5">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">PAYMENT &amp; TAX PROOF</span>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">결제 · 증빙 · 법인 정산 안내</h2>
@@ -2005,11 +2060,19 @@
           <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">거래처 등록 시 매월 이용 내역 통합 정리 및 월말 일괄 후불 정산을 지원합니다.</p>
         </div>
       </div>
+        </div>
+      </details>
     </section>
 
     <!-- ==================== STATIC SEO SERVICE COVERAGE & VEHICLE GUIDE ==================== -->
-    <section id="service-coverage-section" class="bg-white border-t border-slate-200 py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section id="service-coverage-section" class="bg-white border-t border-slate-200 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <details class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer font-extrabold text-sm text-slate-900 list-none">
+            <span>🗺️ 전국 운행 노선 · 전차종 확대보험 · 기업 정산 안내</span>
+            <span class="text-xs font-bold text-brand-700 px-2.5 py-1 rounded-lg bg-white border border-slate-200">자세히 보기 ▾</span>
+          </summary>
+          <div class="pt-5 space-y-6">
         <div class="max-w-3xl">
           <span class="text-xs font-extrabold text-brand-600 uppercase tracking-wider">NATIONWIDE COVERAGE &amp; VEHICLES</span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">김해·부산·창원·경남 ↔ 전국 차량탁송 노선 및 취급 차종 안내</h2>
@@ -2058,6 +2121,8 @@
             </ul>
           </article>
         </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -2215,7 +2280,7 @@
             <div id="d-fare-payment" class="font-extrabold text-slate-900 mt-1"></div>
             <div id="d-cash-breakdown" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs space-y-1">
               <div class="flex justify-between text-slate-600"><span>기준 요금</span><span id="d-cash-base" class="font-bold text-slate-900">-</span></div>
-              <div class="flex justify-between text-rose-600"><span>현금 3% 할인액 (1,000원 절사)</span><span id="d-cash-disc" class="font-bold">-</span></div>
+              <div class="flex justify-between text-rose-600"><span>현금·계좌 10% 적립 예정</span><span id="d-cash-disc" class="font-bold">-</span></div>
               <div class="flex justify-between text-emerald-800 border-t border-emerald-200 pt-1"><span>현금 결제 예상액 (현장 수령)</span><span id="d-cash-final" class="font-black">-</span></div>
             </div>
           </div>
@@ -2315,42 +2380,31 @@
         </button>
       </div>
 
-      <!-- Customer Stamp & Avg Free Benefit Live Banner (v6_16: shown immediately when unlocked; compact 1-line on print) -->
-      <div id="d-loyalty-banner" class="hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white border border-amber-400/40 shadow-md p-4 sm:p-5 print-break-avoid">
+      <!-- Customer 66Pass Point Live Banner (unified single card; compact 1-line on print) -->
+      <div id="d-loyalty-banner" class="hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white border border-emerald-400/40 shadow-md p-4 sm:p-5 print-break-avoid">
         <!-- Print-only clean 1-line summary -->
         <div id="d-loyalty-print-line" class="hidden print-only-loyalty items-center justify-between gap-3 text-xs font-bold text-slate-800"></div>
         <!-- Screen full visual banner -->
         <div class="print-hide-detail space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">⭐ 단골 스탬프 · 6회 평균 무료혜택</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">💎 66패스 포인트 · 소멸 없이 평생 이월</span>
               <span id="d-loyalty-earned-pill" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold"></span>
             </div>
             <span id="d-loyalty-visits" class="text-[11px] font-bold text-slate-300">누적 이용 0회</span>
           </div>
 
-          <div class="grid sm:grid-cols-12 gap-3 items-center">
-            <div class="sm:col-span-7 rounded-2xl bg-white/10 border border-white/15 px-3.5 py-3 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-amber-200">실시간 단골 스탬프 (6회 이용 시 평균금액 1회 무료)</span>
-                <span id="d-loyalty-stamp-count" class="text-sm font-black text-amber-300">0 / 6회 적립</span>
-              </div>
-              <div id="d-loyalty-stamp-dots" class="flex items-center gap-2 flex-wrap"></div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-emerald-200">현재 보유 66패스 포인트</div>
+              <div id="d-loyalty-balance" class="text-2xl font-black text-white tracking-tight mt-0.5">0P</div>
             </div>
-            <div class="sm:col-span-5 rounded-2xl bg-white/10 border border-white/15 px-3.5 py-3 flex flex-col justify-between gap-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-amber-200">6회 평균 무료혜택 예상액</span>
-                <span class="text-[10px] font-bold text-slate-300">최대 20만 원 한도</span>
-              </div>
-              <div id="d-loyalty-free-benefit" class="text-xl sm:text-2xl font-black text-amber-300 tracking-tight">0원</div>
-              <div class="flex items-center justify-between gap-2 text-[11px] border-t border-white/10 pt-1.5">
-                <span class="text-emerald-200 font-bold">66패스 잔액</span>
-                <span id="d-loyalty-balance" class="font-black text-white">0P</span>
-              </div>
-              <div id="d-loyalty-benefit-badge" class="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold">
-                6회 달성 시 🎁 평균금액 1회 무료 (최대 20만 원)
-              </div>
-            </div>
+            <button type="button" onclick="navigateTo('#/'); setTimeout(() => switchMainPageTab('benefits'), 120);" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition no-print">
+              내 이용내역 · 포인트 조회 ›
+            </button>
+          </div>
+          <div id="d-loyalty-benefit-badge" class="text-[11px] font-bold text-emerald-100/90">
+            현금·계좌이체 10% · 카드 6% 자동 적립 · 다음 이용 시 즉시 사용 가능
           </div>
         </div>
       </div>
@@ -2936,7 +2990,7 @@
           <ul class="list-disc pl-5 space-y-1 text-slate-600">
             <li>배차 전 취소 시 별도의 취소 수수료가 발생하지 않습니다.</li>
             <li>기사 배정 및 출발 후 고객 사유로 취소하는 경우, 이동 거리 및 현장 상황에 따라 실비(출장비)가 발생할 수 있습니다.</li>
-            <li><strong class="text-slate-900">유료 66패스 미사용 잔액 환불:</strong> 네이버 스마트스토어에서 유료로 구매한 66패스의 미사용 잔액 환불은 스마트스토어 결제·환불 정책 및 공정거래위원회 표준 기준에 따릅니다.</li>
+            <li><strong class="text-slate-900">선불 66패스 미사용 잔액 환불:</strong> 유료로 선불 충전한 66패스의 미사용 잔액 환불은 결제·환불 정책 및 공정거래위원회 표준 기준에 따릅니다.</li>
             <li><strong class="text-slate-900">적립·전환 포인트 환급 불가:</strong> 이용 적립(10%·6%) 및 기존 스탬프 전환으로 부여된 포인트는 요금 차감 전용이며 현금 환급(계좌이체) 및 타인 양도가 불가합니다.</li>
           </ul>
         </div>
@@ -2996,14 +3050,14 @@
             <span id="modal-daeri-fare" class="font-extrabold text-brand-700 text-right"></span>
           </div>
         </div>
-        <!-- Daeri Stamp & Avg Free Benefit Banner (v6_16) -->
-        <div id="modal-daeri-loyalty-banner" class="hidden rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-950 text-white border border-amber-400/40 p-3.5 space-y-2">
-          <div id="modal-daeri-loyalty-headline" class="text-xs sm:text-sm font-black text-amber-300">⭐ 단골 스탬프 1/6회 적립 완료</div>
+        <!-- Daeri 66Pass Point Banner -->
+        <div id="modal-daeri-loyalty-banner" class="hidden rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-950 text-white border border-emerald-400/40 p-3.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <div id="modal-daeri-loyalty-dots" class="flex items-center gap-1.5"></div>
-            <span id="modal-daeri-loyalty-balance" class="text-xs font-black text-emerald-300">66패스 잔액 0P</span>
+            <div id="modal-daeri-loyalty-headline" class="text-xs sm:text-sm font-black text-emerald-300">💎 66패스 포인트 안내</div>
+            <span id="modal-daeri-loyalty-balance" class="text-xs font-black text-white">66패스 잔액 0P</span>
           </div>
-          <div id="modal-daeri-loyalty-sub" class="text-[11px] font-semibold text-slate-200">6회 평균 무료혜택 예상액 0원 (최대 20만 원 한도)</div>
+          <div id="modal-daeri-loyalty-dots" class="hidden"></div>
+          <div id="modal-daeri-loyalty-sub" class="text-[11px] font-semibold text-slate-200">현금·계좌이체 10% · 카드 6% 자동 적립 (다음 이용 시 즉시 사용)</div>
         </div>
         <button type="button" id="modal-daeri-cancel" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold hover:bg-rose-100">🚫 기사 배정 전 접수 취소하기</button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3941,7 +3995,7 @@
         return;
       }
       try {
-        const vr = await fetch('/.netlify/functions/verify-admin', {
+        const vr = await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/verify-admin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ pin: input })
@@ -5370,14 +5424,11 @@
       recalcFare();
     }
 
-    const CASH_PAYMENT_LABEL = '현금 결제 (3% 할인)';
+    const CASH_PAYMENT_LABEL = '현금 결제 (10% 적립)';
 
     function computeCashDiscount(baseAmt) {
       const amt = Math.max(0, Number(baseAmt) || 0);
-      if (amt <= 0) return { baseAmt: 0, cashDiscount: 0, cashFinal: 0 };
-      const cashFinal = Math.floor((amt * 0.97) / 1000) * 1000;
-      const cashDiscount = Math.max(0, amt - cashFinal);
-      return { baseAmt: amt, cashDiscount, cashFinal };
+      return { baseAmt: amt, cashDiscount: 0, cashFinal: amt };
     }
 
     function isCashPaymentMethod(val) {
@@ -5411,6 +5462,17 @@
       if (calcState.service === 'consignment' && vehicleMult > 1) {
         const multiplied = Math.round((rawBasePrice * vehicleMult) / 1000) * 1000;
         surcharge += Math.max(0, multiplied - rawBasePrice);
+        if (vehicleMult >= 1.5) {
+          const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+          const kh = nowKst.getUTCHours();
+          const km = nowKst.getUTCMinutes();
+          const kday = nowKst.getUTCDay();
+          const khhmm = kh * 100 + km;
+          if ((kh >= 22 || kh < 5) || (khhmm >= 1730 && khhmm <= 2030) || kday === 5 || kday === 6) {
+            surcharge += 10000;
+            surchargeLabels.push('대형차 피크 수급(+10,000원)');
+          }
+        }
       }
       const tierLabel = useConsignRoute
         ? `${CURRENT_YEAR} 로드탁송 약 ${calcState.consignDistanceKm.toFixed(1)}km`
@@ -5730,7 +5792,7 @@
         if (r.cashOn) {
           payEl.value = CASH_PAYMENT_LABEL;
         } else if (payEl.value === CASH_PAYMENT_LABEL) {
-          payEl.value = '계좌이체 (3% 할인)';
+          payEl.value = '계좌이체 (10% 적립)';
         }
         handleDispatchPaymentChange();
       }
@@ -6576,8 +6638,7 @@
       }
 
       if (shouldSendAlimtalk) {
-        // 배차 저장은 이미 완료되었으며, 알림톡 실패가 저장을 방해하지 않도록 독립 실행
-        sendDispatchAlimtalkPair(receipt, { isManual: false });
+        await sendDispatchAlimtalkPair(receipt, { isManual: false });
       }
     }
 
@@ -6617,9 +6678,19 @@
       const depAdminEl = document.getElementById('d-admin-departure');
       const arrAdminEl = document.getElementById('d-admin-arrival');
       const targetRecForRoute = (typeof receipts !== 'undefined' && Array.isArray(receipts)) ? receipts.find((x) => x.id === currentDetailId) : null;
+      const routePatch = {};
       if (targetRecForRoute) {
-        if (depAdminEl && depAdminEl.value.trim()) targetRecForRoute.departure = depAdminEl.value.trim();
-        if (arrAdminEl && arrAdminEl.value.trim()) targetRecForRoute.arrival = arrAdminEl.value.trim();
+        if (depAdminEl && depAdminEl.value.trim() && depAdminEl.value.trim() !== targetRecForRoute.departure) {
+          targetRecForRoute.departure = depAdminEl.value.trim();
+          routePatch.departure = targetRecForRoute.departure;
+        }
+        if (arrAdminEl && arrAdminEl.value.trim() && arrAdminEl.value.trim() !== targetRecForRoute.arrival) {
+          targetRecForRoute.arrival = arrAdminEl.value.trim();
+          routePatch.arrival = targetRecForRoute.arrival;
+        }
+        if (Object.keys(routePatch).length > 0) {
+          await patchReceiptFieldsToFirebase(targetRecForRoute, routePatch);
+        }
       }
       const nameEl = document.getElementById('d-admin-driver-name');
       const phoneEl = document.getElementById('d-admin-driver-phone');
@@ -7149,11 +7220,7 @@
       const dAdminStatus = document.getElementById('d-admin-status');
       if (dAdminStatus) dAdminStatus.value = newStatus;
       saveReceiptsLocal();
-      if (receipt._photosCached === false || receipt._signaturesCached === false) {
-        await patchReceiptFieldsToFirebase(receipt, { status: newStatus });
-      } else {
-        await pushReceiptToFirebase(receipt);
-      }
+      await patchReceiptFieldsToFirebase(receipt, { status: newStatus, updatedAt: new Date().toISOString() });
       showToast(`진행 상태가 "${newStatus}"(으)로 변경되었습니다.`, 'success');
     }
 
@@ -8761,6 +8828,19 @@
       return true;
     }
 
+    window.applyPartialPointPreset = function(val) {
+      const inp = document.getElementById('f-point-custom-amount');
+      if (!inp) return;
+      if (val === 'all') {
+        const bal = verifiedDispatchPointAccount ? Number(verifiedDispatchPointAccount.balance || 0) : 0;
+        const fareAmt = parseFareAmount(document.getElementById('f-fare')?.value, '');
+        inp.value = bal > 0 ? String(fareAmt > 0 ? Math.min(bal, fareAmt) : bal) : '';
+      } else {
+        inp.value = String(Number(val) || 0);
+      }
+      refreshDispatchPointPreview();
+    };
+
     function refreshDispatchPointPreview() {
       checkAndApplyFirstUseDiscountLock(document.getElementById('f-customer-phone')?.value, true);
       updateDispatchCashPreview();
@@ -8787,24 +8867,25 @@
         return;
       }
 
-      const deductAmount = parseFareAmount(
-        document.getElementById('f-fare')?.value,
-        document.getElementById('f-point-custom-amount')?.value
-      );
-      const afterBalance = acc.balance - deductAmount;
-      const isInsufficient = deductAmount > 0 && afterBalance < 0;
+      const fareAmt = parseFareAmount(document.getElementById('f-fare')?.value, '');
+      const rawCustom = document.getElementById('f-point-custom-amount')?.value;
+      const requestedDeduct = parseFareAmount(document.getElementById('f-fare')?.value, rawCustom);
+      const actualDeduct = acc.balance > 0 ? Math.min(acc.balance, requestedDeduct) : 0;
+      const remainingCash = Math.max(0, fareAmt - actualDeduct);
+      const afterBalance = Math.max(0, acc.balance - actualDeduct);
+      const isPartial = actualDeduct > 0 && remainingCash > 0;
 
       statusBox.classList.remove('hidden');
       document.getElementById('dp-balance-text').textContent = formatPoints(acc.balance);
-      document.getElementById('dp-deduct-text').textContent = deductAmount > 0 ? `-${formatPoints(deductAmount)}` : '차감 금액 입력 필요';
+      document.getElementById('dp-deduct-text').textContent = actualDeduct > 0
+        ? `-${formatPoints(actualDeduct)}${remainingCash > 0 ? ` (잔액 현장/계좌·카드 ${remainingCash.toLocaleString()}원)` : ''}`
+        : '보유 포인트 없음 (0P)';
       const afterEl = document.getElementById('dp-after-text');
       if (afterEl) {
-        afterEl.textContent = deductAmount > 0
-          ? (isInsufficient ? `부족 (${formatPoints(Math.abs(afterBalance))} 부족)` : formatPoints(afterBalance))
-          : formatPoints(acc.balance);
-        afterEl.className = isInsufficient ? 'font-black text-rose-600' : 'font-black text-emerald-700';
+        afterEl.textContent = formatPoints(afterBalance);
+        afterEl.className = 'font-black text-emerald-700';
       }
-      document.getElementById('dp-insufficient-warn')?.classList.toggle('hidden', !isInsufficient);
+      document.getElementById('dp-insufficient-warn')?.classList.toggle('hidden', !(isPartial || acc.balance <= 0));
     }
 
     function getPointTxBadgeMeta(tx) {
@@ -8937,14 +9018,12 @@
         el.classList.add('hidden');
         return;
       }
-      const stampsText = `${loyaltyInfo.stamps}/${POINT_STAMP_GOAL}회`;
-      const benefitVal = Number(loyaltyInfo.freeBenefitAmount) || 0;
-      const rewardPart = benefitVal > 0
-        ? `6회 평균 무료혜택 예상액 ${formatWon(benefitVal)} (최대 20만 원)`
-        : (loyaltyInfo.isPointPayment ? '66패스 차감 · 스탬프 적립 완료' : '스탬프 적립 완료 (6회 평균 1회 무료)');
+      const leftText = loyaltyInfo.isPointPayment
+        ? '💎 66패스 포인트 결제 차감 완료 (소멸 없이 평생 이월)'
+        : '💎 66패스 포인트 · 현금·이체 10% / 카드 6% 적립 (다음 이용 시 즉시 사용)';
       el.innerHTML = `
-        <span class="text-amber-300">⭐ 단골 스탬프 ${escapeHtml(stampsText)} (${buildStampTextPattern(loyaltyInfo.stamps)}) · ${escapeHtml(rewardPart)}</span>
-        <span class="text-emerald-300">66패스 잔액 ${escapeHtml(formatPoints(loyaltyInfo.balanceAfter))}</span>
+        <span class="text-emerald-300">${escapeHtml(leftText)}</span>
+        <span class="text-white">66패스 잔액 ${escapeHtml(formatPoints(loyaltyInfo.balanceAfter))}</span>
       `;
       el.classList.remove('hidden');
     }
@@ -8960,28 +9039,18 @@
       const dotsEl = document.getElementById('modal-daeri-loyalty-dots');
       const balEl = document.getElementById('modal-daeri-loyalty-balance');
       const subEl = document.getElementById('modal-daeri-loyalty-sub');
-      const benefitVal = Number(loyaltyInfo.freeBenefitAmount) || 0;
 
       if (headlineEl) {
-        if (loyaltyInfo.isPointPayment) {
-          headlineEl.textContent = `⭐ 단골 스탬프 ${loyaltyInfo.stamps}/${POINT_STAMP_GOAL}회 적립 완료 (66패스 차감)`;
-        } else {
-          headlineEl.textContent = `⭐ 단골 스탬프 ${loyaltyInfo.stamps}/${POINT_STAMP_GOAL}회 적립 완료`;
-        }
+        headlineEl.textContent = loyaltyInfo.isPointPayment
+          ? '💎 66패스 포인트 결제 완료'
+          : '💎 66패스 포인트 적립 안내';
       }
-      if (dotsEl) dotsEl.innerHTML = buildStampDotsHtml(loyaltyInfo.stamps, 'sm');
+      if (dotsEl) dotsEl.classList.add('hidden');
       if (balEl) balEl.textContent = `66패스 잔액 ${formatPoints(loyaltyInfo.balanceAfter)}`;
       if (subEl) {
-        if (loyaltyInfo.canUseFreeBenefit) {
-          subEl.textContent = benefitVal > 0
-            ? `🎁 6회 달성! 평균 무료혜택 ${formatWon(benefitVal)} 사용 가능 (최대 20만 원 한도)`
-            : '🎁 6회 달성! 평균 이용금액 1회 무료 혜택을 사용하실 수 있습니다 (최대 20만 원 한도).';
-        } else {
-          const remain = Math.max(1, POINT_STAMP_GOAL - loyaltyInfo.stamps);
-          subEl.textContent = benefitVal > 0
-            ? `6회 평균 무료혜택 예상액 ${formatWon(benefitVal)} (최대 20만 원 한도 · 앞으로 ${remain}회)`
-            : `6회 달성 시 평균 이용금액 1회 무료 (최대 20만 원 한도 · 앞으로 ${remain}회)`;
-        }
+        subEl.textContent = loyaltyInfo.isPointPayment
+          ? '66패스 포인트로 결제가 정상 처리되었습니다. (소멸 없이 평생 이월)'
+          : '현금·계좌이체 10% · 카드 6% 자동 적립 (다음 이용 시 즉시 사용 가능)';
       }
       banner.classList.remove('hidden');
     }
@@ -8994,58 +9063,29 @@
         banner.classList.add('hidden');
         return;
       }
-      const stamps = acc ? (acc.stamps || 0) : (fallback.stamps || 0);
       const balance = acc ? (acc.balance || 0) : (fallback.balanceAfter || 0);
-      const freeCoupons = acc ? (acc.freeCoupons || 0) : (fallback.freeCoupons || 0);
       const totalVisits = acc ? (acc.totalVisits || 0) : (fallback.totalVisits || 1);
-      const canUseFree = stamps >= POINT_STAMP_GOAL || freeCoupons > 0;
-      const benefit = acc
-        ? calculateStampFreeBenefit(acc.stampFares)
-        : {
-            count: fallback.stampFaresCount || (fallback.fareAmount > 0 ? 1 : 0),
-            rawAvg: fallback.avgFare || fallback.fareAmount || 0,
-            benefitAmount: fallback.freeBenefitAmount || Math.min(STAMP_FREE_BENEFIT_CAP, Math.round(fallback.fareAmount || 0)),
-            isCapped: Boolean(fallback.freeBenefitCapped),
-            cap: STAMP_FREE_BENEFIT_CAP
-          };
+      const isPointPay = Boolean(receipt?.pointPayment?.used || fallback?.isPointPayment);
+      const deducted = Number(receipt?.pointPayment?.deductedAmount || 0);
 
-      const countEl = document.getElementById('d-loyalty-stamp-count');
-      const dotsEl = document.getElementById('d-loyalty-stamp-dots');
-      const freeBenefitEl = document.getElementById('d-loyalty-free-benefit');
       const balEl = document.getElementById('d-loyalty-balance');
       const visitsEl = document.getElementById('d-loyalty-visits');
       const badgeEl = document.getElementById('d-loyalty-benefit-badge');
       const earnedPill = document.getElementById('d-loyalty-earned-pill');
       const printLine = document.getElementById('d-loyalty-print-line');
 
-      if (countEl) {
-        countEl.textContent = stamps >= POINT_STAMP_GOAL
-          ? `${stamps} / ${POINT_STAMP_GOAL}회 달성!`
-          : `${stamps} / ${POINT_STAMP_GOAL}회 적립`;
-      }
-      if (dotsEl) dotsEl.innerHTML = buildStampDotsHtml(stamps, 'md');
-      if (freeBenefitEl) {
-        freeBenefitEl.textContent = benefit.benefitAmount > 0
-          ? `${formatWon(benefit.benefitAmount)}${benefit.isCapped ? ' (상한)' : ''}`
-          : '산정 대기';
-      }
       if (balEl) balEl.textContent = formatPoints(balance);
       if (visitsEl) visitsEl.textContent = `누적 이용 ${totalVisits}회`;
       if (badgeEl) {
-        if (canUseFree) {
-          badgeEl.textContent = benefit.benefitAmount > 0
-            ? `🎁 6회 평균 무료혜택 ${formatWon(benefit.benefitAmount)} 사용 가능 (최대 20만 원 한도)`
-            : '🎁 6회 달성! 평균금액 1회 무료 혜택 사용 가능 (최대 20만 원 한도)';
-          badgeEl.className = 'inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shadow-sm';
-        } else {
-          badgeEl.textContent = benefit.benefitAmount > 0
-            ? `6회 달성 시 🎁 약 ${formatWon(benefit.benefitAmount)} 무료 (${Math.max(1, POINT_STAMP_GOAL - stamps)}회 남음 · 최대 20만 원)`
-            : `6회 달성 시 🎁 평균금액 1회 무료 (${Math.max(1, POINT_STAMP_GOAL - stamps)}회 남음 · 최대 20만 원)`;
-          badgeEl.className = 'inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold';
-        }
+        badgeEl.textContent = isPointPay
+          ? '66패스 포인트 결제 적용 건 · 남은 포인트는 소멸 없이 다음 이용 시 즉시 사용 가능합니다.'
+          : '현금·계좌이체 10% · 카드 6% 자동 적립 · 다음 이용 시 즉시 사용 가능';
       }
       if (earnedPill) {
-        if (fallback && fallback.applied) {
+        if (isPointPay && deducted > 0) {
+          earnedPill.textContent = `66패스 -${deducted.toLocaleString()}P 차감 · 잔액 ${formatPoints(balance)}`;
+          earnedPill.classList.remove('hidden');
+        } else if (fallback && fallback.applied) {
           const ep = Number(fallback.earnedPoints || 0);
           earnedPill.textContent = ep > 0
             ? `이번 적립 +${ep.toLocaleString()}P · 총 보유 ${formatPoints(balance)}`
@@ -9056,10 +9096,9 @@
         }
       }
       if (printLine) {
-        const benefitPrint = benefit.benefitAmount > 0 ? `6회 평균 무료혜택 ${formatWon(benefit.benefitAmount)} (최대 20만 원)` : '6회 평균 무료혜택 (최대 20만 원)';
         printLine.innerHTML = `
-          <span>⭐ 단골 스탬프 ${stamps}/${POINT_STAMP_GOAL}회 (${buildStampTextPattern(stamps)}) · ${benefitPrint} · 66패스 잔액 ${formatPoints(balance)}</span>
-          <span>${canUseFree ? '🎁 무료혜택 사용 가능' : `${Math.max(1, POINT_STAMP_GOAL - stamps)}회 남음`}</span>
+          <span>💎 66패스 포인트 잔액 ${formatPoints(balance)} · 소멸 없이 평생 이월</span>
+          <span>${isPointPay && deducted > 0 ? `이번 결제 -${deducted.toLocaleString()}P 차감` : '현금·이체 10% / 카드 6% 적립'}</span>
         `;
       }
       banner.classList.remove('hidden');
@@ -9069,12 +9108,11 @@
       const banner = document.getElementById('d-loyalty-banner');
       if (!banner) return;
       const slimBar = document.getElementById('d-slim-loyalty-bar');
+      if (slimBar) slimBar.classList.add('hidden');
       if (!isAdminAuthenticated && currentDetailRole === 'driver') {
         banner.classList.add('hidden');
-        if (slimBar) slimBar.classList.add('hidden');
         return;
       }
-      if (slimBar) slimBar.classList.remove('hidden');
       const digits = normalizePhoneDigits(receipt?.customerPhone || receipt?.loyaltyInfo?.phoneDigits || '');
       if (digits.length < 10) {
         if (receipt?.loyaltyInfo?.applied) {
@@ -9109,8 +9147,9 @@
       if (!/^[0-9]{4}$/.test(String(pin || '').trim())) {
         return { ok: false, error: '66패스 포인트 결제를 위해 4자리 PIN을 입력해 주세요.' };
       }
-      const deductAmount = parseFareAmount(fareText, customAmount);
-      if (deductAmount <= 0) {
+      const fareTotal = parseFareAmount(fareText, '');
+      const requestedAmount = parseFareAmount(fareText, customAmount);
+      if (requestedAmount <= 0) {
         return { ok: false, error: '차감할 예상 요금(숫자) 또는 차감 포인트를 입력해 주세요.' };
       }
 
@@ -9122,14 +9161,16 @@
       if (String(pin).trim() !== expectedPin) {
         return { ok: false, error: '4자리 PIN이 일치하지 않습니다.' };
       }
-      if (acc.balance < deductAmount) {
+      if (acc.balance <= 0) {
         verifiedDispatchPointAccount = acc;
         refreshDispatchPointPreview();
         return {
           ok: false,
-          error: `포인트 잔액이 부족합니다. (보유 ${formatPoints(acc.balance)} / 필요 ${formatPoints(deductAmount)})`
+          error: '보유 포인트가 0P입니다. 현금·계좌이체 또는 카드 결제를 선택해 주세요.'
         };
       }
+      const deductAmount = Math.min(acc.balance, requestedAmount);
+      const remainingFare = Math.max(0, (fareTotal || requestedAmount) - deductAmount);
 
       if (customerName && !acc.name) acc.name = customerName;
       const balanceBefore = acc.balance;
@@ -10619,8 +10660,15 @@
       receipt.etaUpdatedAt = new Date().toISOString();
       receipt.updatedAt = receipt.etaUpdatedAt;
       if (typeof saveReceiptsLocal === 'function') saveReceiptsLocal();
-      if (typeof pushReceiptToFirebase === 'function') {
-        try { await pushReceiptToFirebase(receipt); } catch (_) {}
+      if (typeof patchReceiptFieldsToFirebase === 'function') {
+        try {
+          await patchReceiptFieldsToFirebase(receipt, {
+            etaTime: receipt.etaTime,
+            etaText: receipt.etaText,
+            etaUpdatedAt: receipt.etaUpdatedAt,
+            updatedAt: receipt.updatedAt
+          });
+        } catch (_) {}
       }
       renderDetailEtaPanel(receipt);
       showToast(`🕒 도착 예정 시간(${receipt.etaText})이 고객 영수증에 실시간 반영되었습니다.`, 'success');
@@ -10632,6 +10680,7 @@
     // ==================== v6.38: 4-TAB PAGE SWITCHING, 2027 SPLIT STAMPS, ADMIN 4-COPY & SCHEDULED ALIMTALK ====================
     function isCapacitorNativeApp() {
       try {
+        if ((navigator.userAgent || '').indexOf('66MobilityIOSApp') !== -1 || window.__IS_66MOBILITY_NATIVE_APP__ === true) return true;
         if (window.location && (
           window.location.protocol === 'file:' ||
           window.location.protocol === 'capacitor:' ||
@@ -10722,25 +10771,15 @@
       };
     })();
 
-    // 2027-01-11 00:00 KST automatic 66pass 6% earn switch
+    // Unified 66Pass 6% / 10% point UI
     function syncV638SplitStampUI() {
-      const is2027 = new Date() >= new Date('2027-01-11T00:00:00+09:00');
       const titleEl = document.getElementById('v638-voucher-stamp-title');
       const descEl = document.getElementById('v638-voucher-stamp-desc');
-      const isApp = isCapacitorNativeApp();
       if (titleEl) {
-        titleEl.textContent = is2027 ? '선불 66패스 6% 적립' : '선불 66패스 6+1 스탬프';
+        titleEl.textContent = '카드 · 66패스 6% 포인트 적립';
       }
       if (descEl) {
-        if (isApp) {
-          descEl.textContent = is2027
-            ? '66패스 잔액 차감 결제 시 6% 적립 혜택 (잔액 무기한 보관)'
-            : '66패스 잔액 조회·차감 지원 · 2027년 1월 11일부터 6% 적립 개편 예정 (무기한 보관)';
-        } else {
-          descEl.textContent = is2027
-            ? '선불 66패스 결제 시 6% 적립 혜택 (잔액 무기한 보관)'
-            : '현금·계좌이체 3% 상시 할인 · 2027년 1월 11일부터 66패스 6% 적립 개편 예정 (무기한 보관)';
-        }
+        descEl.textContent = '카드결제 및 66패스 결제 시 6% 적립 (소멸 없이 평생 이월 · 다음 이용 시 즉시 사용)';
       }
     }
 
@@ -11155,6 +11194,7 @@
   var kMap = null;
   var kMarkers = [];
   var kPolyline = null;
+  var kPolylines = [];
   var kOverlays = [];
 
   function initKakaoRouteMap() {
@@ -11172,7 +11212,8 @@
     kMarkers.forEach(function(m) { try { m.setMap(null); } catch(e) {} });
     kOverlays.forEach(function(o) { try { o.setMap(null); } catch(e) {} });
     if (kPolyline) { try { kPolyline.setMap(null); } catch(e) {} }
-    kMarkers = []; kOverlays = []; kPolyline = null;
+    kPolylines.forEach(function(pl) { try { pl.setMap(null); } catch(e) {} });
+    kMarkers = []; kOverlays = []; kPolyline = null; kPolylines = [];
   }
 
   window.resetKakaoMapToGimhae = function() {
@@ -11182,6 +11223,36 @@
     kMap.setCenter(new kakao.maps.LatLng(35.2285, 128.8894));
     var b = document.getElementById('kakao-map-badge');
     if (b) b.textContent = '📍 출발·도착 입력 시 실시간 경로 표시';
+  };
+
+  window.drawKakaoTrafficSegments = function(segments) {
+    if (!Array.isArray(segments) || !segments.length) return;
+    if (!kMap || typeof kakao === 'undefined' || !kakao.maps) {
+      setTimeout(function() {
+        if (kMap && typeof kakao !== 'undefined' && kakao.maps) window.drawKakaoTrafficSegments(segments);
+      }, 650);
+      return;
+    }
+    if (kPolyline) { try { kPolyline.setMap(null); } catch(e) {} kPolyline = null; }
+    kPolylines.forEach(function(pl) { try { pl.setMap(null); } catch(e) {} });
+    kPolylines = [];
+    var colorMap = { 1: '#ef4444', 2: '#f97316', 3: '#eab308', 4: '#10b981', 6: '#dc2626', 0: '#2563eb' };
+    segments.forEach(function(seg) {
+      if (!seg || !Array.isArray(seg.p) || seg.p.length < 2) return;
+      var path = seg.p.map(function(pt) { return new kakao.maps.LatLng(pt[0], pt[1]); });
+      var isHeavy = (seg.s === 1 || seg.s === 2 || seg.s === 6);
+      var col = colorMap[seg.s] || '#2563eb';
+      var pl = new kakao.maps.Polyline({
+        path: path,
+        strokeWeight: isHeavy ? 7 : 5,
+        strokeColor: col,
+        strokeOpacity: 0.95,
+        strokeStyle: 'solid',
+        zIndex: isHeavy ? 5 : 2
+      });
+      pl.setMap(kMap);
+      kPolylines.push(pl);
+    });
   };
 
   window.updateKakaoRouteMap = function(depLat, depLng, arrLat, arrLng, depLabel, arrLabel, distText, routeCoords) {
@@ -11582,8 +11653,8 @@
         var arr = isDaeri ? calcState.daeriArr : calcState.consignArr;
         if (!dep || !arr || !r0 || !r0.rawSubtotal) return;
         var ctrl = new AbortController();
-        var timer = setTimeout(function() { ctrl.abort(); }, 1500);
-        var res = await fetch('/.netlify/functions/ai-fare', {
+        var timer = setTimeout(function() { ctrl.abort(); }, 6000);
+        var res = await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/ai-fare', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: ctrl.signal,
@@ -11604,8 +11675,30 @@
             window._aiFareResult = ai;
             var pill = document.getElementById('ai-fare-status-pill');
             if (pill && ai.breakdown) {
-              var parts = [ai.breakdown.trafficLabel, ai.breakdown.weatherLabel, ai.breakdown.peakLabel].filter(function(x){ return x && x !== '맑음' && x !== '소통 원활' && x !== '일반 시간대'; });
-              pill.textContent = ai.fallback ? '표준 요금 적용' : (parts.length ? '🤖 AI 보정: ' + parts.join('·') : '🤖 AI 실시간 표준');
+              var parts = [ai.breakdown.trafficLabel, ai.breakdown.weatherLabel, ai.breakdown.peakLabel].filter(function(x){ return x && x !== '맑음' && x !== '소통 원활' && x !== '일반 시간대' && x !== '도로 표준' && x !== '날씨 표준' && x !== '날씨 정상'; });
+              var kNote = (!ai.kakaoLive && ai.kakaoStatus) ? ' (카카오' + ai.kakaoStatus + ')' : ''; pill.textContent = (ai.fallback ? '🤖 AI 표준 폴백' : (parts.length ? '🤖 AI 보정: ' + parts.join('·') : '🤖 AI 실시간 표준')) + kNote;
+            }
+            if (ai.durationMin && Number.isFinite(Number(ai.durationMin)) && typeof formatDurationKo === 'function') {
+              var kmNum = Number(ai.distanceKm || (isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm) || 0);
+              var kmTxt = kmNum.toFixed(1);
+              var durMin = Math.max(1, Math.round(Number(ai.durationMin)));
+              if (ai.kakaoLive) {
+                if (typeof calcState !== 'undefined') {
+                  calcState.consignDurationMin = durMin;
+                  calcState.daeriDurationMin = durMin;
+                  if (kmNum > 0) { calcState.consignDistanceKm = kmNum; calcState.daeriDistanceKm = kmNum; }
+                }
+                var mEl = document.getElementById('consign-result-method');
+                if (mEl) mEl.textContent = '카카오 내비 실시간 교통 기준';
+              }
+              var dtText = '약 ' + kmTxt + 'km · ' + formatDurationKo(durMin) + (ai.kakaoLive ? ' (실시간)' : '');
+              var dtEl = document.getElementById('consign-result-dist-time');
+              if (dtEl) dtEl.textContent = dtText;
+              var badgeEl = document.getElementById('kakao-map-badge');
+              if (badgeEl) badgeEl.textContent = '🗺️ ' + dtText;
+            }
+            if (ai.kakaoLive && Array.isArray(ai.trafficSegments) && ai.trafficSegments.length > 0 && typeof window.drawKakaoTrafficSegments === 'function') {
+              window.drawKakaoTrafficSegments(ai.trafficSegments);
             }
             window.updateDaeriKakaoTierPrices(getCurrentFareCalculation(Number(window._calcStepDelta)||0));
           }
@@ -11624,7 +11717,7 @@
     var otp = String(Math.floor(100000 + Math.random() * 900000));
     window._lastPointOtp = otp;
     try {
-      await fetch('/.netlify/functions/send-alimtalk', {
+      await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/send-alimtalk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'point_otp', data: { customerPhone: phone, otp: otp } })
