@@ -11706,18 +11706,20 @@
         if (!dep || !arr || !r0 || !r0.rawSubtotal) return;
         var ctrl = new AbortController();
         var timer = setTimeout(function() { ctrl.abort(); }, 10000);
-        var res = await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/ai-fare', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ctrl.signal,
-          body: JSON.stringify({
-            service: calcState.service,
-            basePrice: r0.rawSubtotal,
-            depLat: dep.lat, depLng: dep.lng,
-            arrLat: arr.lat, arrLng: arr.lng,
-            distanceKm: isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm,
-            durationMin: isDaeri ? calcState.daeriDurationMin : calcState.consignDurationMin
-          })
+        var aiBase = (window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr');
+        var qs = new URLSearchParams({
+          service: String(calcState.service || ''),
+          basePrice: String(r0.rawSubtotal || 0),
+          depLat: String(dep.lat || ''),
+          depLng: String(dep.lng || ''),
+          arrLat: String(arr.lat || ''),
+          arrLng: String(arr.lng || ''),
+          distanceKm: String((isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm) || 0),
+          durationMin: String((isDaeri ? calcState.daeriDurationMin : calcState.consignDurationMin) || 0)
+        }).toString();
+        var res = await fetch(aiBase + '/.netlify/functions/ai-fare?' + qs, {
+          method: 'GET',
+          signal: ctrl.signal
         });
         clearTimeout(timer);
         if (res.ok) {
