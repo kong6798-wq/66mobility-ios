@@ -1047,6 +1047,10 @@
                       <option value="카드 결제 (6% 적립)">카드 결제 (6% 포인트 적립)</option>
                       <option value="66패스 포인트 결제">66패스 포인트 차감 (6% 적립)</option>
                     </select>
+                    <div id="daeri-earned-point-preview" class="mt-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center justify-between gap-2">
+                      <span>💎 적립 예정 포인트</span>
+                      <span id="daeri-earned-point-val" class="text-emerald-700 font-black">요금 계산 시 자동 표시</span>
+                    </div>
                     <div id="daeri-instant-pin-wrap" class="hidden mt-2 rounded-xl bg-amber-50 border border-amber-300 p-2.5 flex items-center justify-between gap-2">
                       <label for="daeri-quick-pin" class="text-xs font-extrabold text-amber-900 shrink-0">💳 66패스 4자리 PIN *</label>
                       <input id="daeri-quick-pin" type="password" inputmode="numeric" maxlength="4" placeholder="번호 뒷 4자리" oninput="var p=document.getElementById('f-point-pin');if(p){p.value=this.value;if(typeof refreshDispatchPointPreview==='function')refreshDispatchPointPreview();}" class="w-36 px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-sm font-bold tracking-[0.2em] text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
@@ -1181,8 +1185,8 @@
             <!-- Cash 3% Discount Live Preview Panel (shown only when 현금 결제 selected) -->
             <div id="dispatch-cash-preview" class="hidden rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 p-4 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-xs sm:text-sm font-black text-emerald-900">💵 현금·계좌이체 10% 포인트 적립 (소멸 없이 평생 이월)</div>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">현금 결제 예상액 안내</span>
+                <div id="dcash-title-text" class="text-xs sm:text-sm font-black text-emerald-900">💵 현금·계좌이체 10% 포인트 적립 (소멸 없이 평생 이월)</div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">결제 · 적립 예상 안내</span>
               </div>
               <div class="grid grid-cols-3 gap-2 text-xs bg-white rounded-xl border border-emerald-200 p-2.5">
                 <div>
@@ -1191,10 +1195,10 @@
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-slate-500">적립 예정 포인트</div>
-                  <div id="dcash-discount-text" class="font-extrabold text-rose-600 mt-0.5">-</div>
+                  <div id="dcash-discount-text" class="font-extrabold text-emerald-700 mt-0.5">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] font-bold text-emerald-700">현금 결제 예상액</div>
+                  <div id="dcash-final-label" class="text-[10px] font-bold text-emerald-700">결제 예상액</div>
                   <div id="dcash-final-text" class="font-black text-emerald-700 mt-0.5">-</div>
                 </div>
               </div>
@@ -1222,6 +1226,11 @@
                   </div>
                 </div>
                 <div class="flex gap-1.5"><button type="button" id="btn-verify-dispatch-point" onclick="verifyDispatchPointAccount()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">잔액 확인</button><button type="button" onclick="sendPointOtpAlimtalk()" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">OTP 인증</button></div>
+              </div>
+              <div id="dispatch-otp-verify-row" class="hidden rounded-xl bg-white border border-amber-300 p-2.5 flex flex-wrap items-center gap-2">
+                <input id="f-point-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="카톡 6자리 인증번호 입력" class="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold tracking-[0.2em] focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" id="btn-confirm-point-otp" onclick="verifyPointOtpCode()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition">인증 확인</button>
+                <span id="point-otp-verified-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-black">인증완료 ✓</span>
               </div>
               <div id="dispatch-point-status" class="hidden rounded-xl bg-white border border-emerald-200 p-3 text-xs space-y-1.5">
                 <div class="flex items-center justify-between">
@@ -5757,6 +5766,7 @@
       dispatchFareAdjDelta = calcStepDelta;
       if (typeof syncDispatchFareAdjButtons === 'function') syncDispatchFareAdjButtons(adjustedFinal);
       if (typeof updateDispatchCashPreview === 'function') updateDispatchCashPreview();
+      if (typeof window.updateDaeriEarnedPointPreview === 'function') window.updateDaeriEarnedPointPreview();
       if (typeof refreshDispatchPointPreview === 'function') refreshDispatchPointPreview();
       const badge = document.getElementById('form-estimate-badge');
       if (badge && (r.useConsignRoute || r.useDaeriRoute || calcStepDelta !== 0)) {
@@ -6341,6 +6351,7 @@
         const fareText = receipt.fareText || '상담 확정';
 
         window._lastDaeriReceiptId = receipt.id;
+        try { localStorage.setItem('66m_active_customer_dispatch_v1', JSON.stringify({ id: receipt.id, isDaeri: true, route: routeText, fare: fareText, at: Date.now() })); } catch (_) {}
         document.getElementById('daeri-res-id').textContent = receipt.id;
         document.getElementById('daeri-res-route').textContent = routeText;
         document.getElementById('daeri-res-fare').textContent = fareText;
@@ -6359,6 +6370,7 @@
       } else {
         if (daeriBox) daeriBox.classList.add('hidden');
         document.getElementById('res-receipt-id').textContent = receipt.id;
+        try { localStorage.setItem('66m_active_customer_dispatch_v1', JSON.stringify({ id: receipt.id, isDaeri: false, route: `${receipt.departure} → ${receipt.arrival}`, fare: receipt.fareText || '상담 확정', at: Date.now() })); } catch (_) {}
         document.getElementById('res-open-driver').onclick = () => navigateTo(`#/driver/${receipt.id}`);
         document.getElementById('res-open-customer').onclick = () => navigateTo(`#/customer/${receipt.id}`);
         document.getElementById('res-copy-driver').onclick = () => copyReceiptLink('driver', receipt.id);
@@ -6418,6 +6430,9 @@
       target.cancelledAt = nowIso;
       target.cancelledBy = 'customer';
       if (typeof saveReceiptsLocal === 'function') saveReceiptsLocal();
+      try { localStorage.removeItem('66m_active_customer_dispatch_v1'); } catch (_) {}
+      var actBanner = document.getElementById('active-dispatch-restore-bar');
+      if (actBanner) actBanner.classList.add('hidden');
 
       if (typeof appConfig !== 'undefined' && appConfig.syncMode === 'firebase') {
         try {
@@ -8683,8 +8698,7 @@
     function resolveDispatchCashSummary() {
       const payEl = document.getElementById('f-payment');
       const fareEl = document.getElementById('f-fare');
-      const isCash = Boolean(payEl && isCashPaymentMethod(payEl.value));
-      if (!isCash || !fareEl) return { applied: false, baseAmount: 0, discountAmount: 0, finalAmount: 0 };
+      if (!fareEl) return { applied: false, baseAmount: 0, discountAmount: 0, finalAmount: 0 };
       const rawText = fareEl.value.trim();
       let baseAmount = 0;
       const baseMatch = rawText.match(/기준\s*([0-9,]+)\s*원/);
@@ -8700,26 +8714,58 @@
       return { applied: true, baseAmount: info.baseAmt, discountAmount: info.cashDiscount, finalAmount: info.cashFinal };
     }
 
+    window.updateDaeriEarnedPointPreview = function() {
+      const valEl = document.getElementById('daeri-earned-point-val');
+      const payEl = document.getElementById('daeri-quick-payment');
+      if (!valEl || !payEl) return;
+      const payVal = String(payEl.value || '');
+      const isCash = payVal.includes('현금') || payVal.includes('계좌이체');
+      const rate = isCash ? 0.10 : 0.06;
+      const rateLabel = isCash ? '10% · 평생 이월' : '6% · 평생 이월';
+      let fareNum = 0;
+      const fareTxt = document.getElementById('f-fare')?.value || '';
+      fareNum = parseFareAmount(fareTxt, '');
+      if (!fareNum && typeof getCurrentFareCalculation === 'function') {
+        try { fareNum = Number(getCurrentFareCalculation(Number(window._calcStepDelta) || 0).finalPrice || 0); } catch (_) {}
+      }
+      if (fareNum > 0) {
+        const pts = Math.round(fareNum * rate);
+        valEl.textContent = `+${pts.toLocaleString()}P (${rateLabel})`;
+      } else {
+        valEl.textContent = isCash ? '현금·이체 10% 적립' : '카드·66패스 6% 적립';
+      }
+    };
+
     function updateDispatchCashPreview() {
       const payEl = document.getElementById('f-payment');
       const box = document.getElementById('dispatch-cash-preview');
       if (!payEl || !box) return;
-      const isCash = isCashPaymentMethod(payEl.value);
-      box.classList.toggle('hidden', !isCash);
-      if (!isCash) return;
+      const payVal = String(payEl.value || '');
+      const isCash = isCashPaymentMethod(payVal);
+      const rate = isCash ? 0.10 : 0.06;
+      const rateText = isCash ? '10%' : '6%';
+      box.classList.remove('hidden');
+      const titleEl = document.getElementById('dcash-title-text');
+      if (titleEl) {
+        titleEl.textContent = isCash
+          ? '💵 현금·계좌이체 10% 포인트 적립 (소멸 없이 평생 이월)'
+          : '💳 카드·66패스 6% 포인트 적립 (소멸 없이 평생 이월)';
+      }
       const summary = resolveDispatchCashSummary();
       const baseEl = document.getElementById('dcash-base-text');
       const discEl = document.getElementById('dcash-discount-text');
       const finalEl = document.getElementById('dcash-final-text');
-      if (summary.applied) {
+      if (summary.applied && summary.baseAmount > 0) {
+        const earnedPts = Math.round(summary.baseAmount * rate);
         if (baseEl) baseEl.textContent = `${summary.baseAmount.toLocaleString()}원`;
-        if (discEl) discEl.textContent = `-${summary.discountAmount.toLocaleString()}원`;
-        if (finalEl) finalEl.textContent = `${summary.finalAmount.toLocaleString()}원`;
+        if (discEl) discEl.textContent = `+${earnedPts.toLocaleString()}P (${rateText})`;
+        if (finalEl) finalEl.textContent = `${summary.baseAmount.toLocaleString()}원`;
       } else {
-        if (baseEl) baseEl.textContent = '예상/기준 요금 입력 시 자동 계산';
-        if (discEl) discEl.textContent = '-';
+        if (baseEl) baseEl.textContent = '요금 산출 시 자동 계산';
+        if (discEl) discEl.textContent = `${rateText} 적립`;
         if (finalEl) finalEl.textContent = '-';
       }
+      if (typeof window.updateDaeriEarnedPointPreview === 'function') window.updateDaeriEarnedPointPreview();
     }
 
     function applyCashAutoFormatToFareInput() {
@@ -8731,19 +8777,10 @@
         updateDispatchCashPreview();
         return;
       }
-      // If user explicitly typed '현금' (and not '현금영수증') in fare box, auto-recognize cash payment
       if (raw.includes('현금') && !raw.includes('현금영수증') && !isCashPaymentMethod(payEl.value)) {
         payEl.value = CASH_PAYMENT_LABEL;
         handleDispatchPaymentChange();
         return;
-      }
-      if (isCashPaymentMethod(payEl.value) && !raw.includes('현금3%')) {
-        const baseAmt = parseFareAmount(raw, '');
-        if (baseAmt > 0) {
-          fareEl.dataset.cashBaseFare = String(baseAmt);
-          const info = computeCashDiscount(baseAmt);
-          fareEl.value = `${info.cashFinal.toLocaleString()}원 (현금3%할인 · 기준 ${info.baseAmt.toLocaleString()}원)`;
-        }
       }
       updateDispatchCashPreview();
     }
@@ -8756,22 +8793,7 @@
       panel.classList.toggle('hidden', !isPointPay);
       const isCashPay = isCashPaymentMethod(payEl.value);
       const fareEl = document.getElementById('f-fare');
-      if (fareEl && fareEl.value.trim()) {
-        if (isCashPay && !fareEl.value.includes('현금3%')) {
-          const baseAmt = parseFareAmount(fareEl.value, '');
-          if (baseAmt > 0) {
-            fareEl.dataset.cashBaseFare = String(baseAmt);
-            const info = computeCashDiscount(baseAmt);
-            fareEl.value = `${info.cashFinal.toLocaleString()}원 (현금3%할인 · 기준 ${info.baseAmt.toLocaleString()}원)`;
-          }
-        } else if (!isCashPay && fareEl.value.includes('현금3%')) {
-          const summary = resolveDispatchCashSummary();
-          const restoreAmt = summary.baseAmount || Number(fareEl.dataset.cashBaseFare || 0);
-          if (restoreAmt > 0) {
-            fareEl.value = `${restoreAmt.toLocaleString()}원`;
-          }
-        }
-      }
+
       const optCash = document.getElementById('opt-cash-discount');
       if (optCash && optCash.checked !== isCashPay) {
         optCash.checked = isCashPay;
@@ -8985,6 +9007,15 @@
       });
 
       await savePointAccountToFirebase(acc);
+      if (earnedPoints > 0 && typeof window.sendPointBalanceAlimtalk === 'function') {
+        window.sendPointBalanceAlimtalk('point_earn', {
+          customerName: acc.name || customerName || '고객',
+          customerPhone: digits,
+          earnedPoints: earnedPoints,
+          balanceAfter: acc.balance,
+          memo: `${service || '차량탁송'} 이용 적립`
+        });
+      }
       if (loggedCustomerPointDigits === digits) {
         renderCustomerPointDashboard();
       }
@@ -9204,6 +9235,15 @@
       });
 
       await savePointAccountToFirebase(acc);
+      if (deductAmount > 0 && typeof window.sendPointBalanceAlimtalk === 'function') {
+        window.sendPointBalanceAlimtalk('point_deduct', {
+          customerName: acc.name || '고객',
+          customerPhone: digits,
+          deductedPoints: deductAmount,
+          balanceAfter: acc.balance,
+          memo: `${service || '차량탁송'} 요금 결제 차감`
+        });
+      }
       verifiedDispatchPointAccount = acc;
       if (loggedCustomerPointDigits === digits) {
         renderCustomerPointDashboard();
@@ -9367,6 +9407,16 @@
       });
 
       const saved = await savePointAccountToFirebase(acc);
+      if (amountVal > 0 && typeof window.sendPointBalanceAlimtalk === 'function') {
+        window.sendPointBalanceAlimtalk(mode === 'charge' ? 'point_earn' : 'point_deduct', {
+          customerName: acc.name || '고객',
+          customerPhone: digits,
+          earnedPoints: mode === 'charge' ? amountVal : 0,
+          deductedPoints: mode === 'charge' ? 0 : amountVal,
+          balanceAfter: acc.balance,
+          memo: memoRaw || (mode === 'charge' ? '이용 적립' : '요금 결제 차감')
+        });
+      }
       selectedAdminPointDigits = digits;
       renderAdminPointDashboard();
       if (loggedCustomerPointDigits === digits) {
@@ -10188,6 +10238,7 @@
         syncDispatchFareAdjButtons(adjusted);
       }
       if (typeof updateDispatchCashPreview === 'function') updateDispatchCashPreview();
+      if (typeof window.updateDaeriEarnedPointPreview === 'function') window.updateDaeriEarnedPointPreview();
       if (typeof refreshDispatchPointPreview === 'function') refreshDispatchPointPreview();
     }
 
@@ -11169,6 +11220,7 @@
         if (pinWrap) pinWrap.classList.toggle('hidden', val !== '66패스 포인트 결제');
       }
       if (typeof window.syncConfirmFareBanner === 'function') window.syncConfirmFareBanner();
+      if (typeof window.updateDaeriEarnedPointPreview === 'function') window.updateDaeriEarnedPointPreview();
     } catch (e) {}
   };
   window.syncConfirmFareBanner = function() {
@@ -11653,7 +11705,7 @@
         var arr = isDaeri ? calcState.daeriArr : calcState.consignArr;
         if (!dep || !arr || !r0 || !r0.rawSubtotal) return;
         var ctrl = new AbortController();
-        var timer = setTimeout(function() { ctrl.abort(); }, 6000);
+        var timer = setTimeout(function() { ctrl.abort(); }, 10000);
         var res = await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/ai-fare', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -11708,6 +11760,63 @@
   }
 
   // Send 6-digit OTP via LG CNS 10026
+
+  window.verifyPointOtpCode = function() {
+    var inp = document.getElementById('f-point-otp-code');
+    var badge = document.getElementById('point-otp-verified-badge');
+    var entered = String(inp ? inp.value : '').trim();
+    if (!/^[0-9]{6}$/.test(entered)) {
+      showToast('6자리 인증번호를 정확히 입력해 주세요.', 'error');
+      return false;
+    }
+    if (!window._lastPointOtp || entered !== String(window._lastPointOtp)) {
+      showToast('인증번호가 일치하지 않습니다. 다시 확인해 주세요.', 'error');
+      return false;
+    }
+    window._pointOtpVerified = true;
+    if (badge) badge.classList.remove('hidden');
+    if (typeof verifyDispatchPointAccount === 'function') {
+      try { verifyDispatchPointAccount(); } catch (_) {}
+    }
+    showToast('✅ 6자리 본인확인 인증이 완료되었습니다.', 'success');
+    return true;
+  };
+
+  function formatKstShort(iso) {
+    try {
+      const d = iso ? new Date(iso) : new Date();
+      return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (_) { return ''; }
+  }
+  window.sendPointBalanceAlimtalk = async function(type, payload) {
+    try {
+      const mobile = String(payload?.customerPhone || payload?.mobile || '').replace(/\D/g, '');
+      if (mobile.length < 10) return false;
+      const endpoint = (typeof getAlimtalkEndpointUrl === 'function')
+        ? getAlimtalkEndpointUrl()
+        : 'https://66mobility.kr/.netlify/functions/send-alimtalk';
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: type === 'point_deduct' ? 'point_deduct' : 'point_earn',
+          data: {
+            customerName: String(payload?.customerName || '').trim() || '고객',
+            customerPhone: mobile,
+            earnedPoints: Number(payload?.earnedPoints || 0),
+            deductedPoints: Number(payload?.deductedPoints || 0),
+            balanceAfter: Number(payload?.balanceAfter || 0),
+            memo: String(payload?.memo || '').trim()
+          }
+        })
+      });
+      return true;
+    } catch (e) {
+      console.warn('sendPointBalanceAlimtalk skipped:', e);
+      return false;
+    }
+  };
+
   window.sendPointOtpAlimtalk = async function() {
     var phone = (document.getElementById('f-customer-phone')?.value || document.getElementById('daeri-quick-phone')?.value || '').trim();
     if (!phone || phone.replace(/\D/g, '').length < 10) {
@@ -11722,6 +11831,13 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'point_otp', data: { customerPhone: phone, otp: otp } })
       });
+      window._pointOtpVerified = false;
+      var otpRow = document.getElementById('dispatch-otp-verify-row');
+      var otpBadge = document.getElementById('point-otp-verified-badge');
+      var otpInp = document.getElementById('f-point-otp-code');
+      if (otpRow) otpRow.classList.remove('hidden');
+      if (otpBadge) otpBadge.classList.add('hidden');
+      if (otpInp) { otpInp.value = ''; otpInp.focus(); }
       showToast('📱 6자리 본인확인 인증번호(OTP)를 카카오톡으로 발송했습니다.', 'success');
     } catch (_) {
       showToast('OTP 발송 중 오류가 발생했습니다.', 'error');
@@ -11791,6 +11907,50 @@
         if (el) el.classList.add('hidden');
       });
     }
+  });
+})();
+</script>
+
+<script id="v121-active-dispatch-restore">
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      var raw = localStorage.getItem('66m_active_customer_dispatch_v1');
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (!saved || !saved.id || (Date.now() - Number(saved.at || 0)) > 24 * 3600 * 1000) {
+        localStorage.removeItem('66m_active_customer_dispatch_v1');
+        return;
+      }
+      if (typeof receipts !== 'undefined' && Array.isArray(receipts)) {
+        var matched = receipts.find(function(r) { return r && r.id === saved.id; });
+        if (matched && (matched.status === '취소' || matched.status === '접수취소' || matched.status === '완료')) {
+          localStorage.removeItem('66m_active_customer_dispatch_v1');
+          return;
+        }
+      }
+      window._lastDaeriReceiptId = saved.id;
+      var host = document.getElementById('core-swipe-wrapper') || document.getElementById('view-home');
+      if (!host || document.getElementById('active-dispatch-restore-bar')) return;
+      var bar = document.createElement('div');
+      bar.id = 'active-dispatch-restore-bar';
+      bar.className = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 no-print';
+      bar.innerHTML = '<div class="rounded-2xl bg-slate-900 border border-amber-400/50 text-white p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-md">' +
+        '<div class="text-xs leading-snug">' +
+          '<span class="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] mr-1.5">진행 중인 접수</span>' +
+          '<strong class="font-black">' + String(saved.id) + '</strong>' +
+          '<div class="text-slate-300 mt-0.5">' + String(saved.route || '') + ' · ' + String(saved.fare || '') + '</div>' +
+        '</div>' +
+        '<button type="button" id="btn-restore-cancel-dispatch" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shrink-0 transition">🚫 접수 취소 (배정 전)</button>' +
+      '</div>';
+      host.prepend(bar);
+      var btn = document.getElementById('btn-restore-cancel-dispatch');
+      if (btn) {
+        btn.onclick = function() {
+          if (typeof cancelCustomerDispatch === 'function') cancelCustomerDispatch(saved.id);
+        };
+      }
+    } catch (_) {}
   });
 })();
 </script>
