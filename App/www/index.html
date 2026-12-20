@@ -7,7 +7,7 @@
     var ua = navigator.userAgent || '';
     var href = window.location.href || '';
     var hash = window.location.hash || '';
-    if (/KAKAOTALK/i.test(ua) && (hash.indexOf('receipt') !== -1 || href.indexOf('driver') !== -1 || href.indexOf('role=driver') !== -1)) {
+    if (/KAKAOTALK/i.test(ua) && (hash.indexOf('receipt') !== -1 || href.indexOf('driver') !== -1 || href.indexOf('role=driver') !== -1 || href.indexOf('customer') !== -1 || href.indexOf('role=customer') !== -1)) {
       window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(href);
     }
   } catch(e) {}
@@ -16,9 +16,9 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>육육모빌리티 | 대리운전어플·탁송어플 추천 · 대리기사·탁송기사 실시간 요금 1555-6660</title>
-  <meta name="description" content="육육모빌리티(66Mobility) 대리운전앱·탁송앱 1555-6660. 전국 대리기사·탁송기사 실시간 요금계산, 현금·계좌이체 10% · 카드·66패스 6% 평생 이월 적립, 14장 모바일 전자인수증." />
-  <meta name="keywords" content="대리운전어플, 대리운전앱, 탁송어플, 탁송앱, 대리기사, 탁송기사, 육육모빌리티, 차량탁송, 대리운전, 탁송비용계산기, 탁송요금계산기, 대리운전비용계산기, 대리요금계산기, 차량탁송비용, 대리운전비용, 김해탁송, 부산탁송, 창원탁송, 양산탁송, 울산탁송, 대구탁송, 서울탁송, 경기도탁송, 인천탁송, 수원탁송, 대전탁송, 광주탁송, 전주탁송, 완주탁송, 제주탁송, 수도권탁송, 전국차량탁송, 법인대리운전, 모바일인수증, 중고차탁송, 수입차탁송, 화물차탁송, 전자세금계산서" />
+  <title>육육모빌리티 | 전국차량탁송·전국대리운전 · 탁송어플·대리운전어플</title>
+  <meta name="description" content="육육모빌리티(66Mobility) 전국차량탁송·전국대리운전 공식 탁송앱·대리운전앱. 실시간 AI 요금계산, 현금·계좌이체 10% · 66패스 6% 평생 이월 적립, 66 스마트매니저 다차량 접수 및 14장 전자인수증 제공." />
+  <meta name="keywords" content="대리운전어플, 대리운전앱, 탁송어플, 탁송앱, 대리기사, 탁송기사, 육육모빌리티, 차량탁송, 대리운전, 탁송비용계산기, 탁송요금계산기, 대리운전비용계산기, 대리요금계산기, 차량탁송비용, 대리운전비용, 김해탁송, 부산탁송, 창원탁송, 양산탁송, 울산탁송, 대구탁송, 서울탁송, 경기도탁송, 인천탁송, 수원탁송, 대전탁송, 광주탁송, 전주탁송, 완주탁송, 제주탁송, 수도권탁송, 전국차량탁송, 전국대리운전, 법인대리운전, 모바일인수증, 중고차탁송, 수입차탁송, 화물차탁송, 전자세금계산서" />
   <meta name="naver-site-verification" content="4df3395a6f0edad3fb2095b91ee2e1a4c7889b65" />
   <link rel="canonical" href="https://66mobility.kr/" />
 
@@ -28,6 +28,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
+  <meta name="application-name" content="육육모빌리티" />
   <meta property="og:site_name" content="육육모빌리티" />
   <meta property="og:title" content="육육모빌리티 | 김해·부산·창원·전국 차량탁송·대리운전 1555-6660 &amp; 모바일 인수증" />
   <meta property="og:description" content="대표번호 1555-6660 · 직통 010-7371-6660. 김해·부산·창원·양산·경남 및 전국 차량탁송·법인대리운전. 전차종 확대보험 가입 기사 상시 대기, 실시간 탁송비용계산·대리운전비용계산 조회 및 모바일 전자 인수증(출발 7장·도착 7장, 총 14장)·법인 월 후불·전자세금계산서 지원." />
@@ -53,7 +54,7 @@
         "@type": "WebSite",
         "@id": "https://66mobility.kr/#website",
         "name": "육육모빌리티",
-        "alternateName": "육육모빌리티 차량탁송대리운전",
+        "alternateName": ["육육모빌리티 차량탁송대리운전", "66모빌리티", "66Mobility"],
         "url": "https://66mobility.kr/",
         "inLanguage": "ko-KR"
       },
@@ -423,6 +424,7 @@
     }
     html.is-native-app #top-app-download-bar,
     html.is-native-app #web-app-download-showcase,
+    html.is-native-app #receipt-app-install-banner,
     html.is-native-app #hero-smartstore-voucher-banner,
     html.is-native-app #hero-btn-smartstore-voucher,
     html.is-native-app #footer-seo-regions,
@@ -446,6 +448,46 @@
           Boolean(window.Capacitor && ((typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) || window.Capacitor.platform === 'android' || window.Capacitor.platform === 'ios'));
         if (isNat) {
           document.documentElement.classList.add('is-native-app');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script id="v13-cache-buster">
+    (function() {
+      var APP_CACHE_VERSION = '2027.01.01-v1.3.0';
+      try {
+        var prevVer = localStorage.getItem('66m_cache_version');
+        if (prevVer !== APP_CACHE_VERSION) {
+          localStorage.setItem('66m_cache_version', APP_CACHE_VERSION);
+          window.__66mNeedsCacheRefresh = Boolean(prevVer);
+          var hadCleared = false;
+          var tasks = [];
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+            tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs) {
+              return Promise.all(regs.map(function(r) {
+                hadCleared = true;
+                return r.unregister();
+              }));
+            }).catch(function() {}));
+          }
+          if (window.caches && caches.keys) {
+            tasks.push(caches.keys().then(function(keys) {
+              return Promise.all(keys.map(function(k) {
+                hadCleared = true;
+                return caches.delete(k);
+              }));
+            }).catch(function() {}));
+          }
+          if (prevVer && tasks.length > 0) {
+            Promise.all(tasks).then(function() {
+              try {
+                if (hadCleared && sessionStorage.getItem('66m_reloaded_ver') !== APP_CACHE_VERSION) {
+                  sessionStorage.setItem('66m_reloaded_ver', APP_CACHE_VERSION);
+                  window.location.reload();
+                }
+              } catch (_) {}
+            });
+          }
         }
       } catch (_) {}
     })();
@@ -886,7 +928,7 @@
                 </button>
 
                 <div id="consign-result-disclaimer" class="text-[11px] text-slate-300/90 leading-relaxed">
-                  ※ <span data-auto-year>2026</span>년 전국 로드탁송 평균 시세(1,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.
+                  ※ <span data-auto-year>2026</span>년 전국 로드탁송 평균 시세(5,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.
                 </div>
               </div>
             </div>
@@ -1027,24 +1069,21 @@
                   </div>
                   <div>
                     <label for="daeri-quick-payment" class="block text-xs font-extrabold text-slate-700 mb-1">결제 방식</label>
-                    <div id="daeri-onetap-pay-group" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-1">
+                    <div id="daeri-onetap-pay-group" class="grid grid-cols-3 gap-1.5 mb-1">
                       <button type="button" class="onetap-pay-btn is-active" data-pay-val="현금 결제 (10% 적립)" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
                         <div class="pay-t">💵 현금</div><div class="pay-s">10% 적립</div>
                       </button>
                       <button type="button" class="onetap-pay-btn" data-pay-val="계좌이체 (10% 적립)" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
                         <div class="pay-t">🏦 계좌이체</div><div class="pay-s">10% 적립</div>
                       </button>
-                      <button type="button" class="onetap-pay-btn" data-pay-val="카드 결제 (6% 적립)" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
-                        <div class="pay-t">💳 카드</div><div class="pay-s">6% 적립</div>
-                      </button>
                       <button type="button" class="onetap-pay-btn" data-pay-val="66패스 포인트 결제" onclick="selectOneTapPay('daeri-quick-payment','daeri-onetap-pay-group',this)">
                         <div class="pay-t">⭐ 66패스</div><div class="pay-s" style="color:#1d4ed8;">잔액차감·6%</div>
                       </button>
                     </div>
+                    <div class="text-[11px] font-semibold text-slate-500 mt-1">※ 현장·법인카드 결제는 1555-6660 문의 · 평생 이월 포인트는 다음 이용 시 바로 사용 가능</div>
                     <select id="daeri-quick-payment" class="hidden">
                       <option value="현금 결제 (10% 적립)" selected>현금 결제 (10% 포인트 적립)</option>
                       <option value="계좌이체 (10% 적립)">계좌이체 (10% 포인트 적립)</option>
-                      <option value="카드 결제 (6% 적립)">카드 결제 (6% 포인트 적립)</option>
                       <option value="66패스 포인트 결제">66패스 포인트 차감 (6% 적립)</option>
                     </select>
                     <div id="daeri-earned-point-preview" class="mt-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 flex items-center justify-between gap-2">
@@ -1092,6 +1131,10 @@
                   </div>
                 </div>
 
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 flex items-center justify-between gap-2 no-print">
+              <span class="text-xs font-extrabold text-indigo-900">🤖 여러 대(다차량) 접수는 '66 스마트매니저'에게 맡겨주세요</span>
+              <button type="button" onclick="if(typeof openSmartManagerWidget==='function')openSmartManagerWidget('multi');" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black transition">다차량 접수 ›</button>
+            </div>
             <div id="taksong-only-fields" class="space-y-4">
             <details id="fare-tiers-accordion" class="group rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3">
               <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
@@ -1604,8 +1647,27 @@
             </div>
           </div>
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-extrabold text-emerald-950">
-            ✅ 적립된 66패스 포인트는 유효기간이나 소멸 없이 평생 이월되며, <span class="text-emerald-700 underline">다음 배차 접수 시 1P = 1원으로 바로 사용</span>하실 수 있습니다.
+            ✅ 적립된 66패스 포인트는 유효기간이나 소멸 없이 평생 이월되어 <span class="text-emerald-700 underline">다음 이용 시 바로 사용 가능</span>합니다. · 네이버 구매확정 시 66패스 포인트 전환 · 현금 출금·양도 불가 · 현장·법인카드 결제는 1555-6660 문의
           </div>
+          <details id="voucher-terms-details" class="rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 overflow-hidden">
+            <summary class="cursor-pointer select-none px-3.5 py-2.5 font-extrabold text-slate-800 hover:bg-slate-100 flex items-center justify-between gap-2">
+              <span>📄 포인트 적립 및 66패스 이용·환급 약관 보기</span>
+              <span class="text-[11px] font-bold text-slate-500">펼쳐보기</span>
+            </summary>
+            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200 space-y-2 leading-relaxed">
+              <ol class="list-decimal pl-4 space-y-1.5">
+                <li><strong>적립 및 사용:</strong> 서비스 정상 이용 완료 시 결제 수단에 따라 포인트가 적립됩니다(현금·계좌이체 10%, 66패스 6%). 적립된 포인트는 <strong>평생 이월</strong>되며 <strong>다음 이용 시 바로 사용 가능</strong>합니다.</li>
+                <li><strong>66패스 전환 안내:</strong> 네이버 스마트스토어 구매 건은 <strong>네이버 구매확정 시 66패스 포인트 전환</strong> 처리되며, 별도 등록 없이 이용 요금 결제에 사용할 수 있습니다.</li>
+                <li><strong>현금 출금 및 양도 제한:</strong> 서비스 이용 혜택으로 적립된 포인트 및 전환된 66패스 포인트는 <strong>현금 출금·양도 불가</strong>하며, 타인 매매·제3자 계좌 환급이 불가합니다.</li>
+                <li><strong>미사용 66패스 환불:</strong> 구매 후 미사용·구매확정 전 66패스의 환불은 <strong>네이버 스마트스토어 결제 취소</strong>를 통해서만 가능합니다.</li>
+                <li><strong>기타 결제 및 예외 정산:</strong> <strong>현장·법인카드 결제는 1555-6660 문의</strong>를 통해 안내받으실 수 있습니다. 서비스 폐지·중단 등 회사 귀책 사유 또는 정상적인 현금·계좌이체 거래 고객의 정당한 해지 정산 요청에 한해 원결제 내역 확인 후 별도 절차로 처리할 수 있습니다.</li>
+                <li><strong>부정 이용 방지:</strong> 허위·반복 결제, 결제 취소 후 포인트 악용 등 비정상 거래 확인 시 적립 취소·포인트 회수 및 서비스 이용 제한 조치를 할 수 있습니다.</li>
+              </ol>
+              <div class="pt-1">
+                <a href="/privacy.html#pass-terms" class="inline-flex items-center gap-1 font-extrabold text-emerald-700 hover:underline">전체 정책·약관 페이지에서 보기 →</a>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- Prominent Purchase Confirmation Charge Guide Box -->
@@ -1976,7 +2038,7 @@
                   <span class="px-2 py-0.5 rounded-md bg-kakao text-slate-950 text-xs font-black shrink-0 mt-0.5">혜택 1</span>
                   <div>
                     <div class="font-bold text-sm text-white">카카오톡 채널 추가 시 첫 이용 10% 즉시할인 (1회 한정)</div>
-                    <div class="text-xs text-slate-300 mt-0.5">2만원 이상 첫 이용 시 1회 한정 적용 · 이후 66패스 포인트 자동 적립</div>
+                    <div class="text-xs text-slate-300 mt-0.5">2만원 이상 첫 이용 시 1회 한정 · 10% 할인 적용 시 66패스 포인트 적립 불가 (이중 적용 불가)</div>
                   </div>
                 </div>
                 <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
@@ -2182,7 +2244,29 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="detail-role-badge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
-        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">인쇄 / PDF 저장</button>
+        <button type="button" onclick="handleReceiptPrint()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <!-- Customer App Install Banner (Web only, no-print) -->
+    <div id="receipt-app-install-banner" class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 shadow-sm no-print">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">공식 고객용 앱</span>
+          <span class="text-[11px] font-bold text-slate-300">알림톡 대신 앱으로 더 간편하게</span>
+        </div>
+        <p class="text-sm sm:text-base font-black tracking-tight leading-snug">다음 이용 시 바로 쓰는 포인트, 앱에서 1초 확인</p>
+        <p class="text-[11px] text-slate-300 leading-relaxed">평생 이월 적립 · 10초 재접수 · 전자인수증 보관 (현금 출금·양도 불가)</p>
+      </div>
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+        <a href="https://play.google.com/store/apps/details?id=kr.sixtysixmobility.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-black shadow-sm transition">
+          <svg class="w-4 h-4 shrink-0 fill-current text-emerald-600" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.609-1.335zm11.244 11.244l2.927 2.927-10.352 5.934 7.425-8.861zm3.896-2.23l2.608 1.495c.858.492.858 1.742 0 2.234l-2.608 1.495-3.173-3.173 3.173-3.051zM7.428 2.081l10.352 5.934-2.927 2.927-7.425-8.861z"/></svg>
+          <span>Google Play</span>
+        </a>
+        <a href="https://apps.apple.com/kr/app/id6843340044" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-xs font-black shadow-sm transition">
+          <svg class="w-4 h-4 shrink-0 fill-current text-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span>App Store</span>
+        </a>
       </div>
     </div>
 
@@ -2439,7 +2523,6 @@
             <span id="count-pickup" class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-extrabold">(0/7)</span>
             <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">기본 5장 + 선택 2장</span>
           </div>
-          <button type="button" onclick="fillSamplePhotos('pickup')" class="no-print px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">샘플</button>
         </div>
 
         <!-- Pickup Bulk Upload Top Button (Clean One-Hand Touch) -->
@@ -2517,7 +2600,6 @@
             <span id="count-dropoff" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">(0/7)</span>
             <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">기본 5장 + 선택 2장</span>
           </div>
-          <button type="button" onclick="fillSamplePhotos('dropoff')" class="no-print px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">샘플</button>
         </div>
 
         <!-- Dropoff Bulk Upload Top Button (Clean One-Hand Touch) -->
@@ -2603,27 +2685,13 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
             <span>인쇄 / PDF 저장</span>
           </button>
+          <button type="button" id="btn-web-1page-receipt" onclick="if(typeof printOnePageUsageReceipt==='function')printOnePageUsageReceipt(currentDetailId)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shadow-sm">
+            <span>🧾 요금 영수증(1장) 인쇄</span>
+          </button>
           <button type="button" onclick="copyReceiptLink('driver', currentDetailId)" class="px-3.5 py-2.5 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 text-xs font-extrabold hover:bg-brand-100 transition">기사용 링크 복사</button>
           <button type="button" onclick="copyReceiptLink('customer', currentDetailId)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold hover:bg-slate-200 transition">고객용 링크 복사</button>
           <button type="button" onclick="copyShareMessage(currentDetailId)" class="px-3.5 py-2.5 rounded-xl bg-kakao text-slate-950 text-xs font-extrabold hover:brightness-95 transition">문자/카톡 안내문 복사</button>
           <button type="button" id="d-switch-role-btn" onclick="switchDetailRole()" class="ml-auto px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition"></button>
-        </div>
-
-        <!-- Print / PDF Browser Guide Notice -->
-        <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-4 flex items-start gap-3 no-print">
-          <div class="shrink-0 w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
-            </svg>
-          </div>
-          <div class="space-y-1">
-            <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
-              크롬(Chrome) · 사파리(Safari) · 삼성 인터넷 브라우저로 접속하시면 PDF 파일 저장 및 프린터 출력이 가능합니다.
-            </p>
-            <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-              ※ 카카오톡·네이버 앱 내 화면에서는 인쇄가 제한될 수 있으니, 메뉴(⋮ / ⋯)에서 '다른 브라우저로 열기'를 선택한 뒤 '인쇄 / PDF 저장' 버튼을 눌러주세요.
-            </p>
-          </div>
         </div>
       </div>
 
@@ -2988,7 +3056,7 @@
         <div class="space-y-1.5">
           <h4 class="font-extrabold text-slate-900">제3조 (요금 및 부대비용)</h4>
           <ul class="list-disc pl-5 space-y-1 text-slate-600">
-            <li>서비스 요금은 <strong class="text-slate-900">1,000원 단위</strong> 안내를 기준으로 하며, 홈페이지 요금 계산기 금액은 전국 평균 시세 기준 예상 요금입니다.</li>
+            <li>서비스 요금은 <strong class="text-slate-900">5,000원 단위</strong> 안내를 기준으로 하며, 홈페이지 요금 계산기 금액은 전국 평균 시세 기준 예상 요금입니다.</li>
             <li>로드탁송 요금은 기본 톨비 포함 · <strong class="text-slate-900">주유비(충전비) 별도</strong> 원칙으로 운영됩니다.</li>
             <li>고속도로·유료도로 특수구간(도서·제주 선박료 등), 현장 대기료, 경유지 추가, 대형·수입·캠핑카·화물·버스 차종 할증, 야간·주말·산간 할증 등은 사전 안내 및 협의 후 확정됩니다.</li>
           </ul>
@@ -3124,9 +3192,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-full bg-[#03C75A] text-white text-[10px] font-black">ADMIN</span>
-            <h3 class="text-base sm:text-lg font-black">⭐ 66패스 충전 · 단골 스탬프 &amp; 6회 평균 무료혜택 관리</h3>
+            <h3 class="text-base sm:text-lg font-black">⭐ 66패스 포인트 충전 · 차감 관리</h3>
           </div>
-          <p class="text-[11px] text-slate-300 mt-0.5">66패스 충전(1만~35만 원권 · 8종)·차감 및 단골 스탬프 6회 평균 무료혜택(최대 20만 원) 통합 관리</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">66패스 충전(1만~35만 원권 · 8종)·차감 및 포인트 적립 내역 통합 관리</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="syncPointsFromFirebase(true)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">동기화</button>
@@ -3203,7 +3271,7 @@
           </div>
 
           <!-- Quick Stamp Controls (전화 접수·단골 스탬프 원클릭 관리, v6_16) -->
-          <div class="rounded-xl bg-amber-50/90 border border-amber-200 p-3 flex flex-wrap items-center gap-2">
+          <div class="hidden rounded-xl bg-amber-50/90 border border-amber-200 p-3 flex-wrap items-center gap-2">
             <span class="text-[11px] font-black text-amber-900 mr-1">⭐ 단골 스탬프 원클릭 (6회 평균 1회 무료 · 최대 20만 원):</span>
             <button type="button" id="adm-btn-stamp-add" onclick="handleAdminQuickStampAdd()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black shadow-sm transition">+스탬프 1회</button>
             <button type="button" id="adm-btn-stamp-redeem" onclick="handleAdminQuickStampRedeem()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black shadow-sm transition">🎁 6회 무료혜택 사용(-6)</button>
@@ -3308,25 +3376,25 @@
       return slot.label || '';
     }
 
-    // 매년 1월 1일 기준 연 3% 자동 인상 (기준연도 2026, 1,000원 단위 반올림)
+    // 매년 1월 1일 기준 연 3% 자동 인상 (기준연도 2026, 5,000원 단위 반올림)
     const BASE_FARE_YEAR = 2026;
     const ANNUAL_FARE_INFLATION_RATE = 0.03;
     function applyAnnualFareInflation(baseWon, targetYear) {
-      const yr = Number(targetYear || new Date().getFullYear());
+      const yr = Math.max(2027, Number(targetYear || new Date().getFullYear()));
       const yearsElapsed = Math.max(0, yr - BASE_FARE_YEAR);
       const raw = Number(baseWon || 0) * Math.pow(1 + ANNUAL_FARE_INFLATION_RATE, yearsElapsed);
-      return Math.round(raw / 1000) * 1000;
+      return Math.max(15000, Math.round(raw / 5000) * 5000);
     }
 
     const FARE_TIERS = {
       consignment: [
-        { id: 'c1', label: '0~20km', price: applyAnnualFareInflation(20000 * 1.04) },
-        { id: 'c2', label: '20~50km', price: applyAnnualFareInflation(30000 * 1.04) },
-        { id: 'c3', label: '50~100km', price: applyAnnualFareInflation(50000 * 1.04) },
-        { id: 'c4', label: '100~200km', price: applyAnnualFareInflation(80000 * 1.04) },
-        { id: 'c5', label: '200~300km', price: applyAnnualFareInflation(110000 * 1.04) },
-        { id: 'c6', label: '300~400km', price: applyAnnualFareInflation(150000 * 1.04) },
-        { id: 'c7', label: '400km+', price: applyAnnualFareInflation(190000 * 1.04) }
+        { id: 'c1', label: '0~20km', price: applyAnnualFareInflation(20000 * 1.02) },
+        { id: 'c2', label: '20~50km', price: applyAnnualFareInflation(30000 * 1.02) },
+        { id: 'c3', label: '50~100km', price: applyAnnualFareInflation(50000 * 1.02) },
+        { id: 'c4', label: '100~200km', price: applyAnnualFareInflation(80000 * 1.02) },
+        { id: 'c5', label: '200~300km', price: applyAnnualFareInflation(110000 * 1.02) },
+        { id: 'c6', label: '300~400km', price: applyAnnualFareInflation(150000 * 1.02) },
+        { id: 'c7', label: '400km+', price: applyAnnualFareInflation(190000 * 1.02) }
       ],
       chauffeur: [
         { id: 'd1', label: '5km 이내', price: applyAnnualFareInflation(20000) },
@@ -4006,7 +4074,7 @@
       try {
         const vr = await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/verify-admin', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ pin: input })
         });
         const vd = await vr.json().catch(() => ({}));
@@ -4599,7 +4667,71 @@
     // v6_21: 전국 POI 직선거리->도로거리 폴백 보정계수 1.20 통일
     const POI_ROAD_FALLBACK_FACTOR = 1.20;
 
+    function getActiveScheduledAtParam() {
+      try {
+        const isDaeri = (typeof calcState !== 'undefined' && calcState.service === 'chauffeur');
+        if (isDaeri && window._daeriQuickScheduleMode === 'reserved') {
+          const d = (document.getElementById('daeri-quick-res-date')?.value || '').trim();
+          const t = (document.getElementById('daeri-quick-res-time')?.value || '').trim();
+          if (d && t) return `${d}T${t}:00+09:00`;
+        }
+        if (typeof dispatchScheduleMode !== 'undefined' && dispatchScheduleMode === 'reserved') {
+          const d = (document.getElementById('f-reserve-date')?.value || '').trim();
+          const t = (document.getElementById('f-reserve-time')?.value || '').trim();
+          if (d && t) return `${d}T${t}:00+09:00`;
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    async function fetchKakaoPrimaryRoute(dep, arr) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+      try {
+        const aiBase = (window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr');
+        const sched = getActiveScheduledAtParam();
+        const qs = new URLSearchParams({
+          service: (typeof calcState !== 'undefined' ? String(calcState.service || 'consignment') : 'consignment'),
+          basePrice: '20000',
+          depLat: String(dep.lat || ''),
+          depLng: String(dep.lng || ''),
+          arrLat: String(arr.lat || ''),
+          arrLng: String(arr.lng || ''),
+          ...(sched ? { scheduledAt: sched } : {})
+        }).toString();
+        const res = await fetch(`${aiBase}/.netlify/functions/ai-fare?${qs}`, { signal: controller.signal });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && data.kakaoLive && Number(data.distanceKm) > 0) {
+            const coords = [];
+            if (Array.isArray(data.trafficSegments)) {
+              for (const seg of data.trafficSegments) {
+                if (Array.isArray(seg.p)) {
+                  for (const pt of seg.p) {
+                    if (Array.isArray(pt) && pt.length >= 2) coords.push([pt[1], pt[0]]);
+                  }
+                }
+              }
+            }
+            return {
+              km: Math.max(0.5, Number(data.distanceKm)),
+              min: Math.max(3, Math.round(Number(data.durationMin) || 10)),
+              method: data.isFuture ? '카카오 내비 예약시간 예측 기준' : '카카오 내비 실시간 기준',
+              coords: coords.length >= 2 ? coords : null
+            };
+          }
+        }
+      } catch (_) {
+        // Silent fallback to OSRM below
+      } finally {
+        clearTimeout(timeoutId);
+      }
+      return null;
+    }
+
     async function calcDrivingDistance(dep, arr) {
+      const kakaoFirst = await fetchKakaoPrimaryRoute(dep, arr);
+      if (kakaoFirst) return kakaoFirst;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4500);
       try {
@@ -4625,7 +4757,7 @@
       return { km: roadKm, min: estMin, method: '도로 굴곡 보정(직선×1.20)' };
     }
 
-    // 2026 대한민국 대리운전 평균 시세 기준 구간별 참고요금 공식 (1,000원 단위)
+    // 2026 대한민국 대리운전 평균 시세 기준 구간별 참고요금 공식 (5,000원 단위)
     // ~5km 15,000원 / 5~10km 20,000원 / 10~15km 25,000원 / 15~20km 30,000원 / 20~30km 40,000원 / 30~60km +1,100원/km / 60~100km +800원/km / 100km 초과 +600원/km
     function compute2026NationalDaeriFare(km) {
       const d = Math.max(0, Number(km) || 0);
@@ -4652,7 +4784,7 @@
       return m > 0 ? `약 ${h}시간 ${m}분` : `약 ${h}시간`;
     }
 
-    // 2026년 전국 로드탁송 최대 예상요금 공식 (1,000원 단위 반올림 · 10% 할인 시 표준 시세 매칭)
+    // 2026년 전국 로드탁송 최대 예상요금 공식 (5,000원 단위 반올림 · 10% 할인 시 표준 시세 매칭)
     // ~10km 기본 22,000원 / 10~30km +550원/km / 30~100km +400원/km / 100~300km +350원/km / 300km 초과 +380원/km
     function compute2026NationalConsignFare(km) {
       const d = Math.max(0, Number(km) || 0);
@@ -4668,11 +4800,13 @@
       } else {
         raw = 131000 + (d - 300) * 380;
       }
-      return applyAnnualFareInflation(raw * 1.04);
+      return applyAnnualFareInflation(raw * 1.02);
     }
 
-    // 전국 POI 도로 주행거리 계산 (로드탁송/대리운전 공용): OSRM (3초 타임아웃) -> 실패/타임아웃 시 하버사인 직선거리 × 1.20 폴백
+    // 전국 POI 도로 주행거리 계산 (로드탁송/대리운전 공용): 카카오내비 1순위 -> OSRM 폴백 -> 하버사인 직선거리 × 1.20
     async function calcConsignDrivingDistance(dep, arr) {
+      const kakaoFirst = await fetchKakaoPrimaryRoute(dep, arr);
+      if (kakaoFirst) return kakaoFirst;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3000);
       try {
@@ -5581,7 +5715,7 @@
         }
         recalcFare();
         if (notifyOnLock && !wasDisabled) {
-          showToast('기존 이용 이력이 확인되어 첫 이용 10% 할인은 종료되었으며, 6+1 단골 스탬프가 적립됩니다.', 'info');
+          showToast('기존 이용 이력이 확인되어 첫 이용 10% 할인은 종료되었으며, 현금·계좌이체 10% · 카드·66패스 6% 포인트가 적립됩니다.', 'info');
         }
       } else {
         cb.disabled = false;
@@ -5656,7 +5790,7 @@
         if (fareLabelEl) {
           fareLabelEl.textContent = isDaeriMode
             ? `${CURRENT_YEAR} 대리운전 평균 참고요금 (구간별 시세)`
-            : `${CURRENT_YEAR} 로드탁송 예상 평균요금 (1,000원 단위)`;
+            : `${CURRENT_YEAR} 로드탁송 예상 평균요금 (5,000원 단위)`;
         }
         if (totalEl) totalEl.textContent = `${r.subtotal.toLocaleString()}원`;
         if (breakdownEl) {
@@ -5666,7 +5800,7 @@
         if (kakaoNoteEl) {
           kakaoNoteEl.textContent = (r.discount > 0 || r.cashDiscount > 0)
             ? `할인 적용 시 ${r.finalPrice.toLocaleString()}원${r.cashDiscount > 0 ? ' (현금 3% 포함)' : ''}`
-            : (isDaeriMode ? `${CURRENT_YEAR} 평균 참고요금 (1,000원 단위)` : `1,000원 단위 ${CURRENT_YEAR} 전국 평균 시세`);
+            : (isDaeriMode ? `${CURRENT_YEAR} 평균 참고요금 (5,000원 단위)` : `5,000원 단위 ${CURRENT_YEAR} 전국 평균 시세`);
         }
         if (ctaBtn) {
           ctaBtn.textContent = isDaeriMode
@@ -5679,7 +5813,7 @@
         if (discEl) {
           discEl.textContent = isDaeriMode
             ? `※ ${CURRENT_YEAR}년 대한민국 대리운전 평균 시세 기준 참고요금이며(0~5km 1.5만 / 5~10km 2만 / 10~15km 2.5만 / 15~20km 3만 / 20~30km 4만 / 30km 초과 거리비례), 아래 심야/대형·수입/경유 옵션 선택 시 실시간 합산됩니다.`
-            : `※ ${CURRENT_YEAR}년 전국 로드탁송 평균 시세(1,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.`;
+            : `※ ${CURRENT_YEAR}년 전국 로드탁송 평균 시세(5,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.`;
         }
       }
 
@@ -5956,7 +6090,7 @@
           window.Capacitor.platform === 'android' ||
           window.Capacitor.platform === 'ios'
         ));
-        const isAppOrigin = isCapacitor || proto === 'file:' || proto === 'capacitor:' || proto === 'ionic:' || host === 'localhost' || host === '127.0.0.1' || !host;
+        const isAppOrigin = isCapacitor || proto === 'file:' || proto === 'capacitor:' || proto === 'ionic:' || host === 'localhost' || host === '127.0.0.1' || host === 'appassets.androidplatform.net' || !host;
         return isAppOrigin
           ? 'https://66mobility.kr/.netlify/functions/send-alimtalk'
           : '/.netlify/functions/send-alimtalk';
@@ -6001,7 +6135,7 @@
         const res = await fetch(getAlimtalkEndpoint(), {
           method: 'POST',
           keepalive: type === 'admin',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({
             type,
             data: buildAlimtalkPayloadData(receipt)
@@ -6454,6 +6588,18 @@
         }
       });
       if (typeof closeModal === 'function') closeModal('modal-daeri-complete');
+      ['daeri-result-box', 'dispatch-result-box', 'daeri-instant-fare-bump', 'daeri-instant-cancel-wrap'].forEach(boxId => {
+        const el = document.getElementById(boxId);
+        if (el) el.classList.add('hidden');
+      });
+      const doneEl = document.getElementById('daeri-instant-done');
+      if (doneEl) { doneEl.textContent = ''; doneEl.classList.add('hidden'); }
+      const subBtn = document.getElementById('btn-daeri-instant-submit');
+      if (subBtn) subBtn.disabled = false;
+      window._lastDaeriReceiptId = null;
+      try { window._lastDaeriReceiptId = null; } catch (_) {}
+      const instantSubmitBtn = document.getElementById('btn-daeri-instant-submit');
+      if (instantSubmitBtn) instantSubmitBtn.disabled = false;
       try {
         const cancelReceipt = Object.assign({}, target, {
           customerName: `[고객취소] ${target.customerName || '고객'}`,
@@ -6768,9 +6914,18 @@
         activateAdminMode();
       }
 
+      if (typeof syncFromFirebase === 'function' && appConfig && appConfig.syncMode === 'firebase') {
+        box.innerHTML = `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-bold text-center">최신 인수증 정보를 확인하는 중...</div>`;
+        try { await syncFromFirebase(false, { skipRerender: true }); } catch (_) {}
+      }
+      const qCompact = q.replace(/\s+/g, '');
       const matches = receipts.filter(r => {
+        const carCompact = String(r.carNumber || '').toLowerCase().replace(/\s+/g, '');
+        const modelText = String(r.carModel || '').toLowerCase();
         const textMatch = !q ||
           (r.carNumber || '').toLowerCase().includes(q) ||
+          (qCompact && carCompact.includes(qCompact)) ||
+          modelText.includes(q) ||
           (r.id || '').toLowerCase().includes(q) ||
           (r.customerName || '').toLowerCase().includes(q);
         return textMatch && isPinValidForReceipt(r, pin, 'any');
@@ -8118,27 +8273,27 @@
       if (route.view === 'detail') {
         currentDetailRole = route.role;
         currentDetailId = route.id;
-        vHome.classList.add('hidden');
-        vReceipts.classList.add('hidden');
-        vDetail.classList.remove('hidden');
+        if (vHome) { vHome.classList.remove('block'); vHome.classList.add('hidden'); vHome.style.display = 'none'; }
+        if (vReceipts) { vReceipts.classList.remove('block'); vReceipts.classList.add('hidden'); vReceipts.style.display = 'none'; }
+        if (vDetail) { vDetail.classList.remove('hidden'); vDetail.classList.add('block'); vDetail.style.display = 'block'; }
         window.scrollTo(0, 0);
         renderDetailView();
       } else if (route.view === 'receipts') {
         currentDetailId = null;
         detailLoadSeq++;
         isDetailFetching = false;
-        vHome.classList.add('hidden');
-        vDetail.classList.add('hidden');
-        vReceipts.classList.remove('hidden');
+        if (vHome) { vHome.classList.remove('block'); vHome.classList.add('hidden'); vHome.style.display = 'none'; }
+        if (vDetail) { vDetail.classList.remove('block'); vDetail.classList.add('hidden'); vDetail.style.display = 'none'; }
+        if (vReceipts) { vReceipts.classList.remove('hidden'); vReceipts.classList.add('block'); vReceipts.style.display = 'block'; }
         window.scrollTo(0, 0);
         renderReceiptsList();
       } else {
         currentDetailId = null;
         detailLoadSeq++;
         isDetailFetching = false;
-        vReceipts.classList.add('hidden');
-        vDetail.classList.add('hidden');
-        vHome.classList.remove('hidden');
+        if (vReceipts) { vReceipts.classList.remove('block'); vReceipts.classList.add('hidden'); vReceipts.style.display = 'none'; }
+        if (vDetail) { vDetail.classList.remove('block'); vDetail.classList.add('hidden'); vDetail.style.display = 'none'; }
+        if (vHome) { vHome.classList.remove('hidden'); vHome.classList.add('block'); vHome.style.display = 'block'; }
         const hAnchor = (window.location.hash || '').replace(/^#/, '');
         if (typeof CORE_SWIPE_SECTION_MAP !== 'undefined' && Object.prototype.hasOwnProperty.call(CORE_SWIPE_SECTION_MAP, hAnchor)) {
           switchCoreSwipeSlide(CORE_SWIPE_SECTION_MAP[hAnchor], { scrollToTop: false });
@@ -8414,8 +8569,12 @@
         : SMARTSTORE_VOUCHER_URL;
     }
 
+    window._iosExternalLinkEnabled = true;
     function handleSmartstoreVoucherClick() {
-      if (typeof isCapacitorNativeApp === 'function' && isCapacitorNativeApp()) {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+      const isNative = (typeof isCapacitorNativeApp === 'function' && isCapacitorNativeApp());
+      const isIos = /iPhone|iPad|iPod/i.test(ua);
+      if (isNative && isIos && window._iosExternalLinkEnabled === false) {
         window.open('https://pf.kakao.com/_mumej/chat', '_blank', 'noopener,noreferrer');
         return;
       }
@@ -9777,21 +9936,23 @@
 
     // ==================== 13. INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
-      applyAutoYear();
-      receipts = loadReceiptsLocal();
-      pointAccounts = loadPointsLocal();
-      renderPresets();
-      checkAndApplyFirstUseDiscountLock('', false);
-      setCalcService('consignment', 'c1');
-      updateDispatchFormByService();
-      SIGNATURE_FIELDS.forEach(f => initSignatureCanvas(`canvas-${f.key}`, f.key));
+      try { applyAutoYear(); } catch (e) { console.warn('applyAutoYear err', e); }
+      try { receipts = loadReceiptsLocal(); } catch (e) { receipts = []; }
+      try { pointAccounts = loadPointsLocal(); } catch (e) { pointAccounts = {}; }
+      // Run route immediately first so receipt links (?customer=/?driver=/#/driver/) never get blocked
       try {
         if (sessionStorage.getItem('66m_admin_session') === '1' || localStorage.getItem('66m_admin_session') === '1') {
           isAdminAuthenticated = true;
         }
       } catch (_) {}
-      updateAdminUI();
-      handleRoute();
+      try { handleRoute(); } catch (e) { console.warn('initial handleRoute err', e); }
+      try { renderPresets(); } catch (e) { console.warn('renderPresets err', e); }
+      try { checkAndApplyFirstUseDiscountLock('', false); } catch (e) { console.warn('discountLock err', e); }
+      try { setCalcService('consignment', 'c1'); } catch (e) { console.warn('setCalcService err', e); }
+      try { updateDispatchFormByService(); } catch (e) { console.warn('updateDispatchForm err', e); }
+      try { SIGNATURE_FIELDS.forEach(f => initSignatureCanvas(`canvas-${f.key}`, f.key)); } catch (e) { console.warn('sigCanvas err', e); }
+      try { updateAdminUI(false); } catch (e) { console.warn('updateAdminUI err', e); }
+      try { handleRoute(); } catch (e) { console.warn('handleRoute err', e); }
       window.addEventListener('hashchange', handleRoute);
       window.addEventListener('popstate', handleRoute);
       let sigResizeTimer = null;
@@ -9827,14 +9988,8 @@
         }
       });
 
-      // Silent 20s background polling on #/receipts (skip when user is typing in an input)
-      setInterval(() => {
-        if (document.visibilityState !== 'visible') return;
-        if (!isReceiptsRouteActive()) return;
-        const activeTag = document.activeElement ? document.activeElement.tagName : '';
-        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
-        syncFromFirebase(false);
-      }, 20000);
+      // [2026-12-18 Fix] Disabled 20s full /receipts.json background polling to prevent Spark 10GB/month exhaustion
+      // Manual refresh / route navigation still calls syncFromFirebase() when needed.
     });
 
     // ==================== CORE 3-STEP HORIZONTAL SWIPE CONTROLLER (v6.31) ====================
@@ -9972,9 +10127,22 @@
       switchCoreSwipeSlide(currentCoreSwipeIndex + delta, options);
     }
 
+    function isAddressSearchActive() {
+      const ae = document.activeElement;
+      if (ae && ['consign-dep-input', 'consign-arr-input', 'daeri-dep-input', 'daeri-arr-input'].includes(ae.id)) {
+        return true;
+      }
+      const ddIds = ['consign-dep-dropdown', 'consign-arr-dropdown', 'daeri-dep-dropdown', 'daeri-arr-dropdown'];
+      return ddIds.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
     function isSwipeExcludedTarget(target) {
+      if (isAddressSearchActive()) return true;
       if (!target || typeof target.closest !== 'function') return false;
-      if (target.closest('button, a, input, textarea, select, canvas, [contenteditable="true"], [data-no-swipe]')) {
+      if (target.closest('button, a, input, textarea, select, canvas, [contenteditable="true"], [data-no-swipe], #daeri-address-box, #dispatch-section, #dispatch-form, #consign-dep-dropdown, #consign-arr-dropdown, #daeri-dep-dropdown, #daeri-arr-dropdown, #kakao-route-map-wrap, #kakao-route-map-card')) {
         return true;
       }
       let cur = target;
@@ -10028,8 +10196,8 @@
         const absY = Math.abs(dy);
 
         if (!lockMode) {
-          if (Math.hypot(dx, dy) < 12) return;
-          if (absX >= absY * 1.5) {
+          if (Math.hypot(dx, dy) < 18) return;
+          if (absX >= absY * 1.8) {
             lockMode = 'horizontal';
             track.classList.add('is-dragging');
           } else {
@@ -10055,8 +10223,8 @@
         if (lockMode === 'horizontal') {
           const elapsed = Math.max(1, Date.now() - startTime);
           const velocity = Math.abs(lastDx) / elapsed;
-          const threshold = Math.min((viewport.clientWidth || window.innerWidth) * 0.18, 72);
-          const shouldSwitch = Math.abs(lastDx) > threshold || (velocity > 0.35 && Math.abs(lastDx) > 36);
+          const threshold = Math.min((viewport.clientWidth || window.innerWidth) * 0.25, 96);
+          const shouldSwitch = Math.abs(lastDx) > threshold || (velocity > 0.55 && Math.abs(lastDx) > 64);
           if (shouldSwitch) {
             if (lastDx < 0 && currentCoreSwipeIndex < CORE_SWIPE_META.length - 1) {
               switchCoreSwipeSlide(currentCoreSwipeIndex + 1, { scrollToTop: false });
@@ -10962,6 +11130,29 @@
       return /KAKAOTALK/i.test(navigator.userAgent || '');
     }
 
+    function handleReceiptPrint() {
+      const ua = navigator.userAgent || '';
+      const targetUrl = window.location.href;
+      const isKakao = /KAKAOTALK/i.test(ua);
+      const isOtherInApp = /NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isKakao) {
+        window.location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(targetUrl)}`;
+        return;
+      }
+      if (isOtherInApp) {
+        if (isAndroid) {
+          const clean = targetUrl.replace(/^https?:\/\//, '');
+          window.location.href = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;end;`;
+          return;
+        }
+        alert("앱 내 화면에서는 인쇄가 제한됩니다. 우측 메뉴(⋮ / ⋯)에서 '다른 브라우저로 열기'를 선택한 뒤 출력해 주세요.");
+        return;
+      }
+      window.print();
+    }
+
     function openCurrentPageInExternalBrowser() {
       const targetUrl = window.location.href;
       if (isKakaoInAppBrowser()) {
@@ -11623,11 +11814,10 @@
       stdVal = ai.tiers.std.price;
       fastVal = ai.tiers.fast.price;
     } else {
-      var ecoDelta = isDaeri ? (base >= 30000 ? -3000 : -2000) : -Math.min(10000, Math.round((base * 0.06) / 1000) * 1000);
-      var fastDelta = isDaeri ? (base >= 30000 ? 4000 : 3000) : Math.max(5000, Math.round((base * 0.10) / 1000) * 1000);
-      ecoVal = Math.max(10000, base + ecoDelta);
-      stdVal = base;
-      fastVal = base + fastDelta;
+      stdVal = Math.max(15000, Math.round(base / 5000) * 5000);
+      ecoVal = Math.max(15000, Math.round((stdVal * 0.85) / 5000) * 5000);
+      if (stdVal > 15000 && ecoVal >= stdVal) ecoVal = Math.max(15000, stdVal - 5000);
+      fastVal = Math.max(stdVal + 5000, Math.round((stdVal * 1.15) / 5000) * 5000);
     }
 
     var elEco = document.getElementById('daeri-tier-price-eco');
@@ -11715,7 +11905,8 @@
           arrLat: String(arr.lat || ''),
           arrLng: String(arr.lng || ''),
           distanceKm: String((isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm) || 0),
-          durationMin: String((isDaeri ? calcState.daeriDurationMin : calcState.consignDurationMin) || 0)
+          durationMin: String((isDaeri ? calcState.daeriDurationMin : calcState.consignDurationMin) || 0),
+          scheduledAt: (typeof getActiveScheduledAtParam === 'function' ? getActiveScheduledAtParam() : '')
         }).toString();
         var res = await fetch(aiBase + '/.netlify/functions/ai-fare?' + qs, {
           method: 'GET',
@@ -11799,7 +11990,7 @@
         : 'https://66mobility.kr/.netlify/functions/send-alimtalk';
       await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({
           type: type === 'point_deduct' ? 'point_deduct' : 'point_earn',
           data: {
@@ -11830,7 +12021,7 @@
     try {
       await fetch((window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr') + '/.netlify/functions/send-alimtalk', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({ type: 'point_otp', data: { customerPhone: phone, otp: otp } })
       });
       window._pointOtpVerified = false;
@@ -11904,7 +12095,7 @@
       if (el) el.addEventListener('change', saveLastCustomerInfo);
     });
     if (typeof isCapacitorNativeApp === 'function' && isCapacitorNativeApp()) {
-      ['web-app-download-showcase', 'footer-seo-regions', 'footer-store-links', 'top-app-download-bar'].forEach(function(id) {
+      ['web-app-download-showcase', 'receipt-app-install-banner', 'footer-seo-regions', 'footer-store-links', 'top-app-download-bar'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -11956,5 +12147,151 @@
   });
 })();
 </script>
+
+<script id="smart-manager-and-wave2-script">
+(function() {
+  // Hidden Feb Driver App GPS slot (v1.1-reserved)
+  window._febDriverGpsSlot = { enabled: false, version: 'v1.1-reserved', lastLat: null, lastLng: null };
+
+  // Fetch iOS external link remote switch from Firebase
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      fetch('https://mobility-642d4-default-rtdb.asia-southeast1.firebasedatabase.app/settings/app_config/iosExternalLinkEnabled.json', { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(val) {
+          if (typeof val === 'boolean') window._iosExternalLinkEnabled = val;
+        })
+        .catch(function() {});
+      if (typeof isCapacitorNativeApp === 'function' && isCapacitorNativeApp()) {
+        var b1p = document.getElementById('btn-web-1page-receipt');
+        if (b1p) b1p.classList.add('hidden');
+      }
+    } catch (_) {}
+  });
+
+  // Web-only 1-page usage receipt print
+  window.printOnePageUsageReceipt = function(receiptId) {
+    if (typeof isCapacitorNativeApp === 'function' && isCapacitorNativeApp()) return;
+    var r = (typeof getReceiptById === 'function') ? getReceiptById(receiptId) : null;
+    if (!r) { if (typeof showToast === 'function') showToast('영수증을 출력할 접수 건을 찾을 수 없습니다.', 'error'); return; }
+    var win = window.open('', '_blank', 'width=720,height=900');
+    if (!win) { window.print(); return; }
+    var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>육육모빌리티 이용 영수증 - ' + String(r.id || '') + '</title>' +
+      '<style>body{font-family:Pretendard,sans-serif;padding:28px;color:#0f172a;max-width:640px;margin:0 auto;}h1{font-size:20px;margin:0 0 6px;}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:9px 12px;text-align:left;}th{background:#f8fafc;width:32%;font-weight:700;}@media print{.no-p{display:none;}}</style></head><body>' +
+      '<h1>육육모빌리티 이용 요금 영수증</h1>' +
+      '<div style="font-size:12px;color:#475569;margin-bottom:14px;">접수번호: ' + String(r.id || '') + ' · 발행일: ' + new Date().toLocaleDateString('ko-KR') + '</div>' +
+      '<table>' +
+      '<tr><th>서비스 구분</th><td>' + String(r.service || '차량탁송') + '</td></tr>' +
+      '<tr><th>차종 / 차량번호</th><td>' + String(r.carModel || '-') + ' / ' + String(r.carNumber || '-') + '</td></tr>' +
+      '<tr><th>출발지</th><td>' + String(r.departure || '-') + '</td></tr>' +
+      '<tr><th>도착지</th><td>' + String(r.arrival || '-') + '</td></tr>' +
+      '<tr><th>결제 방식</th><td>' + String(r.paymentMethod || '-') + '</td></tr>' +
+      '<tr><th>운행 요금</th><td><strong>' + String(r.fareText || '-') + '</strong></td></tr>' +
+      '<tr><th>진행 상태</th><td>' + String(r.status || '-') + '</td></tr>' +
+      '</table>' +
+      '<div style="font-size:11px;color:#475569;line-height:1.6;margin-top:16px;">상호: 육육(66)모빌리티차량탁송대리운전 · 대표: 공승업 · 사업자등록번호: 567-08-03243<br>대표번호: 1555-6660 · 본 영수증은 고객 이용 확인용 1장 요약본입니다.</div>' +
+      '<div class="no-p" style="margin-top:20px;text-align:right;"><button onclick="window.print()" style="padding:10px 18px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">인쇄하기</button></div>' +
+      '</body></html>';
+    win.document.open(); win.document.write(html); win.document.close();
+  };
+
+  // Floating 66 스마트매니저 Widget (Exclusive Multi-Vehicle 다차량 Booking)
+  window.openSmartManagerWidget = function(mode) {
+    var modal = document.getElementById('smart-manager-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    if (mode === 'multi') {
+      var tabM = document.getElementById('sm-tab-multi');
+      if (tabM) tabM.click();
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById('smart-manager-fab')) return;
+    var fab = document.createElement('button');
+    fab.id = 'smart-manager-fab';
+    fab.type = 'button';
+    fab.className = 'no-print fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black shadow-xl flex items-center gap-2 transition';
+    fab.innerHTML = '<span>🤖</span><span>66 스마트매니저</span>';
+    fab.onclick = function() { window.openSmartManagerWidget('chat'); };
+    document.body.appendChild(fab);
+
+    var modal = document.createElement('div');
+    modal.id = 'smart-manager-modal';
+    modal.className = 'no-print hidden fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-3';
+    modal.innerHTML =
+      '<div class="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden">' +
+        '<div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">' +
+          '<div class="font-black text-sm">🤖 66 스마트매니저 (상담 · 다차량 전용)</div>' +
+          '<button type="button" id="sm-close-btn" class="text-slate-300 hover:text-white text-sm font-bold">✕</button>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 border-b border-slate-200 text-xs font-black">' +
+          '<button type="button" id="sm-tab-chat" class="py-2.5 bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600">💬 빠른 안내</button>' +
+          '<button type="button" id="sm-tab-multi" class="py-2.5 text-slate-600">🚗 다차량 일괄접수</button>' +
+        '</div>' +
+        '<div id="sm-panel-chat" class="p-4 space-y-2.5 text-xs text-slate-700">' +
+          '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 leading-relaxed">안녕하세요! <strong>66 스마트매니저</strong>입니다.<br>• 요금: 5,000원 단위 카카오내비 실시간 AI 산출<br>• 적립: 현금·계좌이체 10%, 66패스 6% (평생 이월·다음 이용 시 바로 사용 가능)<br>• 여러 대(다차량) 이동은 상단 <strong>[🚗 다차량 일괄접수]</strong> 탭에서 한 번에 접수하세요!</div>' +
+          '<button type="button" id="sm-goto-multi-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">🚗 다차량 일괄접수 바로가기</button>' +
+        '</div>' +
+        '<form id="sm-panel-multi" class="hidden p-4 space-y-2.5 text-xs">' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<div><label class="font-bold text-slate-700">대수 (2~20대)</label><input id="sm-multi-count" type="number" min="2" max="20" value="2" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" /></div>' +
+            '<div><label class="font-bold text-slate-700">고객 연락처 *</label><input id="sm-multi-phone" type="tel" required placeholder="010-0000-0000" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" /></div>' +
+          '</div>' +
+          '<div><label class="font-bold text-slate-700">출발지 *</label><input id="sm-multi-dep" type="text" required placeholder="예: 김해 외동 OO모터스" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300" /></div>' +
+          '<div><label class="font-bold text-slate-700">도착지 *</label><input id="sm-multi-arr" type="text" required placeholder="예: 서울 강남구 OO전시장" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300" /></div>' +
+          '<div><label class="font-bold text-slate-700">차량 목록 / 요청사항</label><textarea id="sm-multi-cars" rows="2" placeholder="예: 그랜저 12가3456, 쏘렌토 34나5678" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300"></textarea></div>' +
+          '<button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">🚀 다차량 배차 일괄 접수하기</button>' +
+          '<div id="sm-multi-msg" class="text-[11px] font-bold text-emerald-700"></div>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var smClose = document.getElementById('sm-close-btn'); if (smClose) smClose.onclick = function() { modal.classList.add('hidden'); };
+    var gotoM = document.getElementById('sm-goto-multi-btn'); if (gotoM) gotoM.onclick = function() { document.getElementById('sm-tab-multi').click(); };
+    var tChat = document.getElementById('sm-tab-chat');
+    var tMulti = document.getElementById('sm-tab-multi');
+    var pChat = document.getElementById('sm-panel-chat');
+    var pMulti = document.getElementById('sm-panel-multi');
+    tChat.onclick = function() {
+      pChat.classList.remove('hidden'); pMulti.classList.add('hidden');
+      tChat.className = 'py-2.5 bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600';
+      tMulti.className = 'py-2.5 text-slate-600';
+    };
+    tMulti.onclick = function() {
+      pMulti.classList.remove('hidden'); pChat.classList.add('hidden');
+      tMulti.className = 'py-2.5 bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600';
+      tChat.className = 'py-2.5 text-slate-600';
+    };
+    pMulti.onsubmit = async function(e) {
+      e.preventDefault();
+      var cnt = Math.max(2, Math.min(20, Number(document.getElementById('sm-multi-count').value || 2)));
+      var phone = document.getElementById('sm-multi-phone').value.trim();
+      var dep = document.getElementById('sm-multi-dep').value.trim();
+      var arr = document.getElementById('sm-multi-arr').value.trim();
+      var cars = document.getElementById('sm-multi-cars').value.trim();
+      var msg = document.getElementById('sm-multi-msg');
+      var rid = '66M-MULTI-' + Date.now();
+      var payload = {
+        id: rid, service: '차량탁송(다차량 ' + cnt + '대)', status: '접수완료',
+        departure: dep, arrival: arr, customerPhone: phone, customerName: '다차량 접수(' + cnt + '대)',
+        carModel: '다차량 ' + cnt + '대', carNumber: cars || (cnt + '대 일괄'),
+        fareText: '다차량 별도견적', paymentMethod: '현금 결제 (10% 적립)',
+        memo: '[66 스마트매니저 다차량] ' + cnt + '대 / ' + cars,
+        createdAt: new Date().toISOString(), receiptSkipped: false
+      };
+      try {
+        await fetch('https://mobility-642d4-default-rtdb.asia-southeast1.firebasedatabase.app/receipts/' + encodeURIComponent(rid) + '.json', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        msg.textContent = '✅ 다차량(' + cnt + '대) 접수가 완료되었습니다! 담당자가 즉시 연락드립니다.';
+      } catch (_) {
+        msg.textContent = '❌ 접수 중 오류가 발생했습니다. 1555-6660으로 문의해 주세요.';
+      }
+    };
+  });
+})();
+</script>
+
 </body>
 </html>
