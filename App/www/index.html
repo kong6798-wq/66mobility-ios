@@ -454,7 +454,7 @@
   </script>
   <script id="v13-cache-buster">
     (function() {
-      var APP_CACHE_VERSION = '2026.12.21-v1.3.1';
+      var APP_CACHE_VERSION = '2026.12.21-v1.3.5';
       try {
         var prevVer = localStorage.getItem('66m_cache_version');
         if (prevVer !== APP_CACHE_VERSION) {
@@ -5888,7 +5888,7 @@
           const cashParts = [r.tierLabel];
           if (r.surchargeLabels.length) cashParts.push('옵션: ' + r.surchargeLabels.join(','));
           if (r.discount > 0) cashParts.push('카카오 10%할인');
-          cashParts.push(`현금3%할인·기준 ${cInfo.baseAmt.toLocaleString()}원`);
+          if (cInfo.cashDiscount > 0) cashParts.push(`현금3%할인·기준 ${cInfo.baseAmt.toLocaleString()}원`);
           if (calcStepDelta > 0) cashParts.push(`우선 급배차 +${calcStepDelta.toLocaleString()}원`);
           else if (calcStepDelta < 0) cashParts.push(`알뜰 ${calcStepDelta.toLocaleString()}원`);
           fareEl.value = `${cInfo.cashFinal.toLocaleString()}원 (${cashParts.join(' / ')})`;
@@ -6122,7 +6122,7 @@
         route: `${dep} → ${arr}`,
         carNumber: String(receipt.carNumber || '').trim() || '미입력',
         carModel: String(receipt.carModel || '').trim() || '차량',
-        fare: (receipt.cashPayment && receipt.cashPayment.applied && receipt.cashPayment.finalAmount > 0)
+        fare: (receipt.cashPayment && receipt.cashPayment.applied && Number(receipt.cashPayment.discountAmount) > 0 && receipt.cashPayment.finalAmount > 0)
           ? `기준 ${Number(receipt.cashPayment.baseAmount).toLocaleString()}원 · 현금3%할인 실수령 ${Number(receipt.cashPayment.finalAmount).toLocaleString()}`
           : (String(receipt.fareText || '').trim() || '상담 확정')
       };
@@ -6346,13 +6346,33 @@
       const serviceVal = document.getElementById('f-service').value;
       const isDaeri = serviceVal === '대리운전';
       const rawCarNumber = document.getElementById('f-car-number').value.trim();
-      if (!document.getElementById('f-fare').value.trim() && typeof syncCalcFareToDispatch === 'function') {
-        syncCalcFareToDispatch();
-      }
-      const fareInputText = document.getElementById('f-fare').value.trim();
       if (typeof syncVisibleAddressToDispatch === 'function') syncVisibleAddressToDispatch();
       const departureVal = (document.getElementById('f-departure').value || document.getElementById('consign-dep-input')?.value || '').trim();
       const arrivalVal = (document.getElementById('f-arrival').value || document.getElementById('consign-arr-input')?.value || '').trim();
+      const hasResolvedRoute = () => {
+        if (typeof calcState === 'undefined' || !calcState) return false;
+        const depObj = isDaeri ? calcState.daeriDep : calcState.consignDep;
+        const arrObj = isDaeri ? calcState.daeriArr : calcState.consignArr;
+        const distKm = Number((isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm) || 0);
+        return Boolean(depObj && arrObj && distKm > 0);
+      };
+      if (!hasResolvedRoute() && typeof window.calculateConsignRouteFare === 'function') {
+        const depObj0 = (typeof calcState !== 'undefined' && calcState) ? (isDaeri ? calcState.daeriDep : calcState.consignDep) : null;
+        const arrObj0 = (typeof calcState !== 'undefined' && calcState) ? (isDaeri ? calcState.daeriArr : calcState.consignArr) : null;
+        if (depObj0 && arrObj0) {
+          try { await window.calculateConsignRouteFare(); } catch (_) {}
+        }
+      }
+      if (!hasResolvedRoute()) {
+        const fElUn = document.getElementById('f-fare');
+        if (fElUn) {
+          fElUn.value = '상담 확정 (경로 확인 후 안내)';
+          fElUn.dataset.cashBaseFare = '';
+        }
+      } else if (!document.getElementById('f-fare').value.trim() && typeof syncCalcFareToDispatch === 'function') {
+        syncCalcFareToDispatch();
+      }
+      const fareInputText = document.getElementById('f-fare').value.trim();
       if (!departureVal || !arrivalVal) {
         btn.disabled = false;
         updateDispatchFormByService();
@@ -6426,7 +6446,7 @@
       }
 
       const cashSummary = resolveDispatchCashSummary();
-      const finalFareTextForReceipt = cashSummary.applied
+      const finalFareTextForReceipt = (cashSummary.applied && cashSummary.discountAmount > 0)
         ? `${cashSummary.finalAmount.toLocaleString()}원 (현금3%할인 · 기준 ${cashSummary.baseAmount.toLocaleString()}원)`
         : (fareInputText || (pointPaymentInfo ? `${pointPaymentInfo.deductedAmount.toLocaleString()}원` : '상담 확정'));
 
@@ -6750,6 +6770,8 @@
 
       if (rawFare !== undefined) {
         receipt.fareText = formatFareText(rawFare);
+        receipt.fare = receipt.fareText;
+        receipt.cashPayment = null;
       }
 
       if (cleanStatus && cleanStatus !== prevStatus) {
@@ -6762,6 +6784,8 @@
         driverName: receipt.driverName,
         driverPhone: receipt.driverPhone,
         fareText: receipt.fareText || '상담 확정',
+        fare: receipt.fareText || '상담 확정',
+        cashPayment: receipt.cashPayment || null,
         status: receipt.status
       };
 
@@ -7302,7 +7326,7 @@
       const dCashBox = document.getElementById('d-cash-breakdown');
       if (dCashBox) {
         const cp = receipt.cashPayment;
-        if (cp && cp.applied && cp.baseAmount > 0) {
+        if (cp && cp.applied && Number(cp.discountAmount || 0) > 0 && cp.baseAmount > 0) {
           document.getElementById('d-cash-base').textContent = `${Number(cp.baseAmount).toLocaleString()}원`;
           document.getElementById('d-cash-disc').textContent = `-${Number(cp.discountAmount || 0).toLocaleString()}원`;
           document.getElementById('d-cash-final').textContent = `${Number(cp.finalAmount || 0).toLocaleString()}원`;
@@ -8882,7 +8906,7 @@
       }
       if (!baseAmount || baseAmount <= 0) return { applied: false, baseAmount: 0, discountAmount: 0, finalAmount: 0 };
       const info = computeCashDiscount(baseAmount);
-      return { applied: true, baseAmount: info.baseAmt, discountAmount: info.cashDiscount, finalAmount: info.cashFinal };
+      return { applied: info.cashDiscount > 0, baseAmount: info.baseAmt, discountAmount: info.cashDiscount, finalAmount: info.cashFinal };
     }
 
     window.updateDaeriEarnedPointPreview = function() {
@@ -10408,9 +10432,9 @@
       if (isCashPay && typeof computeCashDiscount === 'function') {
         fareEl.dataset.cashBaseFare = String(adjusted);
         const cInfo = computeCashDiscount(adjusted);
-        const parts = [`현금3%할인 · 기준 ${cInfo.baseAmt.toLocaleString()}원`];
+        const parts = cInfo.cashDiscount > 0 ? [`현금3%할인 · 기준 ${cInfo.baseAmt.toLocaleString()}원`] : [];
         if (tag) parts.push(tag);
-        fareEl.value = `${cInfo.cashFinal.toLocaleString()}원 (${parts.join(' / ')})`;
+        fareEl.value = parts.length ? `${cInfo.cashFinal.toLocaleString()}원 (${parts.join(' / ')})` : `${cInfo.cashFinal.toLocaleString()}원`;
         syncDispatchFareAdjButtons(cInfo.cashFinal);
       } else {
         fareEl.dataset.cashBaseFare = String(adjusted);
@@ -11925,7 +11949,52 @@
     }
   };
 
-  // Hook AI Dynamic Fare Engine on route calculation (1.5s fallback)
+  // Load admin AI fare config from Firebase RTDB (/settings/ai_fare.json)
+  window._adminAiFareConfig = null;
+  window.loadAdminAiFareConfig = async function() {
+    try {
+      var res = await fetch('https://mobility-642d4-default-rtdb.asia-southeast1.firebasedatabase.app/settings/ai_fare.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        var cfg = await res.json();
+        if (cfg && typeof cfg === 'object') window._adminAiFareConfig = cfg;
+      }
+    } catch (_) {}
+    return window._adminAiFareConfig;
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { window.loadAdminAiFareConfig(); });
+  } else {
+    window.loadAdminAiFareConfig();
+  }
+
+  function applyAdminAiConfigToTiers(ai, baseSubtotal, cfg) {
+    if (!ai || !ai.tiers || !cfg) return ai;
+    var base = Number(baseSubtotal || 0);
+    if (!base) return ai;
+    var booster = Number(cfg.boosterPct || 0);
+    var safetyMax = Number(cfg.safetyMaxPct || 45);
+    var stdCap = Number((cfg.caps && cfg.caps.std) || safetyMax || 30);
+    var maxAllowedStd = Math.round(base * (1 + Math.min(safetyMax, stdCap) / 100));
+    var curStd = Number(ai.tiers.std && ai.tiers.std.price) || base;
+    if (booster !== 0) {
+      curStd = curStd * (1 + booster / 100);
+    }
+    if (curStd > maxAllowedStd) curStd = maxAllowedStd;
+    var stdVal = booster > 0
+      ? Math.max(15000, Math.ceil(curStd / 5000) * 5000)
+      : Math.max(15000, Math.round(curStd / 5000) * 5000);
+    var ecoVal = Math.max(15000, Math.round((stdVal * 0.85) / 5000) * 5000);
+    if (stdVal > 15000 && ecoVal >= stdVal) ecoVal = Math.max(15000, stdVal - 5000);
+    var fastVal = Math.max(stdVal + 5000, Math.round((stdVal * 1.15) / 5000) * 5000);
+    var maxAllowedFast = Math.max(stdVal + 5000, Math.round((base * (1 + safetyMax / 100)) / 5000) * 5000);
+    if (fastVal > maxAllowedFast) fastVal = maxAllowedFast;
+    ai.tiers.eco = Object.assign({}, ai.tiers.eco, { price: ecoVal });
+    ai.tiers.std = Object.assign({}, ai.tiers.std, { price: stdVal });
+    ai.tiers.fast = Object.assign({}, ai.tiers.fast, { price: fastVal });
+    return ai;
+  }
+
+  // Hook AI Dynamic Fare Engine on route calculation (reads /settings/ai_fare.json)
   if (typeof window.calculateConsignRouteFare === 'function') {
     var origCalcRoute = window.calculateConsignRouteFare;
     window.calculateConsignRouteFare = async function() {
@@ -11936,10 +12005,18 @@
         var dep = isDaeri ? calcState.daeriDep : calcState.consignDep;
         var arr = isDaeri ? calcState.daeriArr : calcState.consignArr;
         if (!dep || !arr || !r0 || !r0.rawSubtotal) return;
+        var cfg = window._adminAiFareConfig || await window.loadAdminAiFareConfig();
+        if (cfg && cfg.enabled === false) {
+          window._aiFareResult = null;
+          var offPill = document.getElementById('ai-fare-status-pill');
+          if (offPill) offPill.textContent = '표준 요금 (AI 조정 꺼짐)';
+          window.updateDaeriKakaoTierPrices(getCurrentFareCalculation(Number(window._calcStepDelta)||0));
+          return;
+        }
         var ctrl = new AbortController();
         var timer = setTimeout(function() { ctrl.abort(); }, 10000);
         var aiBase = (window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr' ? '' : 'https://66mobility.kr');
-        var qs = new URLSearchParams({
+        var qsObj = {
           service: String(calcState.service || ''),
           basePrice: String(r0.rawSubtotal || 0),
           depLat: String(dep.lat || ''),
@@ -11949,7 +12026,17 @@
           distanceKm: String((isDaeri ? calcState.daeriDistanceKm : calcState.consignDistanceKm) || 0),
           durationMin: String((isDaeri ? calcState.daeriDurationMin : calcState.consignDurationMin) || 0),
           scheduledAt: (typeof getActiveScheduledAtParam === 'function' ? getActiveScheduledAtParam() : '')
-        }).toString();
+        };
+        if (cfg) {
+          qsObj.boosterPct = String(Number(cfg.boosterPct || 0));
+          qsObj.safetyMaxPct = String(Number(cfg.safetyMaxPct || 45));
+          if (cfg.factors) {
+            qsObj.useTraffic = String(cfg.factors.traffic !== false);
+            qsObj.useWeather = String(cfg.factors.weather !== false);
+            qsObj.usePeak = String(cfg.factors.peak !== false);
+          }
+        }
+        var qs = new URLSearchParams(qsObj).toString();
         var res = await fetch(aiBase + '/.netlify/functions/ai-fare?' + qs, {
           method: 'GET',
           signal: ctrl.signal
@@ -11958,6 +12045,7 @@
         if (res.ok) {
           var ai = await res.json();
           if (ai && ai.ok && ai.tiers) {
+            if (cfg) ai = applyAdminAiConfigToTiers(ai, r0.rawSubtotal, cfg);
             ai.baseRef = r0.rawSubtotal;
             window._aiFareResult = ai;
             var pill = document.getElementById('ai-fare-status-pill');
@@ -12254,12 +12342,11 @@
       if (!res.ok) return;
       var live = await res.json();
       if (!live || live.status === '취소' || live.status === '접수취소' || live.status === '완료') {
-        if (live && (live.status === '취소' || live.status === '접수취소' || live.status === '완료')) {
-          localStorage.removeItem('66m_active_customer_dispatch_v1');
-          var rm = document.getElementById('active-dispatch-restore-bar');
-          if (rm) rm.remove();
-          if (_activePollTimer) { clearInterval(_activePollTimer); _activePollTimer = null; }
-        }
+        localStorage.removeItem('66m_active_customer_dispatch_v1');
+        var rm = document.getElementById('active-dispatch-restore-bar');
+        if (rm) rm.remove();
+        if (window._lastDaeriReceiptId === saved.id) window._lastDaeriReceiptId = null;
+        if (_activePollTimer) { clearInterval(_activePollTimer); _activePollTimer = null; }
         return;
       }
       if (typeof receipts !== 'undefined' && Array.isArray(receipts)) {
