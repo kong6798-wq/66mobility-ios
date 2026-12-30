@@ -15,7 +15,6 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
         view.backgroundColor = UIColor(red: 11/255, green: 19/255, blue: 43/255, alpha: 1.0)
 
         locationManager.delegate = self
-        locationManager.requestWhenInUseAuthorization()
 
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
@@ -45,7 +44,9 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
 
-        loadBundledApp()
+        clearWebCacheIfVersionChanged { [weak self] in
+            self?.loadBundledApp()
+        }
 
         NotificationCenter.default.addObserver(
             self,
@@ -56,7 +57,24 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
     }
 
     @objc private func handleAppDidBecomeActive() {
-        webView?.evaluateJavaScript("if (typeof window.loadRemoteNotice === 'function') { window.loadRemoteNotice(); }", completionHandler: nil)
+        webView?.evaluateJavaScript("if (typeof window.loadRemoteNotice === 'function') { window.loadRemoteNotice(); } if (typeof window.loadAdminAiFareConfig === 'function') { window.loadAdminAiFareConfig(); }", completionHandler: nil)
+    }
+
+    private func clearWebCacheIfVersionChanged(completion: @escaping () -> Void) {
+        let currentBuild = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? ""
+        let defaults = UserDefaults.standard
+        let lastBuild = defaults.string(forKey: "66m_last_webview_build") ?? ""
+        if !currentBuild.isEmpty && lastBuild != currentBuild {
+            let cacheTypes: Set<String> = [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache]
+            WKWebsiteDataStore.default().removeData(ofTypes: cacheTypes, modifiedSince: .distantPast) {
+                defaults.set(currentBuild, forKey: "66m_last_webview_build")
+                DispatchQueue.main.async {
+                    completion()
+                }
+            }
+        } else {
+            completion()
+        }
     }
 
     private func loadBundledApp() {
@@ -130,5 +148,13 @@ class MainViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, 
         alert.addAction(UIAlertAction(title: "취소", style: .cancel) { _ in completionHandler(false) })
         alert.addAction(UIAlertAction(title: "확인", style: .default) { _ in completionHandler(true) })
         present(alert, animated: true)
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        loadBundledApp()
     }
 }
