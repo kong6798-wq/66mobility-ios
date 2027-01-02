@@ -18,8 +18,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
   <title>육육모빌리티 | 전국차량탁송·전국대리운전 · 탁송어플·대리운전어플</title>
-  <meta name="description" content="육육모빌리티(66Mobility) 전국차량탁송·전국대리운전 공식 탁송앱·대리운전앱. 실시간 AI 요금계산, 현금·계좌이체 10% · 66패스 6% 평생 이월 적립, 66 스마트매니저 다차량 접수 및 14장 전자인수증 제공." />
-  <meta name="keywords" content="대리운전어플, 대리운전앱, 탁송어플, 탁송앱, 대리기사, 탁송기사, 육육모빌리티, 차량탁송, 대리운전, 탁송비용계산기, 탁송요금계산기, 대리운전비용계산기, 대리요금계산기, 차량탁송비용, 대리운전비용, 김해탁송, 부산탁송, 창원탁송, 양산탁송, 울산탁송, 대구탁송, 서울탁송, 경기도탁송, 인천탁송, 수원탁송, 대전탁송, 광주탁송, 전주탁송, 완주탁송, 제주탁송, 수도권탁송, 전국차량탁송, 전국대리운전, 법인대리운전, 모바일인수증, 중고차탁송, 수입차탁송, 화물차탁송, 전자세금계산서" />
+  <meta name="description" content="육육모빌리티 전국차량탁송·전국대리운전 공식 탁송앱·대리운전앱. 실시간 AI 요금계산, 현금·계좌이체 10% · 66패스 6% 평생 이월 적립, 66 스마트매니저 다차량 접수 및 14장 전자인수증 제공." />
+  <meta name="keywords" content="대리운전어플, 대리운전앱, 탁송어플, 탁송앱, 대리기사, 탁송기사, 육육모빌리티, 차량탁송, 대리운전, 탁송비용계산기, 탁송요금계산기, 대리운전비용계산기, 대리요금계산기, 차량탁송비용, 대리운전비용, 김해탁송, 부산탁송, 창원탁송, 양산탁송, 울산탁송, 대구탁송, 서울탁송, 경기도탁송, 인천탁송, 수원탁송, 대전탁송, 광주탁송, 전주탁송, 완주탁송, 제주탁송, 수도권탁송, 전국차량탁송, 전국대리운전, 법인대리운전, 모바일인수증, 로드탁송, 신차탁송, 중고차탁송, 수입차탁송, 수출차량탁송, 화물차탁송, 캠핑카탁송, 평택탁송, 세종탁송, 청주탁송, 천안탁송, 익산탁송, 군산탁송, 여수탁송, 순천탁송, 강릉탁송, 원주탁송, 속초탁송, 포항탁송, 진주탁송, 수도권대리운전, 서울대리운전, 경기도대리운전, 인천대리운전, 수원대리운전, 김해대리운전, 부산대리운전, 창원대리운전, 양산대리운전, 울산대리운전, 대구대리운전, 대전대리운전, 광주대리운전, 제주대리운전, 전자세금계산서" />
   <meta name="naver-site-verification" content="4df3395a6f0edad3fb2095b91ee2e1a4c7889b65" />
   <link rel="canonical" href="https://66mobility.kr/" />
 
@@ -55,7 +55,7 @@
         "@type": "WebSite",
         "@id": "https://66mobility.kr/#website",
         "name": "육육모빌리티",
-        "alternateName": ["육육모빌리티 차량탁송대리운전", "66모빌리티", "66Mobility"],
+        "alternateName": ["육육모빌리티 차량탁송대리운전", "66모빌리티"],
         "url": "https://66mobility.kr/",
         "inLanguage": "ko-KR"
       },
@@ -87,12 +87,14 @@
           "울산광역시",
           "대구광역시",
           "경상남도",
+          "진주시",
+          "포항시",
           "서울특별시",
           "경기도(수원·용인·성남·부천·평택·화성)",
           "인천광역시",
           "충청권(대전·세종·청주·천안·아산)",
-          "호남권(광주·전주·완주·군산·여수·순천·목포)",
-          "강원권(원주·춘천·강릉)",
+          "호남권(광주·전주·완주·익산·군산·여수·순천·목포)",
+          "강원권(원주·춘천·강릉·속초)",
           "수도권(서울·경기·수원·인천)",
           "제주특별자치도",
           "대한민국 전국"
@@ -474,6 +476,8 @@
       border-bottom: 1px solid #e5e8eb !important;
       box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04) !important;
     }
+    html.is-native-app header.sticky a .text-slate-900 { color: #0f172a !important; }
+    html.is-native-app header.sticky a .text-brand-600 { color: #1d4ed8 !important; }
     html.is-native-app header > div > div {
       height: 54px !important;
     }
@@ -522,6 +526,17 @@
     #v22-native-bottom-nav {
       display: none;
     }
+    
+    /* v1.2.7 hotfix: Keep 66 AI floating button & modal cleanly above iOS native bottom nav + home indicator */
+    html.is-native-app #smart-manager-fab {
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 70 !important;
+    }
+    html.is-native-app #smart-manager-modal {
+      z-index: 80 !important;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
     html.is-native-app #v22-native-bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -580,7 +595,7 @@
   </script>
   <script id="v13-cache-buster">
     (function() {
-      var APP_CACHE_VERSION = '2026.12.29-v1.6.3';
+      var APP_CACHE_VERSION = '2027.01.01-v1.6.5';
       try {
         var prevVer = localStorage.getItem('66m_cache_version');
         if (prevVer !== APP_CACHE_VERSION) {
@@ -643,7 +658,7 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-          <a href="#fare-section" onclick="event.preventDefault(); scrollToSection('fare-section')" class="hover:text-brand-600 transition"><span data-auto-year>2026</span> 요금조회</a>
+          <a href="#fare-section" onclick="event.preventDefault(); scrollToSection('fare-section')" class="hover:text-brand-600 transition"><span data-auto-year>2027</span> 요금조회</a>
           <a href="#billing-section" onclick="scrollToSection('billing-section')" class="hover:text-brand-600 transition">결제·증빙안내</a>
           <a href="#point-voucher-section" onclick="event.preventDefault(); scrollToSection('point-voucher-section')" class="hover:text-emerald-600 transition font-bold">💎 66패스·포인트</a>
           <a href="#dispatch-section" onclick="event.preventDefault(); scrollToSection('dispatch-section')" class="hover:text-brand-600 transition">간편 배차접수</a>
@@ -758,7 +773,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-extrabold">🛡️ 전차종 확대보험 · 14장 전자인수증 · <span data-auto-year>2026</span> 기준</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-extrabold">🛡️ 전차종 확대보험 · 14장 전자인수증 · <span data-auto-year>2027</span> 기준</span>
             <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">차량탁송 · 대리운전 실시간 요금 <span class="text-sky-300 text-lg sm:text-2xl font-extrabold">&amp; 패스 접수</span></h2>
             <p class="text-sm text-slate-300 mt-1">구간과 옵션을 선택하면 예상 요금이 즉시 계산되며, 아래 차량 운송 패스에 자동 반영됩니다.</p>
           </div>
@@ -907,7 +922,7 @@
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold">전국 주소 · 매매단지 실시간 검색</span>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">전국 실시간 도로거리 자동 계산</span>
                   </div>
-                  <h3 id="poi-calc-title" class="text-sm sm:text-base font-black text-slate-900 mt-1.5">전국 출발·도착 주소로 <span data-auto-year>2026</span> 로드탁송 평균요금 자동 산출</h3>
+                  <h3 id="poi-calc-title" class="text-sm sm:text-base font-black text-slate-900 mt-1.5">전국 출발·도착 주소로 <span data-auto-year>2027</span> 로드탁송 평균요금 자동 산출</h3>
                 </div>
                 <!-- Synced 2-Mode Pill Toggle inside POI Panel -->
                 <div class="inline-flex p-0.5 rounded-xl bg-slate-200/80 border border-slate-300/80 shrink-0">
@@ -1001,7 +1016,7 @@
               <div id="consign-route-result" class="hidden rounded-2xl bg-slate-900 text-white border border-brand-400/40 p-4 sm:p-5 space-y-3 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span id="consign-result-mode-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">🚗 <span data-auto-year>2026</span> 로드탁송 자동 산출</span>
+                    <span id="consign-result-mode-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">🚗 <span data-auto-year>2027</span> 로드탁송 자동 산출</span>
                     <span id="consign-result-method" class="text-[11px] font-bold text-slate-300">실제 도로경로 기준</span>
                   </div>
                   <button type="button" onclick="clearConsignRouteMode()" class="text-[11px] font-bold text-slate-300 hover:text-white underline">지역 구간표로 보기</button>
@@ -1014,7 +1029,7 @@
 
                 <!-- Duplicate 4th fare box hidden (v1.6.1): keep DOM IDs intact so JS refs never break -->
                 <div id="consign-result-legacy-summary" class="hidden" aria-hidden="true">
-                  <div id="consign-result-fare-label"><span data-auto-year>2026</span> 로드탁송 예상 평균요금</div>
+                  <div id="consign-result-fare-label"><span data-auto-year>2027</span> 로드탁송 예상 평균요금</div>
                   <div id="consign-result-breakdown">기본요금 0원 · 옵션 할증 0원</div>
                   <div id="consign-result-totalfare">-원</div>
                   <div id="consign-result-kakao-note">현금·이체 10% / 66패스 6% 적립</div>
@@ -1063,7 +1078,7 @@
                 </button>
 
                 <div id="consign-result-disclaimer" class="text-[11px] text-slate-300/90 leading-relaxed">
-                  ※ <span data-auto-year>2026</span>년 전국 로드탁송 평균 시세(5,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.
+                  ※ <span data-auto-year>2027</span>년 전국 로드탁송 평균 시세(5,000원 단위) 기준 예상 요금이며, 톨비 포함 · 주유비(충전비) 별도 · 아래 대형/야간/산간 옵션 선택 시 실시간 합산됩니다.
                 </div>
               </div>
             </div>
@@ -1073,7 +1088,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold">전국 실시간 주소 검색</span>
-                  <h3 class="text-sm sm:text-base font-black text-slate-900 mt-1">전국 출발·도착 주소로 <span data-auto-year>2026</span> 평균 대리요금 조회</h3>
+                  <h3 class="text-sm sm:text-base font-black text-slate-900 mt-1">전국 출발·도착 주소로 <span data-auto-year>2027</span> 평균 대리요금 조회</h3>
                 </div>
                 <span class="text-[11px] font-semibold text-slate-500">내장 140+ 주요지점 · OSM 도로경로 연동</span>
               </div>
@@ -1172,12 +1187,12 @@
                     <div id="daeri-result-duration" class="text-sm sm:text-base font-black text-slate-800 mt-0.5">약 -분</div>
                   </div>
                   <div class="rounded-lg bg-blue-50 border border-blue-200 p-2.5">
-                    <div class="text-[11px] font-bold text-brand-700"><span data-auto-year>2026</span> 평균 기본요금</div>
+                    <div class="text-[11px] font-bold text-brand-700"><span data-auto-year>2027</span> 평균 기본요금</div>
                     <div id="daeri-result-basefare" class="text-sm sm:text-base font-black text-brand-900 mt-0.5">-원</div>
                   </div>
                 </div>
                 <div class="text-[11px] text-slate-500 leading-relaxed">
-                  ※ <span data-auto-year>2026</span>년 전국 평균 대리운전 시세 기준 예상 요금이며, 시간대·기상·호출량에 따라 일부 변동될 수 있습니다.
+                  ※ <span data-auto-year>2027</span>년 전국 평균 대리운전 시세 기준 예상 요금이며, 시간대·기상·호출량에 따라 일부 변동될 수 있습니다.
                 </div>
               </div>
             </div>
@@ -1275,7 +1290,7 @@
               <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
                 <h3 id="calc-tier-title" class="text-xs sm:text-sm font-extrabold text-slate-800">차량탁송 거리 구간 직접 선택 보기 (톨비 포함 · 주유비 별도)</h3>
                 <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 shrink-0">
-                  <span class="text-slate-500 font-semibold hidden sm:inline"><span data-auto-year>2026</span>년 기준</span>
+                  <span class="text-slate-500 font-semibold hidden sm:inline"><span data-auto-year>2027</span>년 기준</span>
                   <span class="group-open:rotate-180 transition-transform">▾</span>
                 </span>
               </summary>
@@ -2980,7 +2995,7 @@
         <div class="md:col-span-3 space-y-2 text-xs">
           <div class="font-extrabold text-white text-sm mb-2">바로가기</div>
           <div class="flex flex-col gap-1.5">
-            <a href="#fare-section" onclick="event.preventDefault(); scrollToSection('fare-section')" class="hover:text-white"><span data-auto-year>2026</span>년 요금 조회기</a>
+            <a href="#fare-section" onclick="event.preventDefault(); scrollToSection('fare-section')" class="hover:text-white"><span data-auto-year>2027</span>년 요금 조회기</a>
             <a href="#billing-section" onclick="scrollToSection('billing-section')" class="hover:text-white">결제·증빙·법인 후불 정산</a>
             <a href="#dispatch-section" onclick="event.preventDefault(); scrollToSection('dispatch-section')" class="hover:text-white">간편 배차 접수</a>
             <a href="#receipt-lookup-section" onclick="event.preventDefault(); navigateTo('#/'); setTimeout(() => scrollToSection('receipt-lookup-section'), 80);" class="text-left hover:text-white">모바일 전자 인수증 조회</a>
@@ -3028,7 +3043,7 @@
       <!-- Bottom Copyright + Privacy Policy Button + Subtle Admin Button (Right Bottom) -->
       <div class="border-t border-slate-800 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div>© <span data-auto-year>2026</span> 육육모빌리티 차량탁송대리운전 (https://66mobility.kr). All rights reserved.</div>
+          <div>© <span data-auto-year>2027</span> 육육모빌리티 차량탁송대리운전 (https://66mobility.kr). All rights reserved.</div>
           <span class="text-slate-700 hidden sm:inline">|</span>
           <button id="footer-privacy-btn" type="button" onclick="openModal('modal-privacy')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white font-extrabold text-xs hover:bg-brand-600 hover:border-brand-500 transition">
             <span>개인정보 처리방침</span>
@@ -3655,7 +3670,7 @@
 
     const CONFIG_KEY = 'mobility66_config_v3';
     const RECEIPTS_KEY = 'mobility66_receipts_v3';
-    const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/kong6798@gmail.com';
+    const FORMSUBMIT_URL = (window.location.hostname === '66mobility.kr' || window.location.hostname === 'www.66mobility.kr') ? '/.netlify/functions/send-email' : 'https://66mobility.kr/.netlify/functions/send-email';
     const SMARTSTORE_VOUCHER_URL = 'https://mkt.shopping.naver.com/link/6b0af2bfa86fbf64b277fbb7'; // 네이버 66패스 구매 PC URL
     const SMARTSTORE_VOUCHER_MOBILE_URL = 'https://mkt.shopping.naver.com/link/6b0af2bfa86fbf64b277fbb7'; // 네이버 66패스 구매 모바일 URL
     const POINTS_LOCAL_KEY = 'mobility66_points_v1';
@@ -4187,7 +4202,7 @@
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
       try {
-        const res = await fetch(`${getFirebaseBaseUrl()}/receipts.json`, {
+        const res = await fetch(`${getFirebaseBaseUrl()}/receipts.json?orderBy=%22$key%22&limitToLast=30`, {
           cache: 'no-store',
           signal: controller.signal
         });
@@ -6415,7 +6430,9 @@
             결제증빙: receipt.pointPayment && receipt.pointPayment.used
               ? `${POINT_PAYMENT_LABEL} (${Number(receipt.pointPayment.deductedAmount || 0).toLocaleString()}P 차감 / 잔액 ${Number(receipt.pointPayment.balanceAfter || 0).toLocaleString()}P)`
               : receipt.paymentMethod,
-            메모: receipt.memo || '-'
+            메모: receipt.memo || '-',
+            접수경로: (location.hostname === 'appassets.androidplatform.net') ? '안드로이드 앱 (Play 스토어)' : ((location.protocol === 'capacitor:' || location.protocol === 'ionic:' || (location.hostname === 'localhost' && /iPhone|iPad|iPod/i.test(navigator.userAgent))) ? '아이폰 앱 (App Store)' : (/Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일 웹 (66mobility.kr)' : 'PC 웹 (66mobility.kr)')),
+            유입경로: (function(){ try { const r = document.referrer || ''; if (!r) return '직접 접속 / 북마크'; if (r.includes('naver.com')) return '네이버 검색/블로그 (' + r.slice(0, 80) + ')'; if (r.includes('google.')) return '구글 검색 (' + r.slice(0, 80) + ')'; if (r.includes('kakao') || r.includes('daum')) return '카카오/다음 (' + r.slice(0, 80) + ')'; return r.slice(0, 100); } catch(_) { return '-'; } })()
           })
         });
       } catch (err) {
@@ -6524,7 +6541,7 @@
 
     async function sendAdminAlimtalkNotification(receipt) {
       try {
-        const res = await callAlimtalkApi('admin', receipt);
+        const res = await callAlimtalkApi('admin', Object.assign({}, receipt, { skipServerEmail: true }));
         if (!res.ok) {
           console.warn('Admin AlimTalk notification failed:', res);
           if (isAdminAuthenticated) {
@@ -10544,16 +10561,11 @@
       // Sync latest adminPin from Firebase immediately on load
       syncAdminPinFromFirebase();
 
-      // Background sync with Firebase (skip immediate duplicate fetch if detail view is already fetching)
-      if (!isDetailFetching) {
-        syncFromFirebase(false);
-      }
-
-      // Auto-sync when returning to tab/app
+      // [v1.6.4 Fix] Skip unconditional /receipts.json download on homepage load & tab return
+      // to cut Firebase RTDB download traffic (detail view & /receipts_by_phone fetch on demand).
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           syncAdminPinFromFirebase(true);
-          syncFromFirebase(false);
         }
       });
 
@@ -12427,7 +12439,10 @@
       var origSetCalc = setCalcService;
       window.setCalcService = function(svc, fixedTierId) {
         origSetCalc(svc, fixedTierId);
-        if (typeof window.updateDaeriKakaoTierPrices === 'function') {
+        var activeTier = window._daeriKakaoTier || 'std';
+        if (typeof window.selectDaeriKakaoTier === 'function') {
+          try { window.selectDaeriKakaoTier(activeTier); } catch (_) {}
+        } else if (typeof window.updateDaeriKakaoTierPrices === 'function') {
           try { window.updateDaeriKakaoTierPrices(getCurrentFareCalculation(Number(window._calcStepDelta)||0)); } catch (_) {}
         }
       };
@@ -12531,10 +12546,13 @@
     if (elStd) elStd.textContent = stdVal.toLocaleString() + '원';
     if (elFast) elFast.textContent = fastVal.toLocaleString() + '원';
 
+    var curTier = window._daeriKakaoTier || 'std';
+    var tierLabel = curTier === 'eco' ? '여유가' : (curTier === 'fast' ? '추천가' : '평균가');
+    var tierPrice = curTier === 'eco' ? ecoVal : (curTier === 'fast' ? fastVal : stdVal);
     var subBtn = document.getElementById('btn-daeri-instant-submit');
     if (subBtn) {
-      var activePrice = Number(r.finalPrice) || stdVal;
-      subBtn.textContent = '🌙 ' + activePrice.toLocaleString() + '원 대리운전 바로 접수하기';
+      var activePrice = Number(tierPrice || r.finalPrice) || stdVal;
+      subBtn.textContent = '🌙 ' + tierLabel + ' ' + activePrice.toLocaleString() + '원 대리운전 바로 접수하기';
     }
   };
 
